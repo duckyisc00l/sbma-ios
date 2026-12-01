@@ -5,7 +5,7 @@
 shot a0-launch
 wait 20
 shot a1-menu
-hold 58% 50% 0.3
+hold 63% 29% 0.3
 wait 20
 shot c2-loading
 wait 60

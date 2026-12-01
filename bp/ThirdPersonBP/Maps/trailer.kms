@@ -1,0 +1,464 @@
+
+[Import("/Script/NavigationSystem")]
+public class NavArea_Obstacle {}
+
+[Import("/Script/NavigationSystem")]
+public class NavMeshBoundsVolume {}
+
+[Import("/Script/NavigationSystem")]
+public class RecastNavMesh {}
+
+[Import("/Script/NavigationSystem")]
+public class Default__NavMeshBoundsVolume {
+    public BrushComponent BrushComponent0;
+}
+
+[Import("/Script/NavigationSystem")]
+public class Default__RecastNavMesh {
+    public SceneComponent SceneComp;
+}
+
+
+[Import("/Script/Engine")]
+public class Default__AtmosphericFog {
+    public AtmosphericFogComponent AtmosphericFogComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public BodySetup Default__BodySetup;
+
+[Import("/Script/Engine")]
+public BookMark Default__BookMark;
+
+[Import("/Script/Engine")]
+public class Default__CameraActor {
+    public CameraComponent CameraComponent;
+    public SceneComponent SceneComponent;
+}
+
+[Import("/Script/Engine")]
+public class Actor {
+    [UnknownSignature] public  void ReceiveBeginPlay();
+}
+
+[Import("/Script/Engine")]
+public class ArrowComponent {}
+
+[Import("/Script/Engine")]
+public class AtmosphericFog {}
+
+[Import("/Script/Engine")]
+public class AtmosphericFogComponent {}
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BodySetup {}
+
+[Import("/Script/Engine")]
+public class BookMark {}
+
+[Import("/Script/Engine")]
+public class BrushComponent {}
+
+[Import("/Script/Engine")]
+public class CameraActor {}
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class CapsuleComponent {}
+
+[Import("/Script/Engine")]
+public class DirectionalLight {}
+
+[Import("/Script/Engine")]
+public class DirectionalLightComponent {}
+
+[Import("/Script/Engine")]
+public class DrawSphereComponent {}
+
+[Import("/Script/Engine")]
+public class Emitter {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerController();
+}
+
+[Import("/Script/Engine")]
+public class Level {}
+
+[Import("/Script/Engine")]
+public class LevelScriptActor {}
+
+[Import("/Script/Engine")]
+public class LightmassImportanceVolume {}
+
+[Import("/Script/Engine")]
+public class MaterialInstanceDynamic {}
+
+[Import("/Script/Engine")]
+public class MeshComponent {}
+
+[Import("/Script/Engine")]
+public class Model {}
+
+[Import("/Script/Engine")]
+public class NavigationSystemConfig {}
+
+[Import("/Script/Engine")]
+public class ParticleSystemComponent {}
+
+[Import("/Script/Engine")]
+public class PlayerController {
+    [UnknownSignature, VirtualFunction] public virtual void SetViewTargetWithBlend();
+}
+
+[Import("/Script/Engine")]
+public class PlayerStart {}
+
+[Import("/Script/Engine")]
+public class PostProcessVolume {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshActor {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public class SkyLight {}
+
+[Import("/Script/Engine")]
+public class SkyLightComponent {}
+
+[Import("/Script/Engine")]
+public class SphereReflectionCapture {}
+
+[Import("/Script/Engine")]
+public class SphereReflectionCaptureComponent {}
+
+[Import("/Script/Engine")]
+public class StaticMeshActor {}
+
+[Import("/Script/Engine")]
+public class StaticMeshComponent {}
+
+[Import("/Script/Engine")]
+public class TextRenderComponent {}
+
+[Import("/Script/Engine")]
+public class World {}
+
+[Import("/Script/Engine")]
+public class WorldSettings {}
+
+[Import("/Script/Engine")]
+public class Default__DirectionalLight {
+    public DirectionalLightComponent LightComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__Emitter {
+    public ParticleSystemComponent ParticleSystemComponent0;
+}
+
+[Import("/Script/Engine")]
+public Level Default__Level;
+
+[Import("/Script/Engine")]
+public LevelScriptActor Default__LevelScriptActor;
+
+[Import("/Script/Engine")]
+public class Default__LightmassImportanceVolume {
+    public BrushComponent BrushComponent0;
+}
+
+[Import("/Script/Engine")]
+public MaterialInstanceDynamic Default__MaterialInstanceDynamic;
+
+[Import("/Script/Engine")]
+public Model Default__Model;
+
+[Import("/Script/Engine")]
+public NavigationSystemConfig Default__NavigationSystemConfig;
+
+[Import("/Script/Engine")]
+public class Default__PlayerStart {
+    public CapsuleComponent CollisionCapsule;
+}
+
+[Import("/Script/Engine")]
+public class Default__PostProcessVolume {
+    public BrushComponent BrushComponent0;
+}
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public class Default__SkeletalMeshActor {
+    public SkeletalMeshComponent SkeletalMeshComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__SkyLight {
+    public SkyLightComponent SkyLightComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__SphereReflectionCapture {
+    public DrawSphereComponent DrawRadius0;
+    public DrawSphereComponent DrawRadius1;
+    public SphereReflectionCaptureComponent NewReflectionComponent;
+}
+
+[Import("/Script/Engine")]
+public class Default__StaticMeshActor {
+    public StaticMeshComponent StaticMeshComponent0;
+}
+
+[Import("/Script/Engine")]
+public World Default__World;
+
+[Import("/Script/Engine")]
+public WorldSettings Default__WorldSettings;
+
+[Import("/Script/Engine")]
+public class AnimSequence {}
+
+[Import("/Script/Engine")]
+public class MapBuildDataRegistry {}
+
+[Import("/Script/Engine")]
+public class Material {}
+
+[Import("/Script/Engine")]
+public class ParticleSystem {}
+
+[Import("/Script/Engine")]
+public class SkeletalMesh {}
+
+[Import("/Script/Engine")]
+public class StaticMesh {}
+
+[Import("/Script/Engine")]
+public class Texture2D {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+
+[Import("/Script/ClothingSystemRuntimeNv")]
+public class ClothingSimulationFactoryNv {}
+
+
+[Import("/Game/ThirdPersonBP/Maps/trailer_BuiltData")]
+public MapBuildDataRegistry trailer_BuiltData;
+
+
+[Import("/Game/StarterContent/Particles/P_Steam_Lit")]
+public ParticleSystem P_Steam_Lit;
+
+
+[Import("/Game/models/van/RV")]
+public StaticMesh RV;
+
+
+[Import("/Game/models/van/Rc1_Material_003_MetallicSmoothness_Mat")]
+public Material Rc1_Material_003_MetallicSmoothness_Mat;
+
+
+[Import("/Game/models/van/Rc1_Material_002_AlbedoTransparency_Mat")]
+public Material Rc1_Material_002_AlbedoTransparency_Mat;
+
+
+[Import("/Game/models/van/Rc1_Light_001_MetallicSmoothness_Mat")]
+public Material Rc1_Light_001_MetallicSmoothness_Mat;
+
+
+[Import("/Game/models/van/Rc1_Glass_001_AlbedoTransparency_Mat")]
+public Material Rc1_Glass_001_AlbedoTransparency_Mat;
+
+
+[Import("/Game/models/pistol/pistolcolor_Mat")]
+public Material pistolcolor_Mat;
+
+
+[Import("/Game/models/pistol/gun")]
+public StaticMesh gun;
+
+
+[Import("/Game/models/conch_street/squiddyhouse/MSH_SquidwardHouse")]
+public StaticMesh MSH_SquidwardHouse;
+
+
+[Import("/Game/models/conch_street/pinapple/pinapple")]
+public StaticMesh pinapple;
+
+
+[Import("/Game/models/conch_street/pinapple/M_Basic_Wall_2")]
+public Material M_Basic_Wall_2;
+
+
+[Import("/Game/models/conch_street/pinapple/M_Basic_Wall")]
+public Material M_Basic_Wall;
+
+
+[Import("/Game/models/conch_street/pinapple/gltf_embedded_1_Mat")]
+public Material gltf_embedded_1_Mat;
+
+
+[Import("/Game/models/conch_street/pinapple/gltf_embedded_0_Mat")]
+public Material gltf_embedded_0_Mat;
+
+
+[Import("/Game/models/conch_street/krustykrab/KrustyKrab")]
+public StaticMesh KrustyKrab;
+
+
+[Import("/Game/models/bottom/bottom")]
+public StaticMesh bottom;
+
+
+[Import("/Game/models/blood_pool")]
+public StaticMesh blood_pool;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_sphere")]
+public Texture2D T_GoodSky_clouds_sphere;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_F")]
+public Texture2D T_GoodSky_clouds_F;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_D")]
+public Texture2D T_GoodSky_clouds_D;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_B")]
+public Texture2D T_GoodSky_clouds_B;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_A")]
+public Texture2D T_GoodSky_clouds_A;
+
+
+[Import("/Game/GoodSky/Source/Materials/M_GoodSky_Base")]
+public Material M_GoodSky_Base;
+
+
+[Import("/Game/GoodSky/Blueprint/BP_GoodSky")]
+public class BP_GoodSky_C {
+    public ArrowComponent NOW_Arrow_GEN_VARIABLE;
+    public ArrowComponent SunRiseArrow_Group_GEN_VARIABLE;
+    public SceneComponent ArrowTool_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public SceneComponent Mesh_Group_GEN_VARIABLE;
+    public SceneComponent NowTime_Arrow_Group_GEN_VARIABLE;
+    public SceneComponent SunSphere_Group_GEN_VARIABLE;
+    public StaticMeshComponent `Sky Ring_GEN_VARIABLE`;
+    public StaticMeshComponent StarMesh_GEN_VARIABLE;
+    public StaticMeshComponent StaticMesh_GEN_VARIABLE;
+    public StaticMeshComponent SunMesh_GEN_VARIABLE;
+    public TextRenderComponent TextRender_GEN_VARIABLE;
+    public ArrowComponent NOW_Arrow;
+    public ArrowComponent SunRiseArrow_Group;
+    public SceneComponent ArrowTool;
+    public SceneComponent DefaultSceneRoot;
+    public SceneComponent Mesh_Group;
+    public SceneComponent NowTime_Arrow_Group;
+    public SceneComponent SunSphere_Group;
+    public StaticMeshComponent `Sky Ring`;
+    public StaticMeshComponent StarMesh;
+    public StaticMeshComponent StaticMesh;
+    public StaticMeshComponent SunMesh;
+    public TextRenderComponent TextRender;
+}
+
+[Import("/Game/GoodSky/Blueprint/BP_GoodSky")]
+public BP_GoodSky_C Default__BP_GoodSky_C;
+
+
+[Import("/Game/anims/spongebob/spongebob_drunk_bind")]
+public SkeletalMesh spongebob_drunk_bind;
+
+
+[Import("/Game/anims/spongebob/Male_Laying_Pose")]
+public AnimSequence Male_Laying_Pose;
+
+
+[Import("/Engine/BasicShapes/Cube")]
+public StaticMesh Cube;
+
+
+[Import("/Engine/BasicShapes/BasicShapeMaterial")]
+public Material BasicShapeMaterial;
+
+
+[Config, Parsed, NotPlaceable, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class trailer_C : LevelScriptActor {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool `IsInCar?`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool `IsOverLapped?`;
+    Object<CameraActor> CameraActor5_3_ExecuteUbergraph_trailer_RefProperty;
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_trailer([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue;
+
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_trailer_10_ReceiveBeginPlay: EX_LetObj(CallFunc_GetPlayerController_ReturnValue,GameplayStatics.GetPlayerController(this, 0));
+        CallFunc_GetPlayerController_ReturnValue.SetViewTargetWithBlend(this.CameraActor5_3_ExecuteUbergraph_trailer_RefProperty, 0f, (byte)(0), 0f, false);
+
+    }
+
+    [Event, BlueprintEvent]
+    protected override void ReceiveBeginPlay() {
+        // Block 1
+        this.ExecuteUbergraph_trailer(ExecuteUbergraph_trailer_10_ReceiveBeginPlay);
+
+    }
+
+}

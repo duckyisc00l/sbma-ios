@@ -1,0 +1,259 @@
+
+[Import("/Script/NavigationSystem")]
+public class NavArea_Obstacle {}
+
+
+[Import("/Script/Engine")]
+public Actor Default__Actor;
+
+[Import("/Script/Engine")]
+public class Default__BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public BoxComponent Default__BoxComponent;
+
+[Import("/Script/Engine")]
+public class Actor {}
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BoxComponent {}
+
+[Import("/Script/Engine")]
+public class Character {}
+
+[Import("/Script/Engine")]
+public class ComponentDelegateBinding {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerCharacter();
+}
+
+[Import("/Script/Engine")]
+public class PrimitiveComponent {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {
+    [UnknownSignature, FinalFunction] public sealed void SetVisibility();
+}
+
+[Import("/Script/Engine")]
+public class SCS_Node {}
+
+[Import("/Script/Engine")]
+public class SimpleConstructionScript {}
+
+[Import("/Script/Engine")]
+public class StaticMeshComponent : SceneComponent {
+    [UnknownSignature, VirtualFunction] public virtual void SetCollisionEnabled();
+}
+
+[Import("/Script/Engine")]
+public ComponentDelegateBinding Default__ComponentDelegateBinding;
+
+[Import("/Script/Engine")]
+public SceneComponent Default__SceneComponent;
+
+[Import("/Script/Engine")]
+public ScriptStruct HitResult;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public SCS_Node Default__SCS_Node;
+
+[Import("/Script/Engine")]
+public SimpleConstructionScript Default__SimpleConstructionScript;
+
+[Import("/Script/Engine")]
+public StaticMeshComponent Default__StaticMeshComponent;
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class CapsuleComponent {}
+
+[Import("/Script/Engine")]
+public class CharacterMovementComponent {}
+
+[Import("/Script/Engine")]
+public class Material {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public class SpringArmComponent {}
+
+[Import("/Script/Engine")]
+public class StaticMesh {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class ThirdPersonCharacter_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+    public BoxComponent Box;
+    public ObjectProperty `HasFinishedPatrickCutscene1?`;
+    public ObjectProperty `Has picked up crate?`;
+}
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class Default__ThirdPersonCharacter_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/models/crate/Diffuse_Mat")]
+public Material Diffuse_Mat;
+
+
+[Import("/Game/models/crate/crate")]
+public StaticMesh crate;
+
+
+[Config, Parsed, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class cratee_C : Actor {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<BoxComponent> Box;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<StaticMeshComponent> StaticMesh;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> DefaultSceneRoot;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float Rotation_Speed;
+    [UbergraphFunction, HasDefaults]
+    sealed void ExecuteUbergraph_cratee([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        bool Temp_bool_Has_Been_Initd_Variable;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        bool Temp_bool_IsClosed_Variable;
+        [InstancedReference] Object<PrimitiveComponent> K2Node_ComponentBoundEvent_OverlappedComponent;
+        Object<Actor> K2Node_ComponentBoundEvent_OtherActor;
+        [InstancedReference] Object<PrimitiveComponent> K2Node_ComponentBoundEvent_OtherComp;
+        int K2Node_ComponentBoundEvent_OtherBodyIndex;
+        bool K2Node_ComponentBoundEvent_bFromSweep;
+        [ContainsInstancedReference] const Struct<HitResult> K2Node_ComponentBoundEvent_SweepResult;
+
+        while (true) {
+            // Block 1
+            goto EntryPoint;
+
+            // Block 2
+            ExecuteUbergraph_cratee_15: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue);
+            K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+            if (!K2Node_DynamicCast_bSuccess) break;
+
+            // Block 3
+            if (!K2Node_DynamicCast_AsThird_Person_Character.`HasFinishedPatrickCutscene1?`) break;
+
+            // Block 4
+            this.StaticMesh.SetCollisionEnabled((byte)(0));
+            this.StaticMesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character.`Has picked up crate?` = (bool)(true);
+            break;
+
+            // Block 5
+            ExecuteUbergraph_cratee_254: Temp_bool_Has_Been_Initd_Variable = (bool)(true);
+            if (!false) break;
+
+            // Block 6
+            Temp_bool_IsClosed_Variable = (bool)(true);
+            break;
+
+            // Block 7
+            ExecuteUbergraph_cratee_279: if (!(Temp_bool_Has_Been_Initd_Variable)) goto ExecuteUbergraph_cratee_254;
+
+            // Block 8
+            break;
+
+            ExecuteUbergraph_cratee_294:
+            while (true) {
+                // Block 9
+                goto ExecuteUbergraph_cratee_279;
+
+            }
+
+
+            // Block 10
+
+            ExecuteUbergraph_cratee_304:
+            if (Temp_bool_IsClosed_Variable) {
+                // Block 11
+                break;
+
+            }
+
+
+            // Block 12
+            ExecuteUbergraph_cratee_319: Temp_bool_IsClosed_Variable = (bool)(true);
+            goto ExecuteUbergraph_cratee_15;
+
+            // Block 13
+            ExecuteUbergraph_cratee_335_BndEvt__Box_K2Node_ComponentBoundEvent_1_ComponentBeginOverlapSignature__DelegateSignature: goto ExecuteUbergraph_cratee_294;
+
+        }
+
+
+        // Block 14
+        ExecuteUbergraph_cratee_340:
+
+    }
+
+    [HasOutParms, BlueprintEvent]
+    void BndEvt__Box_K2Node_ComponentBoundEvent_1_ComponentBeginOverlapSignature__DelegateSignature([BlueprintVisible, BlueprintReadOnly, InstancedReference] Object<PrimitiveComponent> OverlappedComponent, [BlueprintVisible, BlueprintReadOnly] Object<Actor> OtherActor, [BlueprintVisible, BlueprintReadOnly, InstancedReference] Object<PrimitiveComponent> OtherComp, [BlueprintVisible, BlueprintReadOnly] int OtherBodyIndex, [BlueprintVisible, BlueprintReadOnly] bool bFromSweep, [BlueprintVisible, BlueprintReadOnly, ContainsInstancedReference] const out ref Struct<HitResult> SweepResult) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OverlappedComponent", OverlappedComponent);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherActor", OtherActor);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherComp", OtherComp);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherBodyIndex", OtherBodyIndex);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_bFromSweep", bFromSweep);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SweepResult", SweepResult);
+        this.ExecuteUbergraph_cratee(ExecuteUbergraph_cratee_335_BndEvt__Box_K2Node_ComponentBoundEvent_1_ComponentBeginOverlapSignature__DelegateSignature);
+
+    }
+
+}

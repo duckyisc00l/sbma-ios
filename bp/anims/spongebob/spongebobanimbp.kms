@@ -1,0 +1,235 @@
+
+[Import("/Script/Engine")]
+public AnimBlueprintGeneratedClass Default__AnimBlueprintGeneratedClass;
+
+[Import("/Script/Engine")]
+public AnimInstance Default__AnimInstance;
+
+[Import("/Script/Engine")]
+public class AnimBlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class AnimInstance {
+    [UnknownSignature] public  void BlueprintUpdateAnimation();
+    [UnknownSignature, FinalFunction] public sealed void GetInstanceAssetPlayerTimeFromEndFraction();
+    [UnknownSignature, VirtualFunction] public virtual void TryGetPawnOwner();
+}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Less_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void VSize();
+}
+
+[Import("/Script/Engine")]
+public static class KismetSystemLibrary {
+    [UnknownSignature, MathFunction] public static sealed void IsValid();
+}
+
+[Import("/Script/Engine")]
+public class Pawn {
+    [UnknownSignature, VirtualFunction] public virtual void GetMovementComponent();
+    [UnknownSignature, VirtualFunction] public virtual void GetVelocity();
+}
+
+[Import("/Script/Engine")]
+public class PawnMovementComponent {
+    [UnknownSignature, VirtualFunction] public virtual void IsFalling();
+}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public ScriptStruct AnimNode_Root;
+
+[Import("/Script/Engine")]
+public ScriptStruct AnimNode_SequencePlayer;
+
+[Import("/Script/Engine")]
+public ScriptStruct AnimNode_StateMachine;
+
+[Import("/Script/Engine")]
+public class AnimNode_TransitionResult {
+    public ObjectProperty bCanEnterTransition;
+}
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public ScriptStruct PoseLink;
+
+[Import("/Script/Engine")]
+public class AnimSequence {}
+
+[Import("/Script/Engine")]
+public class BlendSpace1D {}
+
+[Import("/Script/Engine")]
+public class Skeleton {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Vector;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+
+[Import("/Script/AnimGraphRuntime")]
+public ScriptStruct AnimNode_BlendSpacePlayer;
+
+[Import("/Script/AnimGraphRuntime")]
+public ScriptStruct AnimNode_StateResult;
+
+
+[Import("/Game/anims/spongebob/spongebob_drunk_bind_Skeleton")]
+public Skeleton spongebob_drunk_bind_Skeleton;
+
+
+[Import("/Game/anims/spongebob/s_Jumping_Up")]
+public AnimSequence s_Jumping_Up;
+
+
+[Import("/Game/anims/spongebob/s_Jumping_Down")]
+public AnimSequence s_Jumping_Down;
+
+
+[Import("/Game/anims/spongebob/s_Fall_A_Loop")]
+public AnimSequence s_Fall_A_Loop;
+
+
+[Import("/Game/anims/spongebob/idle_run")]
+public BlendSpace1D idle_run;
+
+
+[Transient, Parsed, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class spongebobanimbp_C : AnimInstance {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    Struct<AnimNode_Root> AnimGraphNode_Root;
+    Struct<AnimNode_TransitionResult> AnimGraphNode_TransitionResult_3;
+    Struct<AnimNode_TransitionResult> AnimGraphNode_TransitionResult_2;
+    Struct<AnimNode_TransitionResult> AnimGraphNode_TransitionResult_1;
+    Struct<AnimNode_TransitionResult> AnimGraphNode_TransitionResult;
+    Struct<AnimNode_SequencePlayer> AnimGraphNode_SequencePlayer_2;
+    Struct<AnimNode_StateResult> AnimGraphNode_StateResult_3;
+    Struct<AnimNode_SequencePlayer> AnimGraphNode_SequencePlayer_1;
+    Struct<AnimNode_StateResult> AnimGraphNode_StateResult_2;
+    Struct<AnimNode_SequencePlayer> AnimGraphNode_SequencePlayer;
+    Struct<AnimNode_StateResult> AnimGraphNode_StateResult_1;
+    Struct<AnimNode_BlendSpacePlayer> AnimGraphNode_BlendSpacePlayer;
+    Struct<AnimNode_StateResult> AnimGraphNode_StateResult;
+    Struct<AnimNode_StateMachine> AnimGraphNode_StateMachine;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float speed;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool isinair;
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_spongebobanimbp([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        float CallFunc_GetInstanceAssetPlayerTimeFromEndFraction_ReturnValue;
+        bool CallFunc_Less_FloatFloat_ReturnValue;
+        float CallFunc_GetInstanceAssetPlayerTimeFromEndFraction_ReturnValue_1;
+        bool CallFunc_Less_FloatFloat_ReturnValue_1;
+        float K2Node_Event_DeltaTimeX;
+        Object<Pawn> CallFunc_TryGetPawnOwner_ReturnValue;
+        [InstancedReference] Object<PawnMovementComponent> CallFunc_GetMovementComponent_ReturnValue;
+        bool CallFunc_IsValid_ReturnValue;
+        bool CallFunc_IsFalling_ReturnValue;
+        Struct<Vector> CallFunc_GetVelocity_ReturnValue;
+        float CallFunc_VSize_ReturnValue;
+
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_spongebobanimbp_10_EvaluateGraphExposedInputs_ExecuteUbergraph_spongebobanimbp_AnimGraphNode_TransitionResult_B41B66784A3E21006925C19790C84235: CallFunc_GetInstanceAssetPlayerTimeFromEndFraction_ReturnValue_1 = this.GetInstanceAssetPlayerTimeFromEndFraction(8);
+        CallFunc_Less_FloatFloat_ReturnValue_1 = (bool)(KismetMathLibrary.Less_FloatFloat(CallFunc_GetInstanceAssetPlayerTimeFromEndFraction_ReturnValue_1, 0.5f));
+        this.AnimGraphNode_TransitionResult_3.bCanEnterTransition = (bool)(CallFunc_Less_FloatFloat_ReturnValue_1);
+        return;
+
+        // Block 3
+        ExecuteUbergraph_spongebobanimbp_110: CallFunc_GetInstanceAssetPlayerTimeFromEndFraction_ReturnValue = this.GetInstanceAssetPlayerTimeFromEndFraction(4);
+        CallFunc_Less_FloatFloat_ReturnValue = (bool)(KismetMathLibrary.Less_FloatFloat(CallFunc_GetInstanceAssetPlayerTimeFromEndFraction_ReturnValue, 0.8f));
+        this.AnimGraphNode_TransitionResult_1.bCanEnterTransition = (bool)(CallFunc_Less_FloatFloat_ReturnValue);
+        return;
+
+        // Block 4
+        ExecuteUbergraph_spongebobanimbp_210_EvaluateGraphExposedInputs_ExecuteUbergraph_spongebobanimbp_AnimGraphNode_TransitionResult_273B1F72442E35CF2260F380BD569CA8: goto ExecuteUbergraph_spongebobanimbp_110;
+
+        // Block 5
+        ExecuteUbergraph_spongebobanimbp_215_BlueprintUpdateAnimation: EX_LetObj(CallFunc_TryGetPawnOwner_ReturnValue,this.TryGetPawnOwner());
+        CallFunc_IsValid_ReturnValue = (bool)(KismetSystemLibrary.IsValid(CallFunc_TryGetPawnOwner_ReturnValue));
+        if (!CallFunc_IsValid_ReturnValue) return;
+
+        // Block 6
+        EX_LetObj(CallFunc_TryGetPawnOwner_ReturnValue,this.TryGetPawnOwner());
+        EX_LetObj(CallFunc_GetMovementComponent_ReturnValue,CallFunc_TryGetPawnOwner_ReturnValue.GetMovementComponent());
+        CallFunc_IsFalling_ReturnValue = (bool)(CallFunc_GetMovementComponent_ReturnValue.IsFalling());
+        this.isinair = (bool)(CallFunc_IsFalling_ReturnValue);
+        EX_LetObj(CallFunc_TryGetPawnOwner_ReturnValue,this.TryGetPawnOwner());
+        CallFunc_GetVelocity_ReturnValue = CallFunc_TryGetPawnOwner_ReturnValue.GetVelocity();
+        CallFunc_VSize_ReturnValue = KismetMathLibrary.VSize(CallFunc_GetVelocity_ReturnValue);
+        this.speed = CallFunc_VSize_ReturnValue;
+
+        // Block 7
+        ExecuteUbergraph_spongebobanimbp_559:
+
+    }
+
+    [Event, BlueprintEvent]
+    public override void BlueprintUpdateAnimation([BlueprintVisible, BlueprintReadOnly] float DeltaTimeX) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_Event_DeltaTimeX", DeltaTimeX);
+        this.ExecuteUbergraph_spongebobanimbp(ExecuteUbergraph_spongebobanimbp_215_BlueprintUpdateAnimation);
+
+    }
+
+    [BlueprintEvent]
+    void EvaluateGraphExposedInputs_ExecuteUbergraph_spongebobanimbp_AnimGraphNode_TransitionResult_273B1F72442E35CF2260F380BD569CA8() {
+        // Block 1
+        this.ExecuteUbergraph_spongebobanimbp(ExecuteUbergraph_spongebobanimbp_210_EvaluateGraphExposedInputs_ExecuteUbergraph_spongebobanimbp_AnimGraphNode_TransitionResult_273B1F72442E35CF2260F380BD569CA8);
+
+    }
+
+    [BlueprintEvent]
+    void EvaluateGraphExposedInputs_ExecuteUbergraph_spongebobanimbp_AnimGraphNode_TransitionResult_B41B66784A3E21006925C19790C84235() {
+        // Block 1
+        this.ExecuteUbergraph_spongebobanimbp(ExecuteUbergraph_spongebobanimbp_10_EvaluateGraphExposedInputs_ExecuteUbergraph_spongebobanimbp_AnimGraphNode_TransitionResult_B41B66784A3E21006925C19790C84235);
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent]
+    void AnimGraph(out Struct<PoseLink> AnimGraph) {
+        // Block 1
+        AnimGraph = EX_StructConst(PoseLink, 24, -1);
+
+    }
+
+}

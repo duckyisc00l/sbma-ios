@@ -1,0 +1,270 @@
+
+[Import("/Script/NavigationSystem")]
+public class NavArea_Obstacle {}
+
+
+[Import("/Script/Engine")]
+public ArrowComponent Default__ArrowComponent;
+
+[Import("/Script/Engine")]
+public class Default__BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class Actor {
+    [UnknownSignature, FinalFunction] public sealed void K2_GetActorRotation();
+    [UnknownSignature, FinalFunction] public sealed void K2_GetRootComponent();
+    [UnknownSignature] public  void UserConstructionScript();
+}
+
+[Import("/Script/Engine")]
+public class ArrowComponent : SceneComponent {}
+
+[Import("/Script/Engine")]
+public class BillboardComponent {}
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BoxComponent {}
+
+[Import("/Script/Engine")]
+public class Character : Actor {
+    public MovementComponent CharacterMovement;
+}
+
+[Import("/Script/Engine")]
+public class ComponentDelegateBinding {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerCharacter();
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerController();
+}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void BreakTransform();
+    [UnknownSignature, MathFunction] public static sealed void EqualEqual_ObjectObject();
+    [UnknownSignature, MathFunction] public static sealed void MakeTransform();
+}
+
+[Import("/Script/Engine")]
+public class MovementComponent {
+    public ObjectProperty Velocity;
+}
+
+[Import("/Script/Engine")]
+public class PlayerController {
+    [UnknownSignature, VirtualFunction] public virtual void SetControlRotation();
+}
+
+[Import("/Script/Engine")]
+public class PrimitiveComponent {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {
+    [UnknownSignature, FinalFunction] public sealed void K2_GetComponentToWorld();
+    [UnknownSignature, FinalFunction] public sealed void K2_SetRelativeTransform();
+    [UnknownSignature, FinalFunction] public sealed void K2_SetWorldTransform();
+}
+
+[Import("/Script/Engine")]
+public class SCS_Node {}
+
+[Import("/Script/Engine")]
+public class SimpleConstructionScript {}
+
+[Import("/Script/Engine")]
+public class TriggerBox {}
+
+[Import("/Script/Engine")]
+public ComponentDelegateBinding Default__ComponentDelegateBinding;
+
+[Import("/Script/Engine")]
+public SceneComponent Default__SceneComponent;
+
+[Import("/Script/Engine")]
+public ScriptStruct HitResult;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public SCS_Node Default__SCS_Node;
+
+[Import("/Script/Engine")]
+public SimpleConstructionScript Default__SimpleConstructionScript;
+
+[Import("/Script/Engine")]
+public class Default__TriggerBox {
+    public BoxComponent CollisionComp;
+}
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class CapsuleComponent {}
+
+[Import("/Script/Engine")]
+public class CharacterMovementComponent {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public class SpringArmComponent {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Rotator;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Transform;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Vector;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class ThirdPersonCharacter_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+    public BoxComponent Box;
+    public ObjectProperty `HasFinshedSquiddyCutscene2?`;
+}
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class Default__ThirdPersonCharacter_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Config, Parsed, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class TriggerBox_Blueprint_2_C : TriggerBox {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<ArrowComponent> Arrow;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool `cantp?`;
+    [Edit, BlueprintVisible] Struct<Transform> TeleportLocation;
+    [UbergraphFunction, HasDefaults]
+    sealed void ExecuteUbergraph_TriggerBox_Blueprint_2([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        [InstancedReference] Object<PrimitiveComponent> K2Node_ComponentBoundEvent_OverlappedComponent;
+        Object<Actor> K2Node_ComponentBoundEvent_OtherActor;
+        [InstancedReference] Object<PrimitiveComponent> K2Node_ComponentBoundEvent_OtherComp;
+        int K2Node_ComponentBoundEvent_OtherBodyIndex;
+        bool K2Node_ComponentBoundEvent_bFromSweep;
+        [ContainsInstancedReference] const Struct<HitResult> K2Node_ComponentBoundEvent_SweepResult;
+        [InstancedReference] Object<SceneComponent> CallFunc_K2_GetRootComponent_ReturnValue;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_1;
+        Struct<Transform> CallFunc_K2_GetComponentToWorld_ReturnValue;
+        Struct<Rotator> CallFunc_K2_GetActorRotation_ReturnValue;
+        Struct<Vector> CallFunc_BreakTransform_Location;
+        Struct<Rotator> CallFunc_BreakTransform_Rotation;
+        Struct<Vector> CallFunc_BreakTransform_Scale;
+        Struct<Transform> CallFunc_MakeTransform_ReturnValue;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetWorldTransform_SweepHitResult;
+        bool CallFunc_EqualEqual_ObjectObject_ReturnValue;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue;
+
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_TriggerBox_Blueprint_2_10: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+        K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue);
+        K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+        if (!K2Node_DynamicCast_bSuccess) return;
+
+        // Block 3
+        if (!K2Node_DynamicCast_AsThird_Person_Character.`HasFinshedSquiddyCutscene2?`) return;
+
+        // Block 4
+        EX_LetObj(CallFunc_K2_GetRootComponent_ReturnValue,K2Node_ComponentBoundEvent_OtherActor.K2_GetRootComponent());
+        CallFunc_K2_GetComponentToWorld_ReturnValue = this.Arrow.K2_GetComponentToWorld();
+        KismetMathLibrary.BreakTransform(CallFunc_K2_GetComponentToWorld_ReturnValue, CallFunc_BreakTransform_Location, CallFunc_BreakTransform_Rotation, CallFunc_BreakTransform_Scale);
+        CallFunc_MakeTransform_ReturnValue = KismetMathLibrary.MakeTransform(CallFunc_BreakTransform_Location, CallFunc_BreakTransform_Rotation, EX_VectorConst(1, 1, 1));
+        CallFunc_K2_GetRootComponent_ReturnValue.K2_SetWorldTransform(CallFunc_MakeTransform_ReturnValue, false, CallFunc_K2_SetWorldTransform_SweepHitResult, false);
+        EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_1,GameplayStatics.GetPlayerCharacter(this, 0));
+        CallFunc_EqualEqual_ObjectObject_ReturnValue = (bool)(KismetMathLibrary.EqualEqual_ObjectObject(K2Node_ComponentBoundEvent_OtherActor, CallFunc_GetPlayerCharacter_ReturnValue_1));
+        if (!CallFunc_EqualEqual_ObjectObject_ReturnValue) return;
+
+        // Block 5
+        EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_1,GameplayStatics.GetPlayerCharacter(this, 0));
+        CallFunc_K2_GetActorRotation_ReturnValue = CallFunc_GetPlayerCharacter_ReturnValue_1.K2_GetActorRotation();
+        EX_LetObj(CallFunc_GetPlayerController_ReturnValue,GameplayStatics.GetPlayerController(this, 0));
+        CallFunc_GetPlayerController_ReturnValue.SetControlRotation(CallFunc_K2_GetActorRotation_ReturnValue);
+        EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_1,GameplayStatics.GetPlayerCharacter(this, 0));
+        CallFunc_GetPlayerCharacter_ReturnValue_1.CharacterMovement.Velocity = EX_VectorConst(0, 0, 0);
+        return;
+
+        // Block 6
+        ExecuteUbergraph_TriggerBox_Blueprint_2_731_BndEvt__CollisionComponent_K2Node_ComponentBoundEvent_2_ComponentBeginOverlapSignature__DelegateSignature: goto ExecuteUbergraph_TriggerBox_Blueprint_2_10;
+
+        // Block 7
+        ExecuteUbergraph_TriggerBox_Blueprint_2_736:
+
+    }
+
+    [HasOutParms, BlueprintEvent]
+    void BndEvt__CollisionComponent_K2Node_ComponentBoundEvent_2_ComponentBeginOverlapSignature__DelegateSignature([BlueprintVisible, BlueprintReadOnly, InstancedReference] Object<PrimitiveComponent> OverlappedComponent, [BlueprintVisible, BlueprintReadOnly] Object<Actor> OtherActor, [BlueprintVisible, BlueprintReadOnly, InstancedReference] Object<PrimitiveComponent> OtherComp, [BlueprintVisible, BlueprintReadOnly] int OtherBodyIndex, [BlueprintVisible, BlueprintReadOnly] bool bFromSweep, [BlueprintVisible, BlueprintReadOnly, ContainsInstancedReference] const out ref Struct<HitResult> SweepResult) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OverlappedComponent", OverlappedComponent);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherActor", OtherActor);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherComp", OtherComp);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherBodyIndex", OtherBodyIndex);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_bFromSweep", bFromSweep);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SweepResult", SweepResult);
+        this.ExecuteUbergraph_TriggerBox_Blueprint_2(ExecuteUbergraph_TriggerBox_Blueprint_2_731_BndEvt__CollisionComponent_K2Node_ComponentBoundEvent_2_ComponentBeginOverlapSignature__DelegateSignature);
+
+    }
+
+    [Event, HasDefaults, BlueprintCallable, BlueprintEvent]
+    public override void UserConstructionScript() {
+        // Locals
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetRelativeTransform_SweepHitResult;
+
+        // Block 1
+        this.Arrow.K2_SetRelativeTransform(this.TeleportLocation, false, CallFunc_K2_SetRelativeTransform_SweepHitResult, false);
+
+    }
+
+}

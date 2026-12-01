@@ -1,0 +1,58 @@
+class Uending_3character_C : public UCharacter
+{
+public:
+    TArray<unknown> DynamicBindingObjects = {};
+    class USimpleConstructionScript* SimpleConstructionScript = "SimpleConstructionScript'spongebobs_meth/Content/ThirdPersonBP/Blueprints/ending_3character.ending_3character_C:SimpleConstructionScript_0'";
+    class UFunction* UberGraphFunction = "Function'spongebobs_meth/Content/ThirdPersonBP/Blueprints/ending_3character.ending_3character_C:ExecuteUbergraph_ending_3character'";
+    struct FPointerToUberGraphFrame UberGraphFrame = {};
+    float BaseTurnRate = 45;
+    float BaseLookUpRate = 45;
+    float Full Health = 100;
+    float current health = 100;
+    class USkeletalMeshComponent* Mesh = "SkeletalMeshComponent'spongebobs_meth/Content/ThirdPersonBP/Blueprints/ending_3character.Default__ending_3character_C:CharacterMesh0'";
+    class UCharacterMovementComponent* CharacterMovement = "CharacterMovementComponent'spongebobs_meth/Content/ThirdPersonBP/Blueprints/ending_3character.Default__ending_3character_C:CharMoveComp'";
+    class UCapsuleComponent* CapsuleComponent = "CapsuleComponent'spongebobs_meth/Content/ThirdPersonBP/Blueprints/ending_3character.Default__ending_3character_C:CollisionCylinder'";
+    bool bUseControllerRotationYaw = false;
+    class UCapsuleComponent* RootComponent = "CapsuleComponent'spongebobs_meth/Content/ThirdPersonBP/Blueprints/ending_3character.Default__ending_3character_C:CollisionCylinder'";
+    class UStaticMeshComponent* gun;
+    class UBoxComponent* Box;
+    class UCameraComponent* FollowCamera;
+    class USpringArmComponent* CameraBoom;
+    float Meth_bags;
+    bool CanTalkToMrKrab1?;
+    bool disable movement;
+    bool IsInKrabsCutscene1?;
+    bool HasFinishedKrabsCutscene1?;
+    bool HasGivenMethBags?;
+    bool IsInKrabsCutscene2?;
+    bool CanTalkToMrKrabs2?;
+    bool CanTalkToSquidward1?;
+    bool IsInSquiddyCutscene1?;
+    bool HasFinishedKrabsCutscene2?;
+    bool HasFinishedSquiddyCutscene1?;
+    bool CanTalkToPlankton?;
+    bool IsInPlanktonCutscene?;
+    bool HasFinishedPlanktonCutscene?;
+    bool CanTalkToSquiddy2?;
+    bool IsInSquiddyCutscene2?;
+    bool HasFinshedSquiddyCutscene2?;
+    bool CanTalkToSandy1?;
+    bool IsInSandyCutscene1?;
+    bool HasFinishedSandyCutscene1?;
+    bool IsPunching?;
+    int Theifs killed;
+    bool CanTalkToSandy2;
+    bool IsInSandyCutscene2?;
+    bool HasFinishedSandyCutscene2?;
+    bool CanTalkToPatrick1?;
+    bool IsInPatrickCutscene1?;
+    bool HasFinishedPatrickCutscene1?;
+    bool CanTalkToPatrick2?;
+    bool IsInPatrickCutscene2?;
+    bool HasFinishedPatrickCutscene2?;
+    bool Has picked up crate?;
+    float Game Speed;
+    bool Mr Krabs call;
+    bool black screen;
+
+};

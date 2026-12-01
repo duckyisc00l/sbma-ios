@@ -1,0 +1,90 @@
+
+[Import("/Script/PhysXVehicles")]
+public class VehicleAnimInstance {}
+
+[Import("/Script/PhysXVehicles")]
+public ScriptStruct AnimNode_WheelHandler;
+
+[Import("/Script/PhysXVehicles")]
+public VehicleAnimInstance Default__VehicleAnimInstance;
+
+
+[Import("/Script/Engine")]
+public AnimBlueprintGeneratedClass Default__AnimBlueprintGeneratedClass;
+
+[Import("/Script/Engine")]
+public class AnimBlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public ScriptStruct AnimNode_ConvertComponentToLocalSpace;
+
+[Import("/Script/Engine")]
+public ScriptStruct AnimNode_Root;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public ScriptStruct PoseLink;
+
+[Import("/Script/Engine")]
+public class Skeleton {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+
+[Import("/Script/AnimGraphRuntime")]
+public ScriptStruct AnimNode_MeshSpaceRefPose;
+
+
+[Import("/Game/Vehicle/Sedan/Sedan_Skeleton")]
+public Skeleton Sedan_Skeleton;
+
+
+[Transient, Parsed, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class Sedan_AnimBP_C : VehicleAnimInstance {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    Struct<AnimNode_Root> AnimGraphNode_Root;
+    Struct<AnimNode_ConvertComponentToLocalSpace> AnimGraphNode_ComponentToLocalSpace;
+    Struct<AnimNode_MeshSpaceRefPose> AnimGraphNode_MeshRefPose;
+    Struct<AnimNode_WheelHandler> AnimGraphNode_WheelHandler;
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_Sedan_AnimBP([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent]
+    void AnimGraph(out Struct<PoseLink> AnimGraph) {
+        // Block 1
+        AnimGraph = EX_StructConst(PoseLink, 24, -1);
+
+    }
+
+}

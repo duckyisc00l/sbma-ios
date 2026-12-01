@@ -1,0 +1,76 @@
+class ABP_GoodSky_C : public AActor
+{
+public:
+    class USimpleConstructionScript* SimpleConstructionScript = "SimpleConstructionScript'spongebobs_meth/Content/GoodSky/Blueprint/BP_GoodSky.BP_GoodSky_C:SimpleConstructionScript_0'";
+    class UFunction* UberGraphFunction = "Function'spongebobs_meth/Content/GoodSky/Blueprint/BP_GoodSky.BP_GoodSky_C:ExecuteUbergraph_BP_GoodSky'";
+    struct FPointerToUberGraphFrame UberGraphFrame = {};
+    float └ How long is a day in the game? ( Unit : Minute ) = 1;
+    bool Enable Time of Day = true;
+    enum Enum_GoodSky_Clouds_Coverage SkyCloudsCoveragePreset = Enum_GoodSky_Clouds_Coverage::NewEnumerator0;
+    class UCurveLinearColor* Curve_BaseCloudColor = "CurveLinearColor'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_BaseCloudColor.Curve_GoodSky_BaseCloudColor'";
+    class UCurveLinearColor* Curve_DomeColor = "CurveLinearColor'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_DomeColor.Curve_GoodSky_DomeColor'";
+    class UCurveLinearColor* Curve_AllOverlayColor = "CurveLinearColor'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_AllOverlayColor.Curve_GoodSky_AllOverlayColor'";
+    class UCurveFloat* Curve_StarsTime = "CurveFloat'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_Stars.Curve_GoodSky_Stars'";
+    class UCurveVector* Curve_SunDirection = "CurveVector'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_SunDirection_Vector.Curve_GoodSky_SunDirection_Vector'";
+    enum Enum_GoodSky_Effects SkyEffect = Enum_GoodSky_Effects::NewEnumerator3;
+    float Global Texture Move Speed = 1;
+    struct FLinearColor Global Overlay Color = FLinearColor(1, 1, 1, 1);
+    float Global Horizon Fog Falloff = 1;
+    float Clouds Behind Effect Intensity = 1;
+    struct FLinearColor Moon Overlay Color = FLinearColor(1, 1, 1, 1);
+    float Moon Size = 1;
+    float Moon Brightness = 1;
+    float Sun Size = 1;
+    float Sun Brightness = 1;
+    struct FLinearColor Stars Overlay  Color = FLinearColor(1, 1, 1, 1);
+    float Stars Brightness = 1;
+    float Stars UVTile = 1;
+    float Lightning Brightness = 1;
+    class UCurveFloat* Curve_SunLight = "CurveFloat'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_SunLight.Curve_GoodSky_SunLight'";
+    struct FLinearColor Lightning Overlay Color = FLinearColor(1, 1, 1, 1);
+    float ├ Moon Eclipse Offset = 0.2;
+    struct FRotator Get Present Rotator = FRotator(0, 0, 0);
+    float East / West = 1;
+    class UCurveVector* Curve_BackGroundHorizonColor = "CurveVector'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_horizon_Color.Curve_GoodSky_horizon_Color'";
+    bool ArrowTool  Visible = true;
+    bool ArrowTool  Hidden In Game = true;
+    float Sun Disappear In Horizon = 1;
+    class UCurveVector* Curve_SunDirection_0 = "CurveVector'spongebobs_meth/Content/GoodSky/Source/Data/Curve/Curve_GoodSky_SunDirection_Vector1.Curve_GoodSky_SunDirection_Vector1'";
+    float Lightning Frequency = 0.5;
+    struct FActorTickFunction PrimaryActorTick = {
+        "bCanEverTick": true
+    };
+    class USceneComponent* SunSphere_Group;
+    class UStaticMeshComponent* StarMesh;
+    class USceneComponent* Mesh_Group;
+    class UStaticMeshComponent* SunMesh;
+    class UArrowComponent* NOW_Arrow;
+    class UStaticMeshComponent* Sky Ring;
+    class USceneComponent* NowTime_Arrow_Group;
+    class UArrowComponent* SunRiseArrow_Group;
+    class USceneComponent* ArrowTool;
+    class UTextRenderComponent* TextRender;
+    class UStaticMeshComponent* StaticMesh;
+    class USceneComponent* DefaultSceneRoot;
+    bool Refresh Sky Shader( For direction actor );
+    class UDirectionalLight* └ Directional light actor ( For Custom Mode );
+    bool Enable Auto Day / Night Cycle In Game?;
+    float └ Time of Day ( For Custom Mode );
+    Enum_GoodSky_Preset SkyPreset;
+    Enum_GoodSky_Style_Clouds SkyCloudsStyle;
+    class UMaterialInstanceDynamic* SkyMaterial;
+    FName SelectSkyName;
+    Enum_GoodSky_MeshType SkyMesh;
+    bool UseRandomTime( For Custom Mode );
+    bool Use All Random;
+    float Moon Move;
+    float Stars Falloff Intensity;
+    float Get Present Time of Day;
+    int Moon Eclipse Intensity;
+    float └ Moon Eclipse Rotator;
+    float Get Rotator To Time of Day;
+    float Temp Time of Day;
+    float x;
+    float y;
+
+};

@@ -1,0 +1,246 @@
+
+[Import("/Script/UMG")]
+public Button Default__Button;
+
+[Import("/Script/UMG")]
+public ButtonSlot Default__ButtonSlot;
+
+[Import("/Script/UMG")]
+public CanvasPanel Default__CanvasPanel;
+
+[Import("/Script/UMG")]
+public CanvasPanelSlot Default__CanvasPanelSlot;
+
+[Import("/Script/UMG")]
+public class Button {
+    [UnknownSignature, VirtualFunction] public virtual void SetVisibility();
+}
+
+[Import("/Script/UMG")]
+public class ButtonSlot {}
+
+[Import("/Script/UMG")]
+public class CanvasPanel {}
+
+[Import("/Script/UMG")]
+public class CanvasPanelSlot {}
+
+[Import("/Script/UMG")]
+public class Image {
+    [UnknownSignature, VirtualFunction] public virtual void SetVisibility();
+}
+
+[Import("/Script/UMG")]
+public class TextBlock {
+    [UnknownSignature, VirtualFunction] public virtual void SetVisibility();
+}
+
+[Import("/Script/UMG")]
+public class UserWidget {}
+
+[Import("/Script/UMG")]
+public class WidgetBlueprintGeneratedClass {}
+
+[Import("/Script/UMG")]
+public class WidgetTree {}
+
+[Import("/Script/UMG")]
+public Image Default__Image;
+
+[Import("/Script/UMG")]
+public TextBlock Default__TextBlock;
+
+[Import("/Script/UMG")]
+public UserWidget Default__UserWidget;
+
+[Import("/Script/UMG")]
+public WidgetBlueprintGeneratedClass Default__WidgetBlueprintGeneratedClass;
+
+[Import("/Script/UMG")]
+public WidgetTree Default__WidgetTree;
+
+
+[Import("/Script/Engine")]
+public class ComponentDelegateBinding {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void OpenLevel();
+}
+
+[Import("/Script/Engine")]
+public static class KismetSystemLibrary {
+    [UnknownSignature, MathFunction] public static sealed void LaunchURL();
+    [UnknownSignature, MathFunction] public static sealed void QuitGame();
+}
+
+[Import("/Script/Engine")]
+public ComponentDelegateBinding Default__ComponentDelegateBinding;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public class Font {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+
+[Import("/Game/UI/Spongebob_font_Font")]
+public Font Spongebob_font_Font;
+
+
+[Parsed, ReplicationDataIsSetUp, EditInlineNew, CompiledFromBlueprint, DefaultToInstanced, HasInstancedReference]
+class main_menu_C : UserWidget {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> back;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> Black;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> Credits;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> credstext;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> gab;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> gman;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> Play;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> quit;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> runnin;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> TextBlock_3;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> TextBlock_5;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> TextBlock_213;
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_main_menu([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_main_menu_10: KismetSystemLibrary.LaunchURL("https://www.youtube.com/channel/UChHad5mbz8kEHOvmHCFu-JA/videos");
+        return;
+
+        // Block 3
+        ExecuteUbergraph_main_menu_90_BndEvt__Play_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature: GameplayStatics.OpenLevel(this, EX_NameConst("ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24"), true, "");
+        return;
+
+        // Block 4
+        ExecuteUbergraph_main_menu_122_BndEvt__Credits_K2Node_ComponentBoundEvent_1_OnButtonPressedEvent__DelegateSignature: this.Play.SetVisibility((byte)(2));
+        this.Credits.SetVisibility((byte)(2));
+        this.quit.SetVisibility((byte)(2));
+        this.Black.SetVisibility((byte)(0));
+        this.credstext.SetVisibility((byte)(0));
+        this.back.SetVisibility((byte)(0));
+        this.gab.SetVisibility((byte)(0));
+        this.gman.SetVisibility((byte)(0));
+        this.TextBlock_3.SetVisibility((byte)(0));
+        this.TextBlock_213.SetVisibility((byte)(0));
+        this.TextBlock_5.SetVisibility((byte)(0));
+        this.runnin.SetVisibility((byte)(0));
+        return;
+
+        // Block 5
+        ExecuteUbergraph_main_menu_583_BndEvt__back_K2Node_ComponentBoundEvent_2_OnButtonPressedEvent__DelegateSignature: this.Play.SetVisibility((byte)(0));
+        this.Credits.SetVisibility((byte)(0));
+        this.quit.SetVisibility((byte)(0));
+        this.Black.SetVisibility((byte)(2));
+        this.credstext.SetVisibility((byte)(2));
+        this.back.SetVisibility((byte)(2));
+        this.gman.SetVisibility((byte)(2));
+        this.gab.SetVisibility((byte)(2));
+        this.TextBlock_3.SetVisibility((byte)(2));
+        this.TextBlock_213.SetVisibility((byte)(2));
+        this.TextBlock_5.SetVisibility((byte)(2));
+        this.runnin.SetVisibility((byte)(2));
+        return;
+
+        // Block 6
+        ExecuteUbergraph_main_menu_1044_BndEvt__quit_K2Node_ComponentBoundEvent_3_OnButtonPressedEvent__DelegateSignature: KismetSystemLibrary.QuitGame(this, EX_NoObject(), (byte)(0), false);
+        return;
+
+        // Block 7
+        ExecuteUbergraph_main_menu_1064_BndEvt__gab_K2Node_ComponentBoundEvent_4_OnButtonPressedEvent__DelegateSignature: KismetSystemLibrary.LaunchURL("https://www.youtube.com/channel/UCWr30UZwacIXAdu3-YJdK9w");
+        return;
+
+        // Block 8
+        ExecuteUbergraph_main_menu_1137_BndEvt__gman_K2Node_ComponentBoundEvent_5_OnButtonPressedEvent__DelegateSignature: KismetSystemLibrary.LaunchURL("https://www.youtube.com/channel/UCKnBdnhauNyrkHEa04BFhUw");
+        return;
+
+        // Block 9
+        ExecuteUbergraph_main_menu_1210_BndEvt__runnin_K2Node_ComponentBoundEvent_6_OnButtonPressedEvent__DelegateSignature: goto ExecuteUbergraph_main_menu_10;
+
+        // Block 10
+        ExecuteUbergraph_main_menu_1215:
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__runnin_K2Node_ComponentBoundEvent_6_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_main_menu(ExecuteUbergraph_main_menu_1210_BndEvt__runnin_K2Node_ComponentBoundEvent_6_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__gman_K2Node_ComponentBoundEvent_5_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_main_menu(ExecuteUbergraph_main_menu_1137_BndEvt__gman_K2Node_ComponentBoundEvent_5_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__gab_K2Node_ComponentBoundEvent_4_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_main_menu(ExecuteUbergraph_main_menu_1064_BndEvt__gab_K2Node_ComponentBoundEvent_4_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__quit_K2Node_ComponentBoundEvent_3_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_main_menu(ExecuteUbergraph_main_menu_1044_BndEvt__quit_K2Node_ComponentBoundEvent_3_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__back_K2Node_ComponentBoundEvent_2_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_main_menu(ExecuteUbergraph_main_menu_583_BndEvt__back_K2Node_ComponentBoundEvent_2_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__Credits_K2Node_ComponentBoundEvent_1_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_main_menu(ExecuteUbergraph_main_menu_122_BndEvt__Credits_K2Node_ComponentBoundEvent_1_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__Play_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_main_menu(ExecuteUbergraph_main_menu_90_BndEvt__Play_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+}

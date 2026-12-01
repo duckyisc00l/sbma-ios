@@ -1,0 +1,268 @@
+
+[Import("/Script/Engine")]
+public class Default__BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class HUD {
+    [UnknownSignature, FinalFunction] public sealed void DrawText();
+    [UnknownSignature, FinalFunction] public sealed void GetOwningPawn();
+    [UnknownSignature] public  void ReceiveDrawHUD();
+}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Conv_IntToFloat();
+    [UnknownSignature, MathFunction] public static sealed void Divide_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void Multiply_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void SelectColor();
+}
+
+[Import("/Script/Engine")]
+public static class KismetStringLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Concat_StrStr();
+}
+
+[Import("/Script/Engine")]
+public class Pawn {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {}
+
+[Import("/Script/Engine")]
+public class SCS_Node {}
+
+[Import("/Script/Engine")]
+public class SimpleConstructionScript {}
+
+[Import("/Script/Engine")]
+public HUD Default__HUD;
+
+[Import("/Script/Engine")]
+public SceneComponent Default__SceneComponent;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public SCS_Node Default__SCS_Node;
+
+[Import("/Script/Engine")]
+public SimpleConstructionScript Default__SimpleConstructionScript;
+
+[Import("/Script/Engine")]
+public class BoxComponent {}
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class Font {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public class SpringArmComponent {}
+
+[Import("/Script/Engine")]
+public class StaticMeshComponent {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct LinearColor;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StrProperty {}
+
+
+[Import("/Game/VehicleBP/Sedan/Sedan")]
+public class Sedan_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public CameraComponent CameraComponent_3;
+    public SceneComponent Scene_GEN_VARIABLE;
+    public SkeletalMeshComponent SkeletalMesh_GEN_VARIABLE;
+    public SpringArmComponent SpringArmComponent_0;
+    public StaticMeshComponent boat_DrawCall_0_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent Scene;
+    public SkeletalMeshComponent SkeletalMesh;
+    public StaticMeshComponent boat_DrawCall_0;
+    public ObjectProperty IsInCar;
+    public ObjectProperty `Speed Display String`;
+    public ObjectProperty GearDisplayReverseColor;
+    public ObjectProperty GearDisplayColor;
+    public ObjectProperty InReverseGear;
+    public ObjectProperty `Gear Display String`;
+}
+
+[Import("/Game/VehicleBP/Sedan/Sedan")]
+public class Default__Sedan_C {
+    public SkeletalMeshComponent VehicleMesh;
+    public WheeledVehicleMovementComponent4W MovementComp;
+}
+
+
+[Import("/Engine/EngineFonts/RobotoDistanceField")]
+public Font RobotoDistanceField;
+
+
+[Config, Transient, Parsed, NotPlaceable, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class VehicleHUD_C : HUD {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> DefaultSceneRoot;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float HUDXRatio;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float HUDYRatio;
+    [Edit, BlueprintVisible, DisableEditOnInstance] string SpeedDisplay;
+    [Edit, BlueprintVisible, DisableEditOnInstance] string GearDisplay;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool HudVisible;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool InReverse;
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_VehicleHUD([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        Object<Pawn> CallFunc_GetOwningPawn_ReturnValue;
+        Object<Sedan_C> K2Node_DynamicCast_AsSedan;
+        bool K2Node_DynamicCast_bSuccess;
+        int K2Node_Event_SizeX;
+        int K2Node_Event_SizeY;
+        float CallFunc_Conv_IntToFloat_ReturnValue;
+        float CallFunc_Divide_FloatFloat_ReturnValue;
+        float CallFunc_Conv_IntToFloat_ReturnValue_1;
+        float CallFunc_Divide_FloatFloat_ReturnValue_1;
+        float CallFunc_Multiply_FloatFloat_ReturnValue;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_1;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_2;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_3;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_4;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_5;
+        Object<Pawn> CallFunc_GetOwningPawn_ReturnValue_1;
+        Object<Pawn> CallFunc_GetOwningPawn_ReturnValue_2;
+        Object<Sedan_C> K2Node_DynamicCast_AsSedan_1;
+        bool K2Node_DynamicCast_bSuccess_1;
+        Object<Sedan_C> K2Node_DynamicCast_AsSedan_2;
+        bool K2Node_DynamicCast_bSuccess_2;
+        Struct<LinearColor> CallFunc_SelectColor_ReturnValue;
+        string CallFunc_Concat_StrStr_ReturnValue;
+
+        while (true) {
+            // Block 1
+            goto EntryPoint;
+
+            // Block 2
+            ExecuteUbergraph_VehicleHUD_15: EX_LetObj(CallFunc_GetOwningPawn_ReturnValue,this.GetOwningPawn());
+            K2Node_DynamicCast_AsSedan = EX_DynamicCast("Sedan_C", CallFunc_GetOwningPawn_ReturnValue);
+            K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsSedan);
+            if (!K2Node_DynamicCast_bSuccess) break;
+
+            // Block 3
+
+            if (K2Node_DynamicCast_AsSedan.IsInCar) {
+                // Block 4
+                break;
+
+            }
+
+
+            ExecuteUbergraph_VehicleHUD_147:
+            while (true) {
+                while (true) {
+                    // Block 5
+                    CallFunc_Conv_IntToFloat_ReturnValue_1 = KismetMathLibrary.Conv_IntToFloat(K2Node_Event_SizeX);
+                    CallFunc_Divide_FloatFloat_ReturnValue_1 = KismetMathLibrary.Divide_FloatFloat(CallFunc_Conv_IntToFloat_ReturnValue_1, 1280f);
+                    this.HUDXRatio = CallFunc_Divide_FloatFloat_ReturnValue_1;
+                    break;
+
+                }
+
+
+                // Block 6
+                ExecuteUbergraph_VehicleHUD_264: CallFunc_Conv_IntToFloat_ReturnValue = KismetMathLibrary.Conv_IntToFloat(K2Node_Event_SizeY);
+                CallFunc_Divide_FloatFloat_ReturnValue = KismetMathLibrary.Divide_FloatFloat(CallFunc_Conv_IntToFloat_ReturnValue, 720f);
+                this.HUDYRatio = CallFunc_Divide_FloatFloat_ReturnValue;
+                break;
+
+            }
+
+
+            // Block 7
+            ExecuteUbergraph_VehicleHUD_371: EX_LetObj(CallFunc_GetOwningPawn_ReturnValue_1,this.GetOwningPawn());
+            K2Node_DynamicCast_AsSedan_1 = EX_DynamicCast("Sedan_C", CallFunc_GetOwningPawn_ReturnValue_1);
+            K2Node_DynamicCast_bSuccess_1 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsSedan_1);
+            if (!K2Node_DynamicCast_bSuccess_1) break;
+
+            // Block 8
+            CallFunc_Multiply_FloatFloat_ReturnValue = KismetMathLibrary.Multiply_FloatFloat(805f, this.HUDXRatio);
+            CallFunc_Multiply_FloatFloat_ReturnValue_1 = KismetMathLibrary.Multiply_FloatFloat(1.4f, this.HUDYRatio);
+            CallFunc_Multiply_FloatFloat_ReturnValue_2 = KismetMathLibrary.Multiply_FloatFloat(455f, this.HUDYRatio);
+            this.DrawText(K2Node_DynamicCast_AsSedan_1.`Speed Display String`, EX_StructConst(LinearColor, 16, 1f, 1f, 1f, 1f), CallFunc_Multiply_FloatFloat_ReturnValue, CallFunc_Multiply_FloatFloat_ReturnValue_2, RobotoDistanceField, CallFunc_Multiply_FloatFloat_ReturnValue_1, false);
+            EX_LetObj(CallFunc_GetOwningPawn_ReturnValue_2,this.GetOwningPawn());
+            K2Node_DynamicCast_AsSedan_2 = EX_DynamicCast("Sedan_C", CallFunc_GetOwningPawn_ReturnValue_2);
+            K2Node_DynamicCast_bSuccess_2 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsSedan_2);
+            if (!K2Node_DynamicCast_bSuccess_2) break;
+
+            // Block 9
+            CallFunc_Multiply_FloatFloat_ReturnValue_3 = KismetMathLibrary.Multiply_FloatFloat(805f, this.HUDXRatio);
+            CallFunc_Multiply_FloatFloat_ReturnValue_4 = KismetMathLibrary.Multiply_FloatFloat(1.4f, this.HUDYRatio);
+            CallFunc_Multiply_FloatFloat_ReturnValue_5 = KismetMathLibrary.Multiply_FloatFloat(500f, this.HUDYRatio);
+            CallFunc_SelectColor_ReturnValue = KismetMathLibrary.SelectColor(K2Node_DynamicCast_AsSedan_2.GearDisplayReverseColor, K2Node_DynamicCast_AsSedan_2.GearDisplayColor, K2Node_DynamicCast_AsSedan_2.InReverseGear);
+            CallFunc_Concat_StrStr_ReturnValue = KismetStringLibrary.Concat_StrStr("Gear:", K2Node_DynamicCast_AsSedan_2.`Gear Display String`);
+            this.DrawText(CallFunc_Concat_StrStr_ReturnValue, CallFunc_SelectColor_ReturnValue, CallFunc_Multiply_FloatFloat_ReturnValue_3, CallFunc_Multiply_FloatFloat_ReturnValue_5, RobotoDistanceField, CallFunc_Multiply_FloatFloat_ReturnValue_4, false);
+            break;
+
+            // Block 10
+            ExecuteUbergraph_VehicleHUD_1178_ReceiveDrawHUD: goto ExecuteUbergraph_VehicleHUD_15;
+
+        }
+
+
+        // Block 11
+        ExecuteUbergraph_VehicleHUD_1183:
+
+    }
+
+    [BlueprintCosmetic, Event, BlueprintEvent]
+    public override void ReceiveDrawHUD([BlueprintVisible, BlueprintReadOnly] int SizeX, [BlueprintVisible, BlueprintReadOnly] int SizeY) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_Event_SizeX", SizeX);
+        EX_LetValueOnPersistentFrame("K2Node_Event_SizeY", SizeY);
+        this.ExecuteUbergraph_VehicleHUD(ExecuteUbergraph_VehicleHUD_1178_ReceiveDrawHUD);
+
+    }
+
+}

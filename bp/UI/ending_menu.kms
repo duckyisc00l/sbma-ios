@@ -1,0 +1,160 @@
+
+[Import("/Script/UMG")]
+public Button Default__Button;
+
+[Import("/Script/UMG")]
+public ButtonSlot Default__ButtonSlot;
+
+[Import("/Script/UMG")]
+public CanvasPanel Default__CanvasPanel;
+
+[Import("/Script/UMG")]
+public CanvasPanelSlot Default__CanvasPanelSlot;
+
+[Import("/Script/UMG")]
+public class Button {}
+
+[Import("/Script/UMG")]
+public class ButtonSlot {}
+
+[Import("/Script/UMG")]
+public class CanvasPanel {}
+
+[Import("/Script/UMG")]
+public class CanvasPanelSlot {}
+
+[Import("/Script/UMG")]
+public class Image {}
+
+[Import("/Script/UMG")]
+public class TextBlock {}
+
+[Import("/Script/UMG")]
+public class UserWidget {}
+
+[Import("/Script/UMG")]
+public class WidgetBlueprintGeneratedClass {}
+
+[Import("/Script/UMG")]
+public class WidgetTree {}
+
+[Import("/Script/UMG")]
+public Image Default__Image;
+
+[Import("/Script/UMG")]
+public TextBlock Default__TextBlock;
+
+[Import("/Script/UMG")]
+public UserWidget Default__UserWidget;
+
+[Import("/Script/UMG")]
+public WidgetBlueprintGeneratedClass Default__WidgetBlueprintGeneratedClass;
+
+[Import("/Script/UMG")]
+public WidgetTree Default__WidgetTree;
+
+
+[Import("/Script/Engine")]
+public class ComponentDelegateBinding {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void OpenLevel();
+}
+
+[Import("/Script/Engine")]
+public ComponentDelegateBinding Default__ComponentDelegateBinding;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public class Font {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+
+[Import("/Game/UI/Spongebob_font_Font")]
+public Font Spongebob_font_Font;
+
+
+[Parsed, ReplicationDataIsSetUp, EditInlineNew, CompiledFromBlueprint, DefaultToInstanced, HasInstancedReference]
+class ending_menu_C : UserWidget {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> Image_308;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> KillMrkrabs;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> killpatrick;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> Killyourself;
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_ending_menu([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_ending_menu_10: GameplayStatics.OpenLevel(this, EX_NameConst("ending_2"), true, "");
+        return;
+
+        // Block 3
+        ExecuteUbergraph_ending_menu_42_BndEvt__Killyourself_K2Node_ComponentBoundEvent_1_OnButtonPressedEvent__DelegateSignature: GameplayStatics.OpenLevel(this, EX_NameConst("ending_3"), true, "");
+        return;
+
+        // Block 4
+        ExecuteUbergraph_ending_menu_74_BndEvt__KillMrkrabs_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature: GameplayStatics.OpenLevel(this, EX_NameConst("ending_1"), true, "");
+        return;
+
+        // Block 5
+        ExecuteUbergraph_ending_menu_106_BndEvt__killpatrick_K2Node_ComponentBoundEvent_2_OnButtonPressedEvent__DelegateSignature: goto ExecuteUbergraph_ending_menu_10;
+
+        // Block 6
+        ExecuteUbergraph_ending_menu_111:
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__killpatrick_K2Node_ComponentBoundEvent_2_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_ending_menu(ExecuteUbergraph_ending_menu_106_BndEvt__killpatrick_K2Node_ComponentBoundEvent_2_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__KillMrkrabs_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_ending_menu(ExecuteUbergraph_ending_menu_74_BndEvt__KillMrkrabs_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__Killyourself_K2Node_ComponentBoundEvent_1_OnButtonPressedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_ending_menu(ExecuteUbergraph_ending_menu_42_BndEvt__Killyourself_K2Node_ComponentBoundEvent_1_OnButtonPressedEvent__DelegateSignature);
+
+    }
+
+}

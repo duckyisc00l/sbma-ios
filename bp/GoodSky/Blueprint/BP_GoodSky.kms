@@ -1,0 +1,1686 @@
+
+[Import("/Script/Engine")]
+public Actor Default__Actor;
+
+[Import("/Script/Engine")]
+public ArrowComponent Default__ArrowComponent;
+
+[Import("/Script/Engine")]
+public class Default__BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class Actor {
+    [UnknownSignature, FinalFunction] public sealed void K2_GetActorRotation();
+    [UnknownSignature, FinalFunction] public sealed void K2_SetActorRotation();
+    [UnknownSignature] public  void ReceiveBeginPlay();
+    [UnknownSignature] public  void ReceiveTick();
+    [UnknownSignature, FinalFunction] public sealed void SetActorTickEnabled();
+    [UnknownSignature] public  void UserConstructionScript();
+}
+
+[Import("/Script/Engine")]
+public class ArrowComponent : SceneComponent {}
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class CurveFloat {
+    [UnknownSignature, FinalFunction] public sealed void GetFloatValue();
+}
+
+[Import("/Script/Engine")]
+public class CurveLinearColor {
+    [UnknownSignature, VirtualFunction] public virtual void GetLinearColorValue();
+}
+
+[Import("/Script/Engine")]
+public class CurveVector {
+    [UnknownSignature, FinalFunction] public sealed void GetVectorValue();
+}
+
+[Import("/Script/Engine")]
+public class DataTableFunctionLibrary {
+    [UnknownSignature, FinalFunction] public sealed void GetDataTableRowFromName();
+}
+
+[Import("/Script/Engine")]
+public class DirectionalLight : Actor {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetRealTimeSeconds();
+}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Abs();
+    [UnknownSignature, MathFunction] public static sealed void Add_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void BooleanAND();
+    [UnknownSignature, MathFunction] public static sealed void BreakRotator();
+    [UnknownSignature, MathFunction] public static sealed void BreakVector();
+    [UnknownSignature, MathFunction] public static sealed void Conv_IntToFloat();
+    [UnknownSignature, MathFunction] public static sealed void Conv_LinearColorToVector();
+    [UnknownSignature, MathFunction] public static sealed void Conv_RotatorToVector();
+    [UnknownSignature, MathFunction] public static sealed void Conv_VectorToLinearColor();
+    [UnknownSignature, MathFunction] public static sealed void Divide_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void Greater_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void GreaterEqual_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void LessEqual_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void MakeRotator();
+    [UnknownSignature, MathFunction] public static sealed void MapRangeUnclamped();
+    [UnknownSignature, MathFunction] public static sealed void Multiply_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void Multiply_VectorVector();
+    [UnknownSignature, MathFunction] public static sealed void NotEqual_ByteByte();
+    [UnknownSignature, MathFunction] public static sealed void NotEqual_IntInt();
+    [UnknownSignature, MathFunction] public static sealed void Percent_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void RandomFloatInRange();
+    [UnknownSignature, MathFunction] public static sealed void RandomIntegerInRange();
+    [UnknownSignature, MathFunction] public static sealed void Subtract_FloatFloat();
+}
+
+[Import("/Script/Engine")]
+public static class KismetSystemLibrary {
+    [UnknownSignature, MathFunction] public static sealed void IsValid();
+}
+
+[Import("/Script/Engine")]
+public class MaterialInstanceDynamic {
+    [UnknownSignature, FinalFunction] public sealed void K2_GetScalarParameterValue();
+    [UnknownSignature, FinalFunction] public sealed void K2_GetVectorParameterValue();
+    [UnknownSignature, FinalFunction] public sealed void SetScalarParameterValue();
+    [UnknownSignature, FinalFunction] public sealed void SetTextureParameterValue();
+    [UnknownSignature, FinalFunction] public sealed void SetVectorParameterValue();
+}
+
+[Import("/Script/Engine")]
+public class SceneComponent {
+    [UnknownSignature, FinalFunction] public sealed void K2_SetRelativeLocation();
+    [UnknownSignature, FinalFunction] public sealed void K2_SetRelativeRotation();
+    [UnknownSignature, FinalFunction] public sealed void K2_SetWorldRotation();
+    [UnknownSignature, FinalFunction] public sealed void SetHiddenInGame();
+    [UnknownSignature, FinalFunction] public sealed void SetVisibility();
+}
+
+[Import("/Script/Engine")]
+public class SCS_Node {}
+
+[Import("/Script/Engine")]
+public class SimpleConstructionScript {}
+
+[Import("/Script/Engine")]
+public class StaticMeshComponent : SceneComponent {
+    [UnknownSignature, VirtualFunction] public virtual void SetStaticMesh();
+    [UnknownSignature, VirtualFunction] public virtual void CreateDynamicMaterialInstance();
+}
+
+[Import("/Script/Engine")]
+public class TextRenderComponent {}
+
+[Import("/Script/Engine")]
+public DataTableFunctionLibrary Default__DataTableFunctionLibrary;
+
+[Import("/Script/Engine")]
+public SceneComponent Default__SceneComponent;
+
+[Import("/Script/Engine")]
+public ScriptStruct HitResult;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public SCS_Node Default__SCS_Node;
+
+[Import("/Script/Engine")]
+public SimpleConstructionScript Default__SimpleConstructionScript;
+
+[Import("/Script/Engine")]
+public StaticMeshComponent Default__StaticMeshComponent;
+
+[Import("/Script/Engine")]
+public TextRenderComponent Default__TextRenderComponent;
+
+[Import("/Script/Engine")]
+public class DataTable {}
+
+[Import("/Script/Engine")]
+public class Material {}
+
+[Import("/Script/Engine")]
+public class StaticMesh {}
+
+[Import("/Script/Engine")]
+public class Texture2D {}
+
+[Import("/Script/Engine")]
+public class UserDefinedEnum {}
+
+[Import("/Script/Engine")]
+public class UserDefinedStruct {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct LinearColor;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Rotator;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Vector;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class NameProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ByteProperty {}
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_F")]
+public Texture2D T_GoodSky_clouds_F;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_E")]
+public Texture2D T_GoodSky_clouds_E;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_D")]
+public Texture2D T_GoodSky_clouds_D;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_C")]
+public Texture2D T_GoodSky_clouds_C;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_A")]
+public Texture2D T_GoodSky_clouds_A;
+
+
+[Import("/Game/GoodSky/Source/Mesh/SM_GoodSky_Sphere")]
+public StaticMesh SM_GoodSky_Sphere;
+
+
+[Import("/Game/GoodSky/Source/Mesh/SM_GoodSky_Hemisphere")]
+public StaticMesh SM_GoodSky_Hemisphere;
+
+
+[Import("/Game/GoodSky/Source/Materials/M_GoodSky_Sun_Stars_Moon")]
+public Material M_GoodSky_Sun_Stars_Moon;
+
+
+[Import("/Game/GoodSky/Source/Materials/M_GoodSky_Sun_Stars")]
+public Material M_GoodSky_Sun_Stars;
+
+
+[Import("/Game/GoodSky/Source/Materials/M_GoodSky_Storm")]
+public Material M_GoodSky_Storm;
+
+
+[Import("/Game/GoodSky/Source/Materials/M_GoodSky_Moon")]
+public Material M_GoodSky_Moon;
+
+
+[Import("/Game/GoodSky/Source/Materials/M_GoodSky_Base")]
+public Material M_GoodSky_Base;
+
+
+[Import("/Game/GoodSky/Source/Data/Structure/Structure_GoodSky")]
+public class Structure_GoodSky {
+    public ObjectProperty Global_GlobalTimeSpeed_230_85696CD6479B05C1B365EEBC2D13AA5E;
+    public ObjectProperty Global_GlobalDesaturationIntensity_254_853055FE4274ED4891DB6FAB9E07B9ED;
+    public ObjectProperty GlobalGlobalOverlayColor_144_B7F58EC84AD34B34C74DBBAB9E3C2F46;
+    public ObjectProperty GlobalTimeFloatInput_145_78F9E4244346905926690AB3513D5917;
+    public ObjectProperty BackgroundZenithAreaFalloffIntensity_146_471229CF4C31C8E0ABB93096315A7C69;
+    public ObjectProperty BackgroundBackgroundOverlaycolor_222_004689DD48226FF20E11E5985A83F0CF;
+    public ObjectProperty BackgroundBackgroundHorizonColor_224_8A5C82DC4930BBEA0C4D6385F4149D68;
+    public ObjectProperty BackgroundSkyDomeColor_227_7BAE59164E040A633CF2C58B2FE3A2A6;
+    public ObjectProperty CloudsAllCloudsOverlaycolor_221_02E3AE3340BD2B4A6278E5B96B8CA139;
+    public ObjectProperty CloudsAllCloudsFalloffIntensity_152_FCF09CA7436F7DAD3ED007B5E6DB562C;
+    public ObjectProperty CloudsMainCloudIntensity_153_DC5A030348C555879A7C7CBBD39F1622;
+    public ObjectProperty CloudsMainFalloffIntensity_154_AD48590B4899E584DA8A52AF01A4A29F;
+    public ObjectProperty CloudsSecondCloudIntensity_155_20EEA3854D48CF611003FF8F4D6C5A20;
+    public ObjectProperty CloudsSecondFalloffIntensity_156_04F6B25749468AF57D46378D23F7C529;
+    public ObjectProperty CloudsThirdCloudsIntensity_157_8C1C189244390DB0EE1524A982C53206;
+    public ObjectProperty CloudsDetailCloudsColor_158_211005B54CF06D93B1B0AE95330E86C7;
+    public ObjectProperty CloudsDetailCloudsIntensity_159_63A3078C41472D3CF538DB85501E29E1;
+    public ObjectProperty Sun_UseSun_160_032921CA48E2728FB7228E8A34D8F554;
+    public ObjectProperty Sun_SunSelfRadius_161_87093D6C4DA2BE7DC32F0D99B25BE69C;
+    public ObjectProperty Sun_SunSelfBrightnessIntensity_162_942EE01C443ECF657371899C814B6B52;
+    public ObjectProperty Sun_SunSelfcolor_163_53683D4846E9616DC5DD7397AC4D63BB;
+    public ObjectProperty Sun_SunGlowColor_164_066E4AFC4D91C82EDEF7609EB6CE45F4;
+    public ObjectProperty Sun_SunGlowBrightnessIntensity_165_E08622354562A48652BCDAB86E746C17;
+    public ObjectProperty Sun_SunGlowAreaSmooth_166_A9DACC7B414171061BBAB89A6FD2D205;
+    public ObjectProperty Sun_SunGlowRadius_167_27A63B6D4CFFB071A7ECDFBCC8ABEF06;
+    public ObjectProperty Sun_UseSunBackLight_168_A405BD47493E6CC685BF7E990484B2A2;
+    public ObjectProperty Sun_BackLitBrightnessColor_219_753364BD45426E11718519BA3B883BD8;
+    public ObjectProperty Sun_BackLitDarknessColor_220_01A6A39A4463CFE9EF8DD38BA9453C9B;
+    public ObjectProperty Sun_BackLitEffectRadius_171_F4B0CB344838F15BCB2CB4ABBEEBDD7D;
+    public ObjectProperty Sun_BackLitEffectRadiusHardness_172_71411F8F48FDF8B3FFE246853DB27A5A;
+    public ObjectProperty Sun_BackLitZenithAreaFalloffIntensity_173_217809F94DEED70A9EE72C8099FB9690;
+    public ObjectProperty Moon_UseMoon_175_CA2920B140AFF37C9BF7209D955AAD76;
+    public ObjectProperty Moon_MoonAllScaleAmount_176_A9C9D5BF4286E2D137890F8C110D6ABE;
+    public ObjectProperty Moon_MoonOverlayColor_177_339E2F7B425C9333C47E1CAA4F2803A6;
+    public ObjectProperty Moon_MoonSelfGlow_178_F803F19D4FBE18C08B64499D8753EF86;
+    public ObjectProperty Moon_MoonSelfIntensity_179_1B7B8CBA4A8D1B0EDF769FA497CDB567;
+    public ObjectProperty Moon_MoonGlowIntensity_180_7CDF12604C6AC6B48D651FB1A490D968;
+    public ObjectProperty Moon_MoonGlowScale_182_2B115CDC400127973C1DA2BA0853A1B1;
+    public ObjectProperty Moon_MoonSelfScale_181_44270A204B8041E87EDA86A96FF49436;
+    public ObjectProperty StarUseStar_189_D8785F484CA88012389287AE4C79C41C;
+    public ObjectProperty Star_StarOverlayColor_191_EFDAB24F414FBB8CA50B46A079800AB8;
+    public ObjectProperty Star_StarBrightnessIntensity_192_7CCC46F040C7F78AB02A7D89FEBF8CE5;
+    public ObjectProperty Star_StarAreaFalloffIntensity_193_82253AD942C0AA6DAE8929893619F1DD;
+    public ObjectProperty Star_StarFalloffIntensity_256_9292C18C49D6ACF8C31215845B391770;
+    public ObjectProperty Star_StarRepeatUVAmount_195_139DBB924FD38DEF4B5B2FB9418272AE;
+    public ObjectProperty Storm_UseLightning_207_770FF77743C9A83B29EA29A56F914DDE;
+    public ObjectProperty Storm_LightningColor_209_1FBD829C4FBA38D79F5CB8B39BDD207C;
+    public ObjectProperty Storm_LightningIntensity_210_08478FB3445782F741B973A747309FB9;
+    public ObjectProperty Storm_LightningAreaFalloffIntensity_211_5D19969A4ED838C8C8340ABCC7382D33;
+    public ObjectProperty Storm_LightningAddCloudsBrightnessIntensity_226_0C780FF04294BEA516B648B9357FD9E9;
+    public ObjectProperty Storm_LightningScale_213_9DF6CBCD457AB8A1BC48688182ACF45A;
+    public ObjectProperty Lightdirection_255_3990A5554EF0CA7C78DBA5AECA1E11EB;
+}
+
+
+[Import("/Game/GoodSky/Source/Data/Enum/Enum_GoodSky_Style_Clouds")]
+public UserDefinedEnum Enum_GoodSky_Style_Clouds;
+
+
+[Import("/Game/GoodSky/Source/Data/Enum/Enum_GoodSky_Preset")]
+public UserDefinedEnum Enum_GoodSky_Preset;
+
+
+[Import("/Game/GoodSky/Source/Data/Enum/Enum_GoodSky_MeshType")]
+public UserDefinedEnum Enum_GoodSky_MeshType;
+
+
+[Import("/Game/GoodSky/Source/Data/Enum/Enum_GoodSky_Effects")]
+public UserDefinedEnum Enum_GoodSky_Effects;
+
+
+[Import("/Game/GoodSky/Source/Data/Enum/Enum_GoodSky_Clouds_Coverage")]
+public UserDefinedEnum Enum_GoodSky_Clouds_Coverage;
+
+
+[Import("/Game/GoodSky/Source/Data/DataTable/DataTable_GoodSky")]
+public DataTable DataTable_GoodSky;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_SunLight")]
+public CurveFloat Curve_GoodSky_SunLight;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_SunDirection_Vector1")]
+public CurveVector Curve_GoodSky_SunDirection_Vector1;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_SunDirection_Vector")]
+public CurveVector Curve_GoodSky_SunDirection_Vector;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_Stars")]
+public CurveFloat Curve_GoodSky_Stars;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_horizon_Color")]
+public CurveVector Curve_GoodSky_horizon_Color;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_DomeColor")]
+public CurveLinearColor Curve_GoodSky_DomeColor;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_BaseCloudColor")]
+public CurveLinearColor Curve_GoodSky_BaseCloudColor;
+
+
+[Import("/Game/GoodSky/Source/Data/Curve/Curve_GoodSky_AllOverlayColor")]
+public CurveLinearColor Curve_GoodSky_AllOverlayColor;
+
+
+[Import("/Game/GoodSky/Source/ArrowTool/SM_GoodSky_StarMesh")]
+public StaticMesh SM_GoodSky_StarMesh;
+
+
+[Import("/Game/GoodSky/Source/ArrowTool/M_GoodSky_Sun_Emissive")]
+public Material M_GoodSky_Sun_Emissive;
+
+
+[Import("/Game/GoodSky/Source/ArrowTool/M_GoodSky_SkyRing_")]
+public Material M_GoodSky_SkyRing_;
+
+
+[Import("/Engine/BasicShapes/Sphere")]
+public StaticMesh Sphere;
+
+
+[Import("/Engine/BasicShapes/Plane")]
+public StaticMesh Plane;
+
+
+[Config, Parsed, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class BP_GoodSky_C : Actor {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> SunSphere_Group;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<StaticMeshComponent> StarMesh;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> Mesh_Group;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<StaticMeshComponent> SunMesh;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<ArrowComponent> NOW_Arrow;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<StaticMeshComponent> `Sky Ring`;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> NowTime_Arrow_Group;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<ArrowComponent> SunRiseArrow_Group;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> ArrowTool;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<TextRenderComponent> TextRender;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<StaticMeshComponent> StaticMesh;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> DefaultSceneRoot;
+    [Edit, BlueprintVisible] bool `Refresh Sky Shader( For direction actor )`;
+    [Edit, BlueprintVisible, DisableEditOnTemplate] Object<DirectionalLight> `└ Directional light actor ( For Custom Mode )`;
+    [Edit, BlueprintVisible] bool `Enable Auto Day / Night Cycle In Game?`;
+    [Edit, BlueprintVisible] float `└ How long is a day in the game? ( Unit : Minute )`;
+    [Edit, BlueprintVisible] bool `Enable Time of Day`;
+    [Edit, BlueprintVisible] float `└ Time of Day ( For Custom Mode )`;
+    [Edit, BlueprintVisible] byte SkyPreset;
+    [Edit, BlueprintVisible] byte SkyCloudsStyle;
+    [Edit, BlueprintVisible] byte SkyCloudsCoveragePreset;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveLinearColor> Curve_BaseCloudColor;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveLinearColor> Curve_DomeColor;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveLinearColor> Curve_AllOverlayColor;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveFloat> Curve_StarsTime;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveVector> Curve_SunDirection;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<MaterialInstanceDynamic> SkyMaterial;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Name SelectSkyName;
+    [Edit, BlueprintVisible] byte SkyEffect;
+    [Edit, BlueprintVisible] byte SkyMesh;
+    [Edit, BlueprintVisible] bool `UseRandomTime( For Custom Mode )`;
+    [Edit, BlueprintVisible] bool `Use All Random`;
+    [Edit, BlueprintVisible, AdvancedDisplay] float `Global Texture Move Speed `;
+    [Edit, BlueprintVisible, AdvancedDisplay] Struct<LinearColor> `Global Overlay Color`;
+    [Edit, BlueprintVisible, AdvancedDisplay] float `Global Horizon Fog Falloff`;
+    [Edit, BlueprintVisible, AdvancedDisplay] float `Clouds Behind Effect Intensity`;
+    [Edit, BlueprintVisible] Struct<LinearColor> `Moon Overlay Color`;
+    [Edit, BlueprintVisible] float `Moon Size`;
+    [Edit, BlueprintVisible] float `Moon Brightness`;
+    [Edit, BlueprintVisible] float `Moon Move`;
+    [Edit, BlueprintVisible] float `Sun Size`;
+    [Edit, BlueprintVisible] float `Sun Brightness`;
+    [Edit, BlueprintVisible] Struct<LinearColor> `Stars Overlay  Color`;
+    [Edit, BlueprintVisible] float `Stars Brightness`;
+    [Edit, BlueprintVisible] float `Stars UVTile`;
+    [Edit, BlueprintVisible] float `Stars Falloff Intensity`;
+    [Edit, BlueprintVisible] float `Lightning Brightness`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveFloat> Curve_SunLight;
+    [Edit, BlueprintVisible] Struct<LinearColor> `Lightning Overlay Color`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float `Get Present Time of Day`;
+    [Edit, BlueprintVisible] int `Moon Eclipse Intensity`;
+    [Edit, BlueprintVisible] float `├ Moon Eclipse Offset`;
+    [Edit, BlueprintVisible] float `└ Moon Eclipse Rotator`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float `Get Rotator To Time of Day`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float `Temp Time of Day`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Struct<Rotator> `Get Present Rotator`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float `East / West `;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveVector> Curve_BackGroundHorizonColor;
+    [Edit, BlueprintVisible] bool `ArrowTool  Visible`;
+    [Edit, BlueprintVisible] bool `ArrowTool  Hidden In Game`;
+    [Edit, BlueprintVisible, AdvancedDisplay] float `Sun Disappear In Horizon`;
+    [Edit, BlueprintVisible] float x;
+    [Edit, BlueprintVisible] float y;
+    [Edit, BlueprintVisible, DisableEditOnInstance] Object<CurveVector> Curve_SunDirection_0;
+    [Edit, BlueprintVisible] float `Lightning Frequency`;
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_BP_GoodSky([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        float CallFunc_GetRealTimeSeconds_ReturnValue;
+        float CallFunc_Divide_FloatFloat_ReturnValue;
+        bool CallFunc_IsValid_ReturnValue;
+        float CallFunc_Multiply_FloatFloat_ReturnValue;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_1;
+        float CallFunc_Percent_FloatFloat_ReturnValue;
+        float CallFunc_Add_FloatFloat_ReturnValue;
+        float CallFunc_BreakRotator_Roll;
+        float CallFunc_BreakRotator_Pitch;
+        float CallFunc_BreakRotator_Yaw;
+        bool CallFunc_IsValid_ReturnValue_1;
+        Struct<Rotator> CallFunc_K2_GetActorRotation_ReturnValue;
+        Struct<Vector> CallFunc_Conv_RotatorToVector_ReturnValue;
+        float CallFunc_BreakVector_X;
+        float CallFunc_BreakVector_Y;
+        float CallFunc_BreakVector_Z;
+        bool CallFunc_GreaterEqual_FloatFloat_ReturnValue;
+        float K2Node_Event_DeltaSeconds;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_2;
+        float CallFunc_Add_FloatFloat_ReturnValue_1;
+        Struct<Rotator> CallFunc_MakeRotator_ReturnValue;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_3;
+        bool CallFunc_K2_SetActorRotation_ReturnValue;
+        float CallFunc_MapRangeUnclamped_ReturnValue;
+        float CallFunc_Percent_FloatFloat_ReturnValue_1;
+        float CallFunc_Abs_ReturnValue;
+
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_BP_GoodSky_10: CallFunc_IsValid_ReturnValue = (bool)(KismetSystemLibrary.IsValid(this.`└ Directional light actor ( For Custom Mode )`));
+
+        if (CallFunc_IsValid_ReturnValue) {
+            // Block 3
+            CallFunc_GetRealTimeSeconds_ReturnValue = GameplayStatics.GetRealTimeSeconds(this);
+            CallFunc_Divide_FloatFloat_ReturnValue = KismetMathLibrary.Divide_FloatFloat(0.4f, this.`└ How long is a day in the game? ( Unit : Minute )`);
+            CallFunc_Multiply_FloatFloat_ReturnValue = KismetMathLibrary.Multiply_FloatFloat(CallFunc_GetRealTimeSeconds_ReturnValue, CallFunc_Divide_FloatFloat_ReturnValue);
+            CallFunc_Multiply_FloatFloat_ReturnValue_1 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue, -15f);
+            CallFunc_Percent_FloatFloat_ReturnValue = KismetMathLibrary.Percent_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue_1, 360f);
+            KismetMathLibrary.BreakRotator(this.`Get Present Rotator`, CallFunc_BreakRotator_Roll, CallFunc_BreakRotator_Pitch, CallFunc_BreakRotator_Yaw);
+            CallFunc_Multiply_FloatFloat_ReturnValue_2 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Percent_FloatFloat_ReturnValue, this.`East / West `);
+            CallFunc_Add_FloatFloat_ReturnValue_1 = KismetMathLibrary.Add_FloatFloat(CallFunc_BreakRotator_Pitch, CallFunc_Multiply_FloatFloat_ReturnValue_2);
+            CallFunc_MakeRotator_ReturnValue = KismetMathLibrary.MakeRotator(CallFunc_BreakRotator_Roll, CallFunc_Add_FloatFloat_ReturnValue_1, CallFunc_BreakRotator_Yaw);
+            CallFunc_K2_SetActorRotation_ReturnValue = (bool)(this.`└ Directional light actor ( For Custom Mode )`.K2_SetActorRotation(CallFunc_MakeRotator_ReturnValue, false));
+            CallFunc_GetRealTimeSeconds_ReturnValue = GameplayStatics.GetRealTimeSeconds(this);
+            CallFunc_Divide_FloatFloat_ReturnValue = KismetMathLibrary.Divide_FloatFloat(0.4f, this.`└ How long is a day in the game? ( Unit : Minute )`);
+            CallFunc_Multiply_FloatFloat_ReturnValue = KismetMathLibrary.Multiply_FloatFloat(CallFunc_GetRealTimeSeconds_ReturnValue, CallFunc_Divide_FloatFloat_ReturnValue);
+            CallFunc_Multiply_FloatFloat_ReturnValue_1 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue, -15f);
+            CallFunc_Percent_FloatFloat_ReturnValue = KismetMathLibrary.Percent_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue_1, 360f);
+            KismetMathLibrary.BreakRotator(this.`Get Present Rotator`, CallFunc_BreakRotator_Roll, CallFunc_BreakRotator_Pitch, CallFunc_BreakRotator_Yaw);
+            CallFunc_Multiply_FloatFloat_ReturnValue_2 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Percent_FloatFloat_ReturnValue, this.`East / West `);
+            CallFunc_Add_FloatFloat_ReturnValue_1 = KismetMathLibrary.Add_FloatFloat(CallFunc_BreakRotator_Pitch, CallFunc_Multiply_FloatFloat_ReturnValue_2);
+            CallFunc_Multiply_FloatFloat_ReturnValue_3 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Add_FloatFloat_ReturnValue_1, this.`East / West `);
+            CallFunc_MapRangeUnclamped_ReturnValue = KismetMathLibrary.MapRangeUnclamped(CallFunc_Multiply_FloatFloat_ReturnValue_3, 0f, -180f, 6f, 18f);
+            CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(CallFunc_MapRangeUnclamped_ReturnValue, 24f);
+            CallFunc_Abs_ReturnValue = KismetMathLibrary.Abs(CallFunc_Percent_FloatFloat_ReturnValue_1);
+            this.`Get Rotator To Time of Day` = CallFunc_Abs_ReturnValue;
+
+            // Block 4
+            ExecuteUbergraph_BP_GoodSky_1047: this.Init();
+            return;
+
+        }
+
+
+        // Block 5
+        ExecuteUbergraph_BP_GoodSky_1066: CallFunc_GetRealTimeSeconds_ReturnValue = GameplayStatics.GetRealTimeSeconds(this);
+        CallFunc_Divide_FloatFloat_ReturnValue = KismetMathLibrary.Divide_FloatFloat(0.4f, this.`└ How long is a day in the game? ( Unit : Minute )`);
+        CallFunc_Multiply_FloatFloat_ReturnValue = KismetMathLibrary.Multiply_FloatFloat(CallFunc_GetRealTimeSeconds_ReturnValue, CallFunc_Divide_FloatFloat_ReturnValue);
+        CallFunc_Add_FloatFloat_ReturnValue = KismetMathLibrary.Add_FloatFloat(this.`Get Present Time of Day`, CallFunc_Multiply_FloatFloat_ReturnValue);
+        this.`└ Time of Day ( For Custom Mode )` = CallFunc_Add_FloatFloat_ReturnValue;
+        goto ExecuteUbergraph_BP_GoodSky_1047;
+
+        // Block 6
+        `ExecuteUbergraph_BP_GoodSky_1261_GoodSky Realtime Update`: goto ExecuteUbergraph_BP_GoodSky_1047;
+
+        // Block 7
+
+        ExecuteUbergraph_BP_GoodSky_1266:
+        if (this.`Enable Auto Day / Night Cycle In Game?`) {
+            // Block 8
+            this.SetActorTickEnabled(true);
+            CallFunc_IsValid_ReturnValue_1 = (bool)(KismetSystemLibrary.IsValid(this.`└ Directional light actor ( For Custom Mode )`));
+            if (!(CallFunc_IsValid_ReturnValue_1)) goto ExecuteUbergraph_BP_GoodSky_1636;
+
+            // Block 9
+            CallFunc_K2_GetActorRotation_ReturnValue = this.`└ Directional light actor ( For Custom Mode )`.K2_GetActorRotation();
+            this.`Get Present Rotator` = CallFunc_K2_GetActorRotation_ReturnValue;
+            CallFunc_K2_GetActorRotation_ReturnValue = this.`└ Directional light actor ( For Custom Mode )`.K2_GetActorRotation();
+            CallFunc_Conv_RotatorToVector_ReturnValue = KismetMathLibrary.Conv_RotatorToVector(CallFunc_K2_GetActorRotation_ReturnValue);
+            KismetMathLibrary.BreakVector(CallFunc_Conv_RotatorToVector_ReturnValue, CallFunc_BreakVector_X, CallFunc_BreakVector_Y, CallFunc_BreakVector_Z);
+            CallFunc_GreaterEqual_FloatFloat_ReturnValue = (bool)(KismetMathLibrary.GreaterEqual_FloatFloat(CallFunc_BreakVector_X, -0.001f));
+            if (!(CallFunc_GreaterEqual_FloatFloat_ReturnValue)) goto ExecuteUbergraph_BP_GoodSky_1668;
+
+            // Block 10
+            this.`East / West ` = 1f;
+            return;
+
+        }
+
+
+        // Block 11
+        ExecuteUbergraph_BP_GoodSky_1620: this.SetActorTickEnabled(false);
+        return;
+
+        // Block 12
+        ExecuteUbergraph_BP_GoodSky_1636: this.`Get Present Time of Day` = this.`└ Time of Day ( For Custom Mode )`;
+        return;
+
+        // Block 13
+        ExecuteUbergraph_BP_GoodSky_1668: this.`East / West ` = -1f;
+        return;
+
+        // Block 14
+        ExecuteUbergraph_BP_GoodSky_1696_ReceiveTick: goto ExecuteUbergraph_BP_GoodSky_10;
+
+        // Block 15
+        ExecuteUbergraph_BP_GoodSky_1701_ReceiveBeginPlay: goto ExecuteUbergraph_BP_GoodSky_1266;
+
+        // Block 16
+        ExecuteUbergraph_BP_GoodSky_1706:
+
+    }
+
+    [Event, BlueprintEvent]
+    protected override void ReceiveBeginPlay() {
+        // Block 1
+        this.ExecuteUbergraph_BP_GoodSky(ExecuteUbergraph_BP_GoodSky_1701_ReceiveBeginPlay);
+
+    }
+
+    [Event, BlueprintEvent]
+    public override void ReceiveTick([BlueprintVisible, BlueprintReadOnly] float DeltaSeconds) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_Event_DeltaSeconds", DeltaSeconds);
+        this.ExecuteUbergraph_BP_GoodSky(ExecuteUbergraph_BP_GoodSky_1696_ReceiveTick);
+
+    }
+
+    [BlueprintCallable, BlueprintEvent]
+    void `GoodSky Realtime Update`() {
+        // Block 1
+        this.ExecuteUbergraph_BP_GoodSky(`ExecuteUbergraph_BP_GoodSky_1261_GoodSky Realtime Update`);
+
+    }
+
+    [Event, BlueprintCallable, BlueprintEvent]
+    public override void UserConstructionScript() {
+        // Block 1
+        this.Init();
+
+    }
+
+    [HasDefaults, BlueprintCallable, BlueprintEvent]
+    public void `Get Sky Presets DataTable`([BlueprintVisible, BlueprintReadOnly] Name Name) {
+        // Locals
+        Struct<Structure_GoodSky> CallFunc_GetDataTableRowFromName_OutRow;
+        bool CallFunc_GetDataTableRowFromName_ReturnValue;
+
+        // Block 1
+        CallFunc_GetDataTableRowFromName_ReturnValue = (bool)(Default__DataTableFunctionLibrary.GetDataTableRowFromName(DataTable_GoodSky, Name, CallFunc_GetDataTableRowFromName_OutRow));
+        if (!CallFunc_GetDataTableRowFromName_ReturnValue) return;
+
+        // Block 2
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Global Time Speed"), CallFunc_GetDataTableRowFromName_OutRow.Global_GlobalTimeSpeed_230_85696CD6479B05C1B365EEBC2D13AA5E);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Global Desaturation Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Global_GlobalDesaturationIntensity_254_853055FE4274ED4891DB6FAB9E07B9ED);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Global Overlay Color"), CallFunc_GetDataTableRowFromName_OutRow.GlobalGlobalOverlayColor_144_B7F58EC84AD34B34C74DBBAB9E3C2F46);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Global TimeFloat Input"), CallFunc_GetDataTableRowFromName_OutRow.GlobalTimeFloatInput_145_78F9E4244346905926690AB3513D5917);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Zenith Area Falloff Intensity "), CallFunc_GetDataTableRowFromName_OutRow.BackgroundZenithAreaFalloffIntensity_146_471229CF4C31C8E0ABB93096315A7C69);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Background Overlay Color "), CallFunc_GetDataTableRowFromName_OutRow.BackgroundBackgroundOverlaycolor_222_004689DD48226FF20E11E5985A83F0CF);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Background Horizon Color"), CallFunc_GetDataTableRowFromName_OutRow.BackgroundBackgroundHorizonColor_224_8A5C82DC4930BBEA0C4D6385F4149D68);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Background SkyDome Color"), CallFunc_GetDataTableRowFromName_OutRow.BackgroundSkyDomeColor_227_7BAE59164E040A633CF2C58B2FE3A2A6);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("All Clouds Overlay Color"), CallFunc_GetDataTableRowFromName_OutRow.CloudsAllCloudsOverlaycolor_221_02E3AE3340BD2B4A6278E5B96B8CA139);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Falloff Intensity"), CallFunc_GetDataTableRowFromName_OutRow.CloudsAllCloudsFalloffIntensity_152_FCF09CA7436F7DAD3ED007B5E6DB562C);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Main Clouds  Intensity"), CallFunc_GetDataTableRowFromName_OutRow.CloudsMainCloudIntensity_153_DC5A030348C555879A7C7CBBD39F1622);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Main Clouds Falloff Intensity"), CallFunc_GetDataTableRowFromName_OutRow.CloudsMainFalloffIntensity_154_AD48590B4899E584DA8A52AF01A4A29F);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Second Clouds Intensity"), CallFunc_GetDataTableRowFromName_OutRow.CloudsSecondCloudIntensity_155_20EEA3854D48CF611003FF8F4D6C5A20);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Second Clouds Falloff Intensity"), CallFunc_GetDataTableRowFromName_OutRow.CloudsSecondFalloffIntensity_156_04F6B25749468AF57D46378D23F7C529);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Third Clouds Intensity"), CallFunc_GetDataTableRowFromName_OutRow.CloudsThirdCloudsIntensity_157_8C1C189244390DB0EE1524A982C53206);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Detail Clouds Color"), CallFunc_GetDataTableRowFromName_OutRow.CloudsDetailCloudsColor_158_211005B54CF06D93B1B0AE95330E86C7);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Detail Clouds Intensity"), CallFunc_GetDataTableRowFromName_OutRow.CloudsDetailCloudsIntensity_159_63A3078C41472D3CF538DB85501E29E1);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseSun"), CallFunc_GetDataTableRowFromName_OutRow.Sun_UseSun_160_032921CA48E2728FB7228E8A34D8F554);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Self Radius"), CallFunc_GetDataTableRowFromName_OutRow.Sun_SunSelfRadius_161_87093D6C4DA2BE7DC32F0D99B25BE69C);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Self Birghtness Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Sun_SunSelfBrightnessIntensity_162_942EE01C443ECF657371899C814B6B52);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Sun Self Color"), CallFunc_GetDataTableRowFromName_OutRow.Sun_SunSelfcolor_163_53683D4846E9616DC5DD7397AC4D63BB);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Sun Glow Color"), CallFunc_GetDataTableRowFromName_OutRow.Sun_SunGlowColor_164_066E4AFC4D91C82EDEF7609EB6CE45F4);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Glow Birghtness Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Sun_SunGlowBrightnessIntensity_165_E08622354562A48652BCDAB86E746C17);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Glow Area Smooth"), CallFunc_GetDataTableRowFromName_OutRow.Sun_SunGlowAreaSmooth_166_A9DACC7B414171061BBAB89A6FD2D205);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Glow Radius"), CallFunc_GetDataTableRowFromName_OutRow.Sun_SunGlowRadius_167_27A63B6D4CFFB071A7ECDFBCC8ABEF06);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseBackLit (Depend ON Sun Position)"), CallFunc_GetDataTableRowFromName_OutRow.Sun_UseSunBackLight_168_A405BD47493E6CC685BF7E990484B2A2);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Back Lit Brightness Color"), CallFunc_GetDataTableRowFromName_OutRow.Sun_BackLitBrightnessColor_219_753364BD45426E11718519BA3B883BD8);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Back Lit Darkness Color"), CallFunc_GetDataTableRowFromName_OutRow.Sun_BackLitDarknessColor_220_01A6A39A4463CFE9EF8DD38BA9453C9B);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Back Lit Effect Radius"), CallFunc_GetDataTableRowFromName_OutRow.Sun_BackLitEffectRadius_171_F4B0CB344838F15BCB2CB4ABBEEBDD7D);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Back Lit Effect Radius Hardness"), CallFunc_GetDataTableRowFromName_OutRow.Sun_BackLitEffectRadiusHardness_172_71411F8F48FDF8B3FFE246853DB27A5A);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Backlit Zenith Falloff Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Sun_BackLitZenithAreaFalloffIntensity_173_217809F94DEED70A9EE72C8099FB9690);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseMoon"), CallFunc_GetDataTableRowFromName_OutRow.Moon_UseMoon_175_CA2920B140AFF37C9BF7209D955AAD76);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon All Scale Amount"), CallFunc_GetDataTableRowFromName_OutRow.Moon_MoonAllScaleAmount_176_A9C9D5BF4286E2D137890F8C110D6ABE);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Moon Overlay Color"), CallFunc_GetDataTableRowFromName_OutRow.Moon_MoonOverlayColor_177_339E2F7B425C9333C47E1CAA4F2803A6);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Self Glow"), CallFunc_GetDataTableRowFromName_OutRow.Moon_MoonSelfGlow_178_F803F19D4FBE18C08B64499D8753EF86);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Self Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Moon_MoonSelfIntensity_179_1B7B8CBA4A8D1B0EDF769FA497CDB567);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Glow Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Moon_MoonGlowIntensity_180_7CDF12604C6AC6B48D651FB1A490D968);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Glow Scale"), CallFunc_GetDataTableRowFromName_OutRow.Moon_MoonGlowScale_182_2B115CDC400127973C1DA2BA0853A1B1);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Self Scale"), CallFunc_GetDataTableRowFromName_OutRow.Moon_MoonSelfScale_181_44270A204B8041E87EDA86A96FF49436);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseStar"), CallFunc_GetDataTableRowFromName_OutRow.StarUseStar_189_D8785F484CA88012389287AE4C79C41C);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Star Overlay Color"), CallFunc_GetDataTableRowFromName_OutRow.Star_StarOverlayColor_191_EFDAB24F414FBB8CA50B46A079800AB8);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Star Brightness Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Star_StarBrightnessIntensity_192_7CCC46F040C7F78AB02A7D89FEBF8CE5);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Star Area Falloff Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Star_StarAreaFalloffIntensity_193_82253AD942C0AA6DAE8929893619F1DD);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Star Falloff Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Star_StarFalloffIntensity_256_9292C18C49D6ACF8C31215845B391770);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Star UVTile Amount"), CallFunc_GetDataTableRowFromName_OutRow.Star_StarRepeatUVAmount_195_139DBB924FD38DEF4B5B2FB9418272AE);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseLightning"), CallFunc_GetDataTableRowFromName_OutRow.Storm_UseLightning_207_770FF77743C9A83B29EA29A56F914DDE);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Lightning Color"), CallFunc_GetDataTableRowFromName_OutRow.Storm_LightningColor_209_1FBD829C4FBA38D79F5CB8B39BDD207C);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Lightning Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Storm_LightningIntensity_210_08478FB3445782F741B973A747309FB9);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Lightning Area Falloff Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Storm_LightningAreaFalloffIntensity_211_5D19969A4ED838C8C8340ABCC7382D33);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Lightning Add Clouds Brightness Intensity"), CallFunc_GetDataTableRowFromName_OutRow.Storm_LightningAddCloudsBrightnessIntensity_226_0C780FF04294BEA516B648B9357FD9E9);
+        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Lightning Scale"), CallFunc_GetDataTableRowFromName_OutRow.Storm_LightningScale_213_9DF6CBCD457AB8A1BC48688182ACF45A);
+        this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Light direction"), CallFunc_GetDataTableRowFromName_OutRow.Lightdirection_255_3990A5554EF0CA7C78DBA5AECA1E11EB);
+
+        // Block 3
+        `Get Sky Presets DataTable_3359`:
+
+    }
+
+    [BlueprintCallable, BlueprintEvent]
+    public void `Use All Random Sky`() {
+        // Locals
+        int CallFunc_RandomIntegerInRange_ReturnValue;
+        bool K2Node_SwitchInteger_CmpSuccess;
+        int CallFunc_RandomIntegerInRange_ReturnValue_1;
+        float CallFunc_RandomFloatInRange_ReturnValue;
+        bool K2Node_SwitchInteger_CmpSuccess_1;
+        int CallFunc_RandomIntegerInRange_ReturnValue_2;
+        bool K2Node_SwitchInteger_CmpSuccess_2;
+
+        // Block 1
+        if (!this.`Use All Random`) return;
+
+        // Block 2
+        this.SkyPreset = (byte)(0);
+        CallFunc_RandomFloatInRange_ReturnValue = KismetMathLibrary.RandomFloatInRange(0f, 23f);
+        this.`└ Time of Day ( For Custom Mode )` = CallFunc_RandomFloatInRange_ReturnValue;
+        CallFunc_RandomIntegerInRange_ReturnValue_1 = KismetMathLibrary.RandomIntegerInRange(0, 3);
+        K2Node_SwitchInteger_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_1, 0));
+
+        if (K2Node_SwitchInteger_CmpSuccess_1) {
+            // Block 3
+            K2Node_SwitchInteger_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_1, 1));
+            if (!(K2Node_SwitchInteger_CmpSuccess_1)) goto `Use All Random Sky_930`;
+
+            // Block 4
+            K2Node_SwitchInteger_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_1, 2));
+            if (!(K2Node_SwitchInteger_CmpSuccess_1)) goto `Use All Random Sky_955`;
+
+            // Block 5
+            K2Node_SwitchInteger_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_1, 3));
+            if (!(K2Node_SwitchInteger_CmpSuccess_1)) goto `Use All Random Sky_980`;
+
+        }
+
+
+        // Block 6
+        `Use All Random Sky_329`: this.SkyEffect = (byte)(0);
+
+        // Block 7
+        `Use All Random Sky_349`: CallFunc_RandomIntegerInRange_ReturnValue_2 = KismetMathLibrary.RandomIntegerInRange(0, 5);
+        K2Node_SwitchInteger_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_2, 0));
+
+        if (K2Node_SwitchInteger_CmpSuccess_2) {
+            // Block 8
+            K2Node_SwitchInteger_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_2, 1));
+
+            if (K2Node_SwitchInteger_CmpSuccess_2) {
+                // Block 9
+                K2Node_SwitchInteger_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_2, 2));
+                if (!(K2Node_SwitchInteger_CmpSuccess_2)) goto `Use All Random Sky_1030`;
+
+                // Block 10
+                K2Node_SwitchInteger_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_2, 3));
+                if (!(K2Node_SwitchInteger_CmpSuccess_2)) goto `Use All Random Sky_1055`;
+
+                // Block 11
+                K2Node_SwitchInteger_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_2, 4));
+                if (!(K2Node_SwitchInteger_CmpSuccess_2)) goto `Use All Random Sky_1080`;
+
+                // Block 12
+                K2Node_SwitchInteger_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue_2, 5));
+                if (!(K2Node_SwitchInteger_CmpSuccess_2)) goto `Use All Random Sky_1105`;
+
+            }
+
+
+            // Block 13
+            `Use All Random Sky_675`: this.SkyCloudsCoveragePreset = (byte)(1);
+
+            // Block 14
+            `Use All Random Sky_695`: CallFunc_RandomIntegerInRange_ReturnValue = KismetMathLibrary.RandomIntegerInRange(0, 3);
+            K2Node_SwitchInteger_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue, 0));
+            if (!(K2Node_SwitchInteger_CmpSuccess)) goto `Use All Random Sky_1130`;
+
+            // Block 15
+            K2Node_SwitchInteger_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue, 1));
+            if (!(K2Node_SwitchInteger_CmpSuccess)) goto `Use All Random Sky_1155`;
+
+            // Block 16
+            K2Node_SwitchInteger_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue, 2));
+            if (!(K2Node_SwitchInteger_CmpSuccess)) goto `Use All Random Sky_1180`;
+
+            // Block 17
+            K2Node_SwitchInteger_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_IntInt(CallFunc_RandomIntegerInRange_ReturnValue, 3));
+            if (!(K2Node_SwitchInteger_CmpSuccess)) goto `Use All Random Sky_1205`;
+
+            // Block 18
+            return;
+
+            // Block 19
+            `Use All Random Sky_930`: this.SkyEffect = (byte)(1);
+            goto `Use All Random Sky_349`;
+
+            // Block 20
+            `Use All Random Sky_955`: this.SkyEffect = (byte)(3);
+            goto `Use All Random Sky_349`;
+
+            // Block 21
+            `Use All Random Sky_980`: this.SkyEffect = (byte)(4);
+            goto `Use All Random Sky_349`;
+
+        }
+
+
+        // Block 22
+        `Use All Random Sky_1005`: this.SkyCloudsCoveragePreset = (byte)(0);
+        goto `Use All Random Sky_695`;
+
+        // Block 23
+        `Use All Random Sky_1030`: this.SkyCloudsCoveragePreset = (byte)(2);
+        goto `Use All Random Sky_695`;
+
+        // Block 24
+        `Use All Random Sky_1055`: this.SkyCloudsCoveragePreset = (byte)(3);
+        goto `Use All Random Sky_695`;
+
+        // Block 25
+        `Use All Random Sky_1080`: this.SkyCloudsCoveragePreset = (byte)(4);
+        goto `Use All Random Sky_695`;
+
+        // Block 26
+        `Use All Random Sky_1105`: this.SkyCloudsCoveragePreset = (byte)(5);
+        goto `Use All Random Sky_695`;
+
+        // Block 27
+        `Use All Random Sky_1130`: this.SkyCloudsStyle = (byte)(0);
+        return;
+
+        // Block 28
+        `Use All Random Sky_1155`: this.SkyCloudsStyle = (byte)(1);
+        return;
+
+        // Block 29
+        `Use All Random Sky_1180`: this.SkyCloudsStyle = (byte)(2);
+        return;
+
+        // Block 30
+        `Use All Random Sky_1205`: this.SkyCloudsStyle = (byte)(3);
+
+        // Block 31
+        `Use All Random Sky_1225`:
+
+    }
+
+    [HasDefaults, BlueprintCallable, BlueprintEvent]
+    public void Init() {
+        // Locals
+        bool CallFunc_IsValid_ReturnValue;
+        Struct<Vector> CallFunc_Conv_LinearColorToVector_ReturnValue;
+        Struct<Rotator> CallFunc_K2_GetActorRotation_ReturnValue;
+        float CallFunc_BreakRotator_Roll;
+        float CallFunc_BreakRotator_Pitch;
+        float CallFunc_BreakRotator_Yaw;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue;
+        float CallFunc_MapRangeUnclamped_ReturnValue;
+        float CallFunc_GetFloatValue_ReturnValue;
+        float CallFunc_GetFloatValue_ReturnValue_1;
+        Struct<Vector> CallFunc_GetVectorValue_ReturnValue;
+        Struct<LinearColor> CallFunc_Conv_VectorToLinearColor_ReturnValue;
+        bool CallFunc_IsValid_ReturnValue_1;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_1;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_2;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_3;
+        bool K2Node_SwitchEnum_CmpSuccess;
+        float CallFunc_Percent_FloatFloat_ReturnValue;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_4;
+        Struct<Rotator> CallFunc_K2_GetActorRotation_ReturnValue_1;
+        bool CallFunc_IsValid_ReturnValue_2;
+        Struct<Vector> CallFunc_Conv_RotatorToVector_ReturnValue;
+        Struct<LinearColor> CallFunc_Conv_VectorToLinearColor_ReturnValue_1;
+        float CallFunc_Multiply_FloatFloat_ReturnValue;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_1;
+        bool CallFunc_LessEqual_FloatFloat_ReturnValue;
+        float CallFunc_Subtract_FloatFloat_ReturnValue;
+        bool CallFunc_Greater_FloatFloat_ReturnValue;
+        Struct<Rotator> CallFunc_MakeRotator_ReturnValue;
+        bool CallFunc_BooleanAND_ReturnValue;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_5;
+        Struct<Vector> CallFunc_Conv_LinearColorToVector_ReturnValue_1;
+        Struct<Vector> CallFunc_Conv_LinearColorToVector_ReturnValue_2;
+        bool K2Node_SwitchEnum_CmpSuccess_1;
+        bool CallFunc_IsValid_ReturnValue_3;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_6;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_7;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_8;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_9;
+        bool K2Node_SwitchEnum_CmpSuccess_2;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_10;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_11;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_12;
+        bool K2Node_SwitchEnum_CmpSuccess_3;
+        bool CallFunc_SetStaticMesh_ReturnValue;
+        bool K2Node_SwitchEnum_CmpSuccess_4;
+        bool CallFunc_SetStaticMesh_ReturnValue_1;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_13;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_14;
+        float CallFunc_Conv_IntToFloat_ReturnValue;
+        Struct<LinearColor> CallFunc_K2_GetVectorParameterValue_ReturnValue;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetRelativeRotation_SweepHitResult;
+        Struct<Vector> CallFunc_Conv_LinearColorToVector_ReturnValue_3;
+        Struct<Vector> CallFunc_Multiply_VectorVector_ReturnValue;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue;
+        Struct<LinearColor> CallFunc_Conv_VectorToLinearColor_ReturnValue_2;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_2;
+        Struct<LinearColor> CallFunc_K2_GetVectorParameterValue_ReturnValue_1;
+        Struct<Vector> CallFunc_Conv_LinearColorToVector_ReturnValue_4;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_1;
+        Struct<Vector> CallFunc_Multiply_VectorVector_ReturnValue_1;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_3;
+        Struct<LinearColor> CallFunc_Conv_VectorToLinearColor_ReturnValue_3;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_2;
+        Struct<LinearColor> CallFunc_K2_GetVectorParameterValue_ReturnValue_2;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_4;
+        Struct<Vector> CallFunc_Conv_LinearColorToVector_ReturnValue_5;
+        Struct<Vector> CallFunc_Multiply_VectorVector_ReturnValue_2;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_3;
+        Struct<LinearColor> CallFunc_Conv_VectorToLinearColor_ReturnValue_4;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_5;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_4;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_5;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_6;
+        float CallFunc_Add_FloatFloat_ReturnValue;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_6;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_7;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_7;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_8;
+        float CallFunc_K2_GetScalarParameterValue_ReturnValue_8;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_9;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetWorldRotation_SweepHitResult;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetRelativeLocation_SweepHitResult;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetWorldRotation_SweepHitResult_1;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetRelativeRotation_SweepHitResult_1;
+        bool K2Node_SwitchEnum_CmpSuccess_5;
+        Object<MaterialInstanceDynamic> CallFunc_CreateDynamicMaterialInstance_ReturnValue_15;
+        float CallFunc_Percent_FloatFloat_ReturnValue_1;
+        bool K2Node_SwitchEnum_CmpSuccess_6;
+        float CallFunc_GetFloatValue_ReturnValue_2;
+        Struct<Vector> CallFunc_GetVectorValue_ReturnValue_1;
+        Struct<LinearColor> CallFunc_Conv_VectorToLinearColor_ReturnValue_5;
+        float CallFunc_GetFloatValue_ReturnValue_3;
+        Struct<LinearColor> CallFunc_GetLinearColorValue_ReturnValue;
+        Struct<Vector> CallFunc_GetVectorValue_ReturnValue_2;
+        Struct<LinearColor> CallFunc_Conv_VectorToLinearColor_ReturnValue_6;
+        Struct<LinearColor> CallFunc_GetLinearColorValue_ReturnValue_1;
+        Struct<LinearColor> CallFunc_GetLinearColorValue_ReturnValue_2;
+        float CallFunc_RandomFloatInRange_ReturnValue;
+
+        while (true) {
+            // Block 1
+            if (!(this.`Refresh Sky Shader( For direction actor )`)) goto Init_19;
+
+            // Block 2
+            Init_19: this.`Refresh Sky Shader( For direction actor )` = (bool)(false);
+            K2Node_SwitchEnum_CmpSuccess_4 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyMesh, (byte)(0)));
+
+            if (K2Node_SwitchEnum_CmpSuccess_4) {
+                // Block 3
+                K2Node_SwitchEnum_CmpSuccess_4 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyMesh, (byte)(1)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_4)) goto Init_1303;
+
+                // Block 4
+                break;
+
+            }
+
+
+            // Block 5
+            Init_121: CallFunc_SetStaticMesh_ReturnValue = (bool)(this.StaticMesh.SetStaticMesh(SM_GoodSky_Sphere));
+
+            Init_176:
+            if (this.`Use All Random`) {
+                // Block 6
+                this.`Use All Random Sky`();
+
+            }
+
+
+            // Block 7
+            Init_204: CallFunc_IsValid_ReturnValue_3 = (bool)(KismetSystemLibrary.IsValid(this.`└ Directional light actor ( For Custom Mode )`));
+
+            if (CallFunc_IsValid_ReturnValue_3) {
+                // Block 8
+                this.SkyPreset = (byte)(0);
+
+            }
+
+
+            // Block 9
+            Init_267: K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(0)));
+
+            if (K2Node_SwitchEnum_CmpSuccess_6) {
+                // Block 10
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(1)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_8542;
+
+                // Block 11
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(2)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_8581;
+
+                // Block 12
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(3)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_8620;
+
+                // Block 13
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(4)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_8659;
+
+                // Block 14
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(5)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_8698;
+
+                // Block 15
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(6)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_8903;
+
+                // Block 16
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(7)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9074;
+
+                // Block 17
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(8)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9245;
+
+                // Block 18
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(9)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9324;
+
+                // Block 19
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(10)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9495;
+
+                // Block 20
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(11)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9574;
+
+                // Block 21
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(12)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9653;
+
+                // Block 22
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(13)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9824;
+
+                // Block 23
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(14)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9903;
+
+                // Block 24
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(15)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_9982;
+
+                // Block 25
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(16)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_10061;
+
+                // Block 26
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(17)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_10140;
+
+                // Block 27
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(18)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_11405;
+
+                // Block 28
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(19)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_11441;
+
+                // Block 29
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(20)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_11477;
+
+                // Block 30
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(21)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_11513;
+
+                // Block 31
+                K2Node_SwitchEnum_CmpSuccess_6 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyPreset, (byte)(22)));
+                if (!(K2Node_SwitchEnum_CmpSuccess_6)) goto Init_11549;
+
+                // Block 32
+                break;
+
+                // Block 33
+                Init_1303: CallFunc_SetStaticMesh_ReturnValue_1 = (bool)(this.StaticMesh.SetStaticMesh(SM_GoodSky_Hemisphere));
+                goto Init_176;
+
+            }
+
+
+            // Block 34
+            Init_1363: CallFunc_IsValid_ReturnValue_2 = (bool)(KismetSystemLibrary.IsValid(this.`└ Directional light actor ( For Custom Mode )`));
+
+            if (CallFunc_IsValid_ReturnValue_2) {
+                // Block 35
+                this.SkyEffect = (byte)(1);
+                EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars, EX_NameConst("None")));
+                EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue);
+                CallFunc_K2_GetActorRotation_ReturnValue_1 = this.`└ Directional light actor ( For Custom Mode )`.K2_GetActorRotation();
+                CallFunc_Conv_RotatorToVector_ReturnValue = KismetMathLibrary.Conv_RotatorToVector(CallFunc_K2_GetActorRotation_ReturnValue_1);
+                CallFunc_Conv_VectorToLinearColor_ReturnValue_1 = KismetMathLibrary.Conv_VectorToLinearColor(CallFunc_Conv_RotatorToVector_ReturnValue);
+                this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Light direction"), CallFunc_Conv_VectorToLinearColor_ReturnValue_1);
+                this.`Enable Time of Day` = (bool)(false);
+                CallFunc_K2_GetActorRotation_ReturnValue = this.`└ Directional light actor ( For Custom Mode )`.K2_GetActorRotation();
+                KismetMathLibrary.BreakRotator(CallFunc_K2_GetActorRotation_ReturnValue, CallFunc_BreakRotator_Roll, CallFunc_BreakRotator_Pitch, CallFunc_BreakRotator_Yaw);
+                CallFunc_MapRangeUnclamped_ReturnValue = KismetMathLibrary.MapRangeUnclamped(CallFunc_BreakRotator_Pitch, 0f, -90f, 6f, 12f);
+                this.`└ Time of Day ( For Custom Mode )` = CallFunc_MapRangeUnclamped_ReturnValue;
+
+                // Block 36
+                Init_1887: CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetLinearColorValue_ReturnValue_2 = this.Curve_AllOverlayColor.GetLinearColorValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Curve_AllOverlayColor"), CallFunc_GetLinearColorValue_ReturnValue_2);
+                CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetLinearColorValue_ReturnValue_1 = this.Curve_DomeColor.GetLinearColorValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Curve_BackGroundSkyDomeColor"), CallFunc_GetLinearColorValue_ReturnValue_1);
+                CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetVectorValue_ReturnValue_2 = this.Curve_BackGroundHorizonColor.GetVectorValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                CallFunc_Conv_VectorToLinearColor_ReturnValue_6 = KismetMathLibrary.Conv_VectorToLinearColor(CallFunc_GetVectorValue_ReturnValue_2);
+                this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Curve_BackGroundHorizonColor"), CallFunc_Conv_VectorToLinearColor_ReturnValue_6);
+                CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetLinearColorValue_ReturnValue = this.Curve_BaseCloudColor.GetLinearColorValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Curve_BaseCloudColorAndIntensity"), CallFunc_GetLinearColorValue_ReturnValue);
+                this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Global TimeFloat Input"), this.`└ Time of Day ( For Custom Mode )`);
+                CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetFloatValue_ReturnValue_3 = this.Curve_StarsTime.GetFloatValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseStar"), CallFunc_GetFloatValue_ReturnValue_3);
+                CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetFloatValue_ReturnValue_3 = this.Curve_StarsTime.GetFloatValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseMoon"), CallFunc_GetFloatValue_ReturnValue_3);
+                CallFunc_IsValid_ReturnValue = (bool)(KismetSystemLibrary.IsValid(this.`└ Directional light actor ( For Custom Mode )`));
+
+                if (CallFunc_IsValid_ReturnValue) {
+                    // Block 37
+                    Init_2963: this.`UseRandomTime( For Custom Mode )` = (bool)(false);
+                    this.`Use All Random` = (bool)(false);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Global Time Speed"), this.`Global Texture Move Speed `);
+                    this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Global Overlay Color BP"), this.`Global Overlay Color`);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_8 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Zenith Area Falloff Intensity "));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_9 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_8, this.`Global Horizon Fog Falloff`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Zenith Area Falloff Intensity "), CallFunc_Multiply_FloatFloat_ReturnValue_9);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Global Clouds Behind Effect Intensity"), this.`Clouds Behind Effect Intensity`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Disappear In Horizon"), this.`Sun Disappear In Horizon`);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_7 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Sun Self Radius"));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_8 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_7, this.`Sun Size`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Self Radius"), CallFunc_Multiply_FloatFloat_ReturnValue_8);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_6 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Star UVTile Amount"));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_7 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_6, this.`Stars UVTile`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Star UVTile Amount"), CallFunc_Multiply_FloatFloat_ReturnValue_7);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_5 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Star Falloff Intensity"));
+                    CallFunc_Add_FloatFloat_ReturnValue = KismetMathLibrary.Add_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_5, this.`Stars Falloff Intensity`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Star Falloff Intensity"), CallFunc_Add_FloatFloat_ReturnValue);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_4 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Star Brightness Intensity"));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_6 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_4, this.`Stars Brightness`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Star Brightness Intensity"), CallFunc_Multiply_FloatFloat_ReturnValue_6);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_3 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Sun Self Birghtness Intensity"));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_5 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_3, this.`Sun Brightness`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Self Birghtness Intensity"), CallFunc_Multiply_FloatFloat_ReturnValue_5);
+                    CallFunc_K2_GetVectorParameterValue_ReturnValue_2 = this.SkyMaterial.K2_GetVectorParameterValue(EX_NameConst("Star Overlay Color"));
+                    CallFunc_Conv_LinearColorToVector_ReturnValue_2 = KismetMathLibrary.Conv_LinearColorToVector(this.`Stars Overlay  Color`);
+                    CallFunc_Conv_LinearColorToVector_ReturnValue_5 = KismetMathLibrary.Conv_LinearColorToVector(CallFunc_K2_GetVectorParameterValue_ReturnValue_2);
+                    CallFunc_Multiply_VectorVector_ReturnValue_2 = KismetMathLibrary.Multiply_VectorVector(CallFunc_Conv_LinearColorToVector_ReturnValue_5, CallFunc_Conv_LinearColorToVector_ReturnValue_2);
+                    CallFunc_Conv_VectorToLinearColor_ReturnValue_4 = KismetMathLibrary.Conv_VectorToLinearColor(CallFunc_Multiply_VectorVector_ReturnValue_2);
+                    this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Star Overlay Color"), CallFunc_Conv_VectorToLinearColor_ReturnValue_4);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_2 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Moon All Scale Amount"));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_4 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_2, this.`Moon Size`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon All Scale Amount"), CallFunc_Multiply_FloatFloat_ReturnValue_4);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue_1 = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Moon Self Intensity"));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_3 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue_1, this.`Moon Brightness`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Self Intensity"), CallFunc_Multiply_FloatFloat_ReturnValue_3);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Move X"), this.`Moon Move`);
+                    CallFunc_K2_GetVectorParameterValue_ReturnValue_1 = this.SkyMaterial.K2_GetVectorParameterValue(EX_NameConst("Moon Overlay Color"));
+                    CallFunc_Conv_LinearColorToVector_ReturnValue = KismetMathLibrary.Conv_LinearColorToVector(this.`Moon Overlay Color`);
+                    CallFunc_Conv_LinearColorToVector_ReturnValue_4 = KismetMathLibrary.Conv_LinearColorToVector(CallFunc_K2_GetVectorParameterValue_ReturnValue_1);
+                    CallFunc_Multiply_VectorVector_ReturnValue_1 = KismetMathLibrary.Multiply_VectorVector(CallFunc_Conv_LinearColorToVector_ReturnValue_4, CallFunc_Conv_LinearColorToVector_ReturnValue);
+                    CallFunc_Conv_VectorToLinearColor_ReturnValue_3 = KismetMathLibrary.Conv_VectorToLinearColor(CallFunc_Multiply_VectorVector_ReturnValue_1);
+                    this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Moon Overlay Color"), CallFunc_Conv_VectorToLinearColor_ReturnValue_3);
+                    CallFunc_Conv_IntToFloat_ReturnValue = KismetMathLibrary.Conv_IntToFloat(this.`Moon Eclipse Intensity`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Eclipse Intensity"), CallFunc_Conv_IntToFloat_ReturnValue);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Eclipse Offset"), this.`├ Moon Eclipse Offset`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Moon Eclipse Rotator"), this.`└ Moon Eclipse Rotator`);
+                    CallFunc_K2_GetScalarParameterValue_ReturnValue = this.SkyMaterial.K2_GetScalarParameterValue(EX_NameConst("Lightning Intensity"));
+                    CallFunc_Multiply_FloatFloat_ReturnValue_2 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_K2_GetScalarParameterValue_ReturnValue, this.`Lightning Brightness`);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Lightning Intensity"), CallFunc_Multiply_FloatFloat_ReturnValue_2);
+                    this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Lightning Frequency"), this.`Lightning Frequency`);
+                    CallFunc_K2_GetVectorParameterValue_ReturnValue = this.SkyMaterial.K2_GetVectorParameterValue(EX_NameConst("Lightning Color"));
+                    CallFunc_Conv_LinearColorToVector_ReturnValue_1 = KismetMathLibrary.Conv_LinearColorToVector(this.`Lightning Overlay Color`);
+                    CallFunc_Conv_LinearColorToVector_ReturnValue_3 = KismetMathLibrary.Conv_LinearColorToVector(CallFunc_K2_GetVectorParameterValue_ReturnValue);
+                    CallFunc_Multiply_VectorVector_ReturnValue = KismetMathLibrary.Multiply_VectorVector(CallFunc_Conv_LinearColorToVector_ReturnValue_3, CallFunc_Conv_LinearColorToVector_ReturnValue_1);
+                    CallFunc_Conv_VectorToLinearColor_ReturnValue_2 = KismetMathLibrary.Conv_VectorToLinearColor(CallFunc_Multiply_VectorVector_ReturnValue);
+                    this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Lightning Color"), CallFunc_Conv_VectorToLinearColor_ReturnValue_2);
+                    K2Node_SwitchEnum_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsStyle, (byte)(0)));
+
+                    if (K2Node_SwitchEnum_CmpSuccess_1) {
+                        // Block 38
+                        K2Node_SwitchEnum_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsStyle, (byte)(1)));
+
+                        if (K2Node_SwitchEnum_CmpSuccess_1) {
+                            // Block 39
+                            K2Node_SwitchEnum_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsStyle, (byte)(2)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_1)) goto Init_11585;
+
+                            // Block 40
+                            K2Node_SwitchEnum_CmpSuccess_1 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsStyle, (byte)(3)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_1)) goto Init_11698;
+
+                            // Block 41
+                            break;
+
+                        }
+
+
+                        // Block 42
+                        Init_5978: this.SkyMaterial.SetTextureParameterValue(EX_NameConst("Main Clouds Textures A"), T_GoodSky_clouds_A);
+
+                        // Block 43
+                        Init_6032: K2Node_SwitchEnum_CmpSuccess_3 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsCoveragePreset, (byte)(0)));
+
+                        if (K2Node_SwitchEnum_CmpSuccess_3) {
+                            // Block 44
+                            K2Node_SwitchEnum_CmpSuccess_3 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsCoveragePreset, (byte)(1)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_3)) goto Init_6553;
+
+                            // Block 45
+                            K2Node_SwitchEnum_CmpSuccess_3 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsCoveragePreset, (byte)(2)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_3)) goto Init_11811;
+
+                            // Block 46
+                            K2Node_SwitchEnum_CmpSuccess_3 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsCoveragePreset, (byte)(3)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_3)) goto Init_12016;
+
+                            // Block 47
+                            K2Node_SwitchEnum_CmpSuccess_3 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsCoveragePreset, (byte)(4)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_3)) goto Init_12221;
+
+                            // Block 48
+                            K2Node_SwitchEnum_CmpSuccess_3 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyCloudsCoveragePreset, (byte)(5)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_3)) goto Init_12476;
+
+                            // Block 49
+                            break;
+
+                        }
+
+
+                        // Block 50
+                        Init_6303: this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Main Clouds Falloff Intensity"), 0.8f);
+                        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Second Clouds Falloff Intensity"), 0.8f);
+                        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Third Clouds  Intensity"), 0.25f);
+                        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Falloff Intensity"), 0.95f);
+                        this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Intensity"), 1.1f);
+
+                        // Block 51
+                        Init_6553: CallFunc_IsValid_ReturnValue_1 = (bool)(KismetSystemLibrary.IsValid(this.`└ Directional light actor ( For Custom Mode )`));
+                        if (!(CallFunc_IsValid_ReturnValue_1)) goto Init_6596;
+
+                        // Block 52
+                        Init_6596: CallFunc_Percent_FloatFloat_ReturnValue = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                        this.`Temp Time of Day` = CallFunc_Percent_FloatFloat_ReturnValue;
+                        this.ArrowTool.K2_SetWorldRotation(EX_RotationConst(0, 0, 0), false, CallFunc_K2_SetWorldRotation_SweepHitResult_1, false);
+                        CallFunc_Multiply_FloatFloat_ReturnValue = KismetMathLibrary.Multiply_FloatFloat(this.`Temp Time of Day`, 15f);
+                        CallFunc_Multiply_FloatFloat_ReturnValue_1 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue, -1f);
+                        CallFunc_Subtract_FloatFloat_ReturnValue = KismetMathLibrary.Subtract_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue_1, 90f);
+                        CallFunc_MakeRotator_ReturnValue = KismetMathLibrary.MakeRotator(0f, CallFunc_Subtract_FloatFloat_ReturnValue, 0f);
+                        this.NOW_Arrow.K2_SetRelativeRotation(CallFunc_MakeRotator_ReturnValue, false, CallFunc_K2_SetRelativeRotation_SweepHitResult, false);
+                        K2Node_SwitchEnum_CmpSuccess_5 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(0)));
+
+                        if (K2Node_SwitchEnum_CmpSuccess_5) {
+                            // Block 53
+                            K2Node_SwitchEnum_CmpSuccess_5 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(1)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_5)) goto Init_12531;
+
+                            // Block 54
+                            K2Node_SwitchEnum_CmpSuccess_5 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(2)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_5)) goto Init_12531;
+
+                            // Block 55
+                            K2Node_SwitchEnum_CmpSuccess_5 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(3)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_5)) goto Init_7172;
+
+                            // Block 56
+                            K2Node_SwitchEnum_CmpSuccess_5 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(4)));
+                            if (!(K2Node_SwitchEnum_CmpSuccess_5)) goto Init_7172;
+
+                            // Block 57
+                            break;
+
+                        }
+
+
+                        // Block 58
+                        Init_7172: this.Mesh_Group.SetVisibility(false, true);
+
+                        // Block 59
+                        Init_7206: this.SunRiseArrow_Group.K2_SetRelativeLocation(EX_VectorConst(0, 0, 0), false, CallFunc_K2_SetRelativeLocation_SweepHitResult, false);
+                        this.SunRiseArrow_Group.K2_SetWorldRotation(EX_RotationConst(-180, 0, 0), false, CallFunc_K2_SetWorldRotation_SweepHitResult, false);
+                        EX_PushExecutionFlow(Init_7372);
+
+                        // Block 60
+                        if (!(this.`ArrowTool  Hidden In Game`)) goto Init_13022;
+
+                        // Block 61
+                        this.ArrowTool.SetHiddenInGame(true, true);
+                        EX_PopExecutionFlow();
+
+                        // Block 62
+
+                        Init_7372:
+                        if (this.`ArrowTool  Visible`) {
+                            // Block 63
+                            this.ArrowTool.SetVisibility(true, true);
+                            break;
+
+                        }
+
+
+                        // Block 64
+                        Init_7421: this.ArrowTool.SetVisibility(false, true);
+                        EX_PopExecutionFlow();
+
+                    }
+
+
+                    // Block 65
+                    Init_7456: this.SkyMaterial.SetTextureParameterValue(EX_NameConst("Main Clouds Textures A"), T_GoodSky_clouds_D);
+                    this.SkyMaterial.SetTextureParameterValue(EX_NameConst("Second Clouds Textures B"), T_GoodSky_clouds_A);
+                    goto Init_6032;
+
+                }
+
+
+                // Block 66
+                Init_7569: CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetVectorValue_ReturnValue_1 = this.Curve_SunDirection.GetVectorValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                CallFunc_Conv_VectorToLinearColor_ReturnValue_5 = KismetMathLibrary.Conv_VectorToLinearColor(CallFunc_GetVectorValue_ReturnValue_1);
+                this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Light direction"), CallFunc_Conv_VectorToLinearColor_ReturnValue_5);
+                CallFunc_Percent_FloatFloat_ReturnValue_1 = KismetMathLibrary.Percent_FloatFloat(this.`└ Time of Day ( For Custom Mode )`, 24f);
+                CallFunc_GetFloatValue_ReturnValue_2 = this.Curve_SunLight.GetFloatValue(CallFunc_Percent_FloatFloat_ReturnValue_1);
+                this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Curve Light Intensity"), CallFunc_GetFloatValue_ReturnValue_2);
+                goto Init_2963;
+
+            }
+
+
+            // Block 67
+
+            Init_7921:
+            if (this.`UseRandomTime( For Custom Mode )`) {
+                // Block 68
+                CallFunc_RandomFloatInRange_ReturnValue = KismetMathLibrary.RandomFloatInRange(0f, 23f);
+                this.`└ Time of Day ( For Custom Mode )` = CallFunc_RandomFloatInRange_ReturnValue;
+
+            }
+
+
+            // Block 69
+            Init_8000: this.`Enable Time of Day` = (bool)(true);
+            K2Node_SwitchEnum_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(0)));
+
+            if (K2Node_SwitchEnum_CmpSuccess_2) {
+                // Block 70
+                K2Node_SwitchEnum_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(1)));
+
+                if (K2Node_SwitchEnum_CmpSuccess_2) {
+                    // Block 71
+                    K2Node_SwitchEnum_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(2)));
+
+                    if (K2Node_SwitchEnum_CmpSuccess_2) {
+                        // Block 72
+                        K2Node_SwitchEnum_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(3)));
+                        if (!(K2Node_SwitchEnum_CmpSuccess_2)) goto Init_13057;
+
+                        // Block 73
+                        K2Node_SwitchEnum_CmpSuccess_2 = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(4)));
+                        if (!(K2Node_SwitchEnum_CmpSuccess_2)) goto Init_13154;
+
+                        // Block 74
+                        break;
+
+                    }
+
+
+                    // Block 75
+                    Init_8237: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_5,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars_Moon, EX_NameConst("None")));
+                    EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_5);
+                    Init_8329: if (!(this.`Enable Time of Day`)) goto Init_2963;
+
+                    // Block 76
+                    goto Init_1887;
+
+                }
+
+
+                // Block 77
+                Init_8348: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_9,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars, EX_NameConst("None")));
+                EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_9);
+                goto Init_8329;
+
+            }
+
+
+            // Block 78
+            Init_8445: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_15,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Base, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_15);
+            goto Init_8329;
+
+            // Block 79
+            Init_8542: this.`Enable Time of Day` = (bool)(true);
+            this.`└ Time of Day ( For Custom Mode )` = 0f;
+            goto Init_8000;
+
+            // Block 80
+            Init_8581: this.`Enable Time of Day` = (bool)(true);
+            this.`└ Time of Day ( For Custom Mode )` = 6f;
+            goto Init_8000;
+
+            // Block 81
+            Init_8620: this.`Enable Time of Day` = (bool)(true);
+            this.`└ Time of Day ( For Custom Mode )` = 12f;
+            goto Init_8000;
+
+            // Block 82
+            Init_8659: this.`Enable Time of Day` = (bool)(true);
+            this.`└ Time of Day ( For Custom Mode )` = 18f;
+            goto Init_8000;
+
+            // Block 83
+            Init_8698: this.`└ Time of Day ( For Custom Mode )` = 0f;
+            this.SkyEffect = (byte)(4);
+            this.SelectSkyName = EX_NameConst("MidnightStorm");
+            EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_14,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Storm, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_14);
+
+            // Block 84
+            Init_8864: this.`Enable Time of Day` = (bool)(false);
+            this.`Get Sky Presets DataTable`(this.SelectSkyName);
+            goto Init_8329;
+
+            // Block 85
+            Init_8903: this.`└ Time of Day ( For Custom Mode )` = 0f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("MidnightStars");
+            EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_13,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_13);
+            goto Init_8864;
+
+            // Block 86
+            Init_9074: this.`└ Time of Day ( For Custom Mode )` = 0f;
+            this.SkyEffect = (byte)(3);
+            this.SelectSkyName = EX_NameConst("MidnightMoon");
+
+            // Block 87
+            Init_9148: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_12,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Moon, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_12);
+            goto Init_8864;
+
+            // Block 88
+            Init_9245: this.`└ Time of Day ( For Custom Mode )` = 0f;
+            this.SkyEffect = (byte)(3);
+            this.SelectSkyName = EX_NameConst("MidnightBloodMoon");
+            goto Init_9148;
+
+            // Block 89
+            Init_9324: this.`└ Time of Day ( For Custom Mode )` = 12f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("NoonClearSky");
+
+            // Block 90
+            Init_9398: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_11,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_11);
+            goto Init_8864;
+
+            // Block 91
+            Init_9495: this.`└ Time of Day ( For Custom Mode )` = 18f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("SunSetInBurn");
+            goto Init_9398;
+
+            // Block 92
+            Init_9574: this.`└ Time of Day ( For Custom Mode )` = 18f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("SunSetSmoothly");
+            goto Init_9398;
+
+            // Block 93
+            Init_9653: this.`└ Time of Day ( For Custom Mode )` = 12f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("StyleUE4DefaultSky");
+
+            // Block 94
+            Init_9727: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_10,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_10);
+            goto Init_8864;
+
+            // Block 95
+            Init_9824: this.`└ Time of Day ( For Custom Mode )` = 9f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("StyleUDKMorningSky");
+            goto Init_9727;
+
+            // Block 96
+            Init_9903: this.`└ Time of Day ( For Custom Mode )` = 12f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("StyleUDKNoonSky");
+            goto Init_9727;
+
+            // Block 97
+            Init_9982: this.`└ Time of Day ( For Custom Mode )` = 15f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("StyleUDKAfternoonSky");
+            goto Init_9727;
+
+            // Block 98
+            Init_10061: this.`└ Time of Day ( For Custom Mode )` = 0f;
+            this.SkyEffect = (byte)(1);
+            this.SelectSkyName = EX_NameConst("StyleUDKNightSky");
+            goto Init_9727;
+
+            // Block 99
+            Init_10140: this.SelectSkyName = EX_NameConst("StyleCold");
+
+            // Block 100
+            Init_10171: this.`Enable Time of Day` = (bool)(false);
+            K2Node_SwitchEnum_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(0)));
+
+            if (K2Node_SwitchEnum_CmpSuccess) {
+                // Block 101
+                K2Node_SwitchEnum_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(1)));
+
+                if (K2Node_SwitchEnum_CmpSuccess) {
+                    // Block 102
+                    K2Node_SwitchEnum_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(2)));
+
+                    if (K2Node_SwitchEnum_CmpSuccess) {
+                        // Block 103
+                        K2Node_SwitchEnum_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(3)));
+
+                        if (K2Node_SwitchEnum_CmpSuccess) {
+                            // Block 104
+                            K2Node_SwitchEnum_CmpSuccess = (bool)(KismetMathLibrary.NotEqual_ByteByte(this.SkyEffect, (byte)(4)));
+
+                            if (K2Node_SwitchEnum_CmpSuccess) {
+                                // Block 105
+                                break;
+
+                            }
+
+
+                            // Block 106
+                            Init_10408: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_1,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Storm, EX_NameConst("None")));
+                            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_1);
+
+                            // Block 107
+                            Init_10500: this.`Get Sky Presets DataTable`(this.SelectSkyName);
+                            CallFunc_GetVectorValue_ReturnValue = this.Curve_SunDirection.GetVectorValue(this.`└ Time of Day ( For Custom Mode )`);
+                            CallFunc_Conv_VectorToLinearColor_ReturnValue = KismetMathLibrary.Conv_VectorToLinearColor(CallFunc_GetVectorValue_ReturnValue);
+                            this.SkyMaterial.SetVectorParameterValue(EX_NameConst("Light direction"), CallFunc_Conv_VectorToLinearColor_ReturnValue);
+                            CallFunc_GetFloatValue_ReturnValue_1 = this.Curve_SunLight.GetFloatValue(this.`└ Time of Day ( For Custom Mode )`);
+                            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Sun Curve Light Intensity"), CallFunc_GetFloatValue_ReturnValue_1);
+                            CallFunc_GetFloatValue_ReturnValue = this.Curve_StarsTime.GetFloatValue(this.`└ Time of Day ( For Custom Mode )`);
+                            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseStar"), CallFunc_GetFloatValue_ReturnValue);
+                            CallFunc_GetFloatValue_ReturnValue = this.Curve_StarsTime.GetFloatValue(this.`└ Time of Day ( For Custom Mode )`);
+                            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("UseMoon"), CallFunc_GetFloatValue_ReturnValue);
+                            goto Init_8329;
+
+                        }
+
+
+                        // Block 108
+                        Init_11017: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_2,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Moon, EX_NameConst("None")));
+                        EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_2);
+                        goto Init_10500;
+
+                    }
+
+
+                    // Block 109
+                    Init_11114: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_7,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars_Moon, EX_NameConst("None")));
+                    EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_7);
+                    goto Init_10500;
+
+                }
+
+
+                // Block 110
+                Init_11211: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_3,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Sun_Stars, EX_NameConst("None")));
+                EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_3);
+                goto Init_10500;
+
+            }
+
+
+            // Block 111
+            Init_11308: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_4,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Base, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_4);
+            goto Init_10500;
+
+            // Block 112
+            Init_11405: this.SelectSkyName = EX_NameConst("StyleSnow");
+            goto Init_10171;
+
+            // Block 113
+            Init_11441: this.SelectSkyName = EX_NameConst("StyleDeath");
+            goto Init_10171;
+
+            // Block 114
+            Init_11477: this.SelectSkyName = EX_NameConst("StyleDarkSouls");
+            goto Init_10171;
+
+            // Block 115
+            Init_11513: this.SelectSkyName = EX_NameConst("StyleDesert");
+            goto Init_10171;
+
+            // Block 116
+            Init_11549: this.SelectSkyName = EX_NameConst("StyleForest");
+            goto Init_10171;
+
+            // Block 117
+            Init_11585: this.SkyMaterial.SetTextureParameterValue(EX_NameConst("Main Clouds Textures A"), T_GoodSky_clouds_C);
+            this.SkyMaterial.SetTextureParameterValue(EX_NameConst("Second Clouds Textures B"), T_GoodSky_clouds_A);
+            goto Init_6032;
+
+            // Block 118
+            Init_11698: this.SkyMaterial.SetTextureParameterValue(EX_NameConst("Main Clouds Textures A"), T_GoodSky_clouds_E);
+            this.SkyMaterial.SetTextureParameterValue(EX_NameConst("Second Clouds Textures B"), T_GoodSky_clouds_F);
+            goto Init_6032;
+
+            // Block 119
+            Init_11811: this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Main Clouds Falloff Intensity"), 3f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Second Clouds Falloff Intensity"), 4f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Falloff Intensity"), 1.15f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Intensity"), 0.85f);
+            goto Init_6553;
+
+            // Block 120
+            Init_12016: this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Main Clouds Falloff Intensity"), 4f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Second Clouds Falloff Intensity"), 4f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Falloff Intensity"), 1.4f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Intensity"), 0.6f);
+            goto Init_6553;
+
+            // Block 121
+            Init_12221: this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Main Clouds Falloff Intensity"), 5f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Second Clouds Falloff Intensity"), 5f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Falloff Intensity"), 2f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("Third Clouds Intensity"), 0f);
+            this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Intensity"), 0.35f);
+            goto Init_6553;
+
+            // Block 122
+            Init_12476: this.SkyMaterial.SetScalarParameterValue(EX_NameConst("All Clouds Intensity"), 0f);
+            goto Init_6553;
+
+            // Block 123
+            Init_12531: this.Mesh_Group.SetVisibility(true, true);
+            CallFunc_LessEqual_FloatFloat_ReturnValue = (bool)(KismetMathLibrary.LessEqual_FloatFloat(this.`Temp Time of Day`, 19f));
+            CallFunc_Greater_FloatFloat_ReturnValue = (bool)(KismetMathLibrary.Greater_FloatFloat(this.`Temp Time of Day`, 4.75f));
+            CallFunc_BooleanAND_ReturnValue = (bool)(KismetMathLibrary.BooleanAND(CallFunc_Greater_FloatFloat_ReturnValue, CallFunc_LessEqual_FloatFloat_ReturnValue));
+
+            if (CallFunc_BooleanAND_ReturnValue) {
+                // Block 124
+                CallFunc_Multiply_FloatFloat_ReturnValue = KismetMathLibrary.Multiply_FloatFloat(this.`Temp Time of Day`, 15f);
+                CallFunc_Multiply_FloatFloat_ReturnValue_1 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue, -1f);
+                CallFunc_Subtract_FloatFloat_ReturnValue = KismetMathLibrary.Subtract_FloatFloat(CallFunc_Multiply_FloatFloat_ReturnValue_1, 90f);
+                CallFunc_MakeRotator_ReturnValue = KismetMathLibrary.MakeRotator(0f, CallFunc_Subtract_FloatFloat_ReturnValue, 0f);
+                this.SunSphere_Group.K2_SetRelativeRotation(CallFunc_MakeRotator_ReturnValue, false, CallFunc_K2_SetRelativeRotation_SweepHitResult_1, false);
+                this.StarMesh.SetVisibility(false, false);
+                goto Init_7206;
+
+            }
+
+
+            // Block 125
+            Init_12949: this.SunSphere_Group.SetVisibility(false, true);
+            this.StarMesh.SetVisibility(true, false);
+            goto Init_7206;
+
+            // Block 126
+            Init_13022: this.ArrowTool.SetHiddenInGame(false, true);
+            break;
+
+            // Block 127
+            Init_13057: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_8,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Moon, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_8);
+            goto Init_8329;
+
+            // Block 128
+            Init_13154: EX_LetObj(CallFunc_CreateDynamicMaterialInstance_ReturnValue_6,this.StaticMesh.CreateDynamicMaterialInstance(0, M_GoodSky_Storm, EX_NameConst("None")));
+            EX_LetObj(this.SkyMaterial,CallFunc_CreateDynamicMaterialInstance_ReturnValue_6);
+            goto Init_8329;
+
+        }
+
+
+        // Block 129
+        Init_13251:
+
+    }
+
+}

@@ -1,0 +1,3275 @@
+{
+  "map": "spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.umap",
+  "actors": 58,
+  "cells": 0,
+  "meshes": [
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp_2",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          5.0090756,
+          1.9982568
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp2",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          4.8667297,
+          -3.979365
+        ],
+        "rot": [
+          0.024541229,
+          0,
+          0,
+          -0.9996988
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp3",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          4.418826,
+          -9.966924
+        ],
+        "rot": [
+          0.049067676,
+          0,
+          0,
+          -0.99879545
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp4",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          3.6880357,
+          -15.931436
+        ],
+        "rot": [
+          0.073564835,
+          0,
+          0,
+          -0.99729043
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp5",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          2.804015,
+          -21.895527
+        ],
+        "rot": [
+          0.073564835,
+          0,
+          0,
+          -0.99729043
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp6",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          2.0614374,
+          -27.895077
+        ],
+        "rot": [
+          0.049067676,
+          0,
+          0,
+          -0.99879545
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp7",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          1.6135333,
+          -33.92999
+        ],
+        "rot": [
+          0.024541229,
+          0,
+          0,
+          -0.9996988
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp8",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          1.3188596,
+          -39.953117
+        ],
+        "rot": [
+          0.024541229,
+          0,
+          0,
+          -0.9996988
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp9",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.940315,
+          4.8666863,
+          7.9957223
+        ],
+        "rot": [
+          1.0717235E-07,
+          -0.9996988,
+          -0.024541229,
+          -4.3657174E-06
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp10",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.940254,
+          4.4187913,
+          13.983164
+        ],
+        "rot": [
+          2.1428013E-07,
+          -0.99879545,
+          -0.049067676,
+          -4.361772E-06
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp11",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.940212,
+          3.6880133,
+          19.947157
+        ],
+        "rot": [
+          3.2125885E-07,
+          -0.99729043,
+          -0.07356457,
+          -4.3551995E-06
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp12",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.94016,
+          2.8040056,
+          25.911455
+        ],
+        "rot": [
+          3.2125885E-07,
+          -0.99729043,
+          -0.07356457,
+          -4.3551995E-06
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp13",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.940105,
+          2.0614197,
+          31.910604
+        ],
+        "rot": [
+          2.1428013E-07,
+          -0.99879545,
+          -0.049067676,
+          -4.361772E-06
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp14",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.940052,
+          1.6135358,
+          37.94621
+        ],
+        "rot": [
+          1.0717235E-07,
+          -0.9996988,
+          -0.024541229,
+          -4.3657174E-06
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Ramp15",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          54.939987,
+          1.3188913,
+          43.96959
+        ],
+        "rot": [
+          5.1587033E-08,
+          -0.9996988,
+          -0.024541229,
+          -2.1014228E-06
+        ],
+        "scale": [
+          10,
+          0.294674,
+          6
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Column_17",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          0,
+          5.580552,
+          -77.82
+        ],
+        "rot": [
+          0,
+          1,
+          0,
+          -2.1020558E-06
+        ],
+        "scale": [
+          1,
+          10,
+          1
+        ]
+      },
+      "mats": [
+        {
+          "name": "GrayMaterial",
+          "tex": null,
+          "col": [
+            0.878431,
+            0.894118,
+            0.898039
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube_18",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          16.1,
+          1.9413714,
+          -77.82
+        ],
+        "rot": [
+          0,
+          1,
+          0,
+          -2.1020558E-06
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube2",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          12.000005,
+          1.940574,
+          -88.82
+        ],
+        "rot": [
+          0,
+          1,
+          0,
+          -2.1020558E-06
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube3",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          0,
+          1.9422052,
+          -93.32
+        ],
+        "rot": [
+          0,
+          1,
+          0,
+          -2.1020558E-06
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube4",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          -11.999995,
+          1.9409033,
+          -88.82001
+        ],
+        "rot": [
+          0,
+          1,
+          0,
+          -2.1020558E-06
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube5",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          -16.000002,
+          1.9418026,
+          -77.82
+        ],
+        "rot": [
+          0,
+          1,
+          0,
+          -2.1020558E-06
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube6",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          0,
+          1.9422053,
+          29.88
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube7",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          0,
+          1.9422053,
+          14.88
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube8",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          0,
+          1.9422053,
+          -0.12
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube9",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          0,
+          1.9422053,
+          -15.12
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Physic_Cube10",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube_Chamfer.glb",
+      "xf": {
+        "pos": [
+          0,
+          1.9422053,
+          44.879997
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.5,
+          1.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "OrangeMaterial",
+          "tex": null,
+          "col": [
+            0.960784,
+            0.584314,
+            0.109804
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "RoughTerrain_StaticMesh_4",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Vehicle/Meshes/RoughTerrain_StaticMesh.glb",
+      "xf": {
+        "pos": [
+          -53.3,
+          1.3,
+          43.1
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mats": [
+        {
+          "name": "WhiteMaterial",
+          "tex": null,
+          "col": [
+            0.978166,
+            0.995634,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall9_29",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          -47.91046,
+          3.3999999,
+          108.86788
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall8_30",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          2.0895362,
+          2.6,
+          108.86788
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          50,
+          3,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall7_31",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          52.089535,
+          4.1,
+          108.86788
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall6_32",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          -47.756454,
+          4.0999875,
+          -137.68484
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall5_33",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          2.2435448,
+          2.5999877,
+          -137.68484
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          50,
+          3,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall3_34",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          52.243546,
+          4.0999875,
+          -137.68484
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall12_35",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          76,
+          4.1,
+          -112.899994
+        ],
+        "rot": [
+          0,
+          0.70710677,
+          0,
+          -0.70710677
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall13_36",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          76,
+          2.6,
+          -62.899998
+        ],
+        "rot": [
+          0,
+          0.70710677,
+          0,
+          -0.70710677
+        ],
+        "scale": [
+          50,
+          3,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall16_37",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          76,
+          4.1,
+          -13
+        ],
+        "rot": [
+          0,
+          0.70710677,
+          0,
+          -0.70710677
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall15_38",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          76,
+          2.6,
+          37
+        ],
+        "rot": [
+          0,
+          0.70710677,
+          0,
+          -0.70710677
+        ],
+        "scale": [
+          50,
+          3,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall4_39",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          76,
+          4.1,
+          84.9
+        ],
+        "rot": [
+          0,
+          0.70710677,
+          0,
+          -0.70710677
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall14_7",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          -71.94343,
+          4.1,
+          -114.54702
+        ],
+        "rot": [
+          0,
+          0.70710665,
+          0,
+          -0.7071069
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall17",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          -71.94343,
+          2.6,
+          -64.54702
+        ],
+        "rot": [
+          0,
+          0.70710665,
+          0,
+          -0.7071069
+        ],
+        "scale": [
+          50,
+          3,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall18",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          -71.94343,
+          4.1,
+          -14.647021
+        ],
+        "rot": [
+          0,
+          0.70710665,
+          0,
+          -0.7071069
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall19",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          -71.94343,
+          2.6,
+          35.352978
+        ],
+        "rot": [
+          0,
+          0.70710665,
+          0,
+          -0.7071069
+        ],
+        "scale": [
+          50,
+          3,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Wall10_8",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/Geometry/Meshes/1M_Cube.glb",
+      "xf": {
+        "pos": [
+          -71.94351,
+          4.1,
+          85.352974
+        ],
+        "rot": [
+          0,
+          0.70710665,
+          0,
+          -0.7071069
+        ],
+        "scale": [
+          50,
+          6,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "CubeMaterial",
+          "tex": null,
+          "col": null
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "name": "LightComponent0",
+      "actor": "LightSource",
+      "kind": "DirectionalLight",
+      "xf": {
+        "pos": [
+          1,
+          5.7,
+          -2
+        ],
+        "rot": [
+          0.010429662,
+          0.025477232,
+          0.5479751,
+          -0.8360415
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "WorldInfo_0",
+      "label": null,
+      "cls": "WorldSettings",
+      "clsPath": "/Script/Engine.WorldSettings",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "bEnableNavigationSystem": "False",
+        "NavigationSystemConfig": "NavigationSystemConfig\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.WorldInfo_0.NavigationSystemConfig_0\u0027",
+        "KillZ": "-1000",
+        "DefaultGameMode": "BlueprintGeneratedClass\u0027spongebobs_meth/Content/VehicleBP/Blueprints/VehicleGameMode.VehicleGameMode_C\u0027",
+        "BookmarkArray": "ObjectProperty[10]"
+      }
+    },
+    {
+      "name": "AtmosphericFog_1",
+      "label": null,
+      "cls": "AtmosphericFog",
+      "clsPath": "/Script/Engine.AtmosphericFog",
+      "pos": [
+        0.68916017,
+        9.940997,
+        28.810175
+      ],
+      "rot": [
+        0,
+        -0.70710677,
+        0,
+        -0.70710677
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "AtmosphericFogComponent": "AtmosphericFogComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.AtmosphericFog_1.AtmosphericFogComponent0\u0027"
+      }
+    },
+    {
+      "name": "InstancedFoliageActor_0",
+      "label": null,
+      "cls": "InstancedFoliageActor",
+      "clsPath": "/Script/Foliage.InstancedFoliageActor",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {}
+    },
+    {
+      "name": "LightmassImportanceVolume_1",
+      "label": null,
+      "cls": "LightmassImportanceVolume",
+      "clsPath": "/Script/Engine.LightmassImportanceVolume",
+      "pos": [
+        0,
+        7.68,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "BrushType": "Brush_Add",
+        "Brush": "Model\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.LightmassImportanceVolume_1.Model_7\u0027",
+        "BrushComponent": "BrushComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.LightmassImportanceVolume_1.BrushComponent0\u0027"
+      }
+    },
+    {
+      "name": "PrecomputedVisibilityVolume_1",
+      "label": null,
+      "cls": "PrecomputedVisibilityVolume",
+      "clsPath": "/Script/Engine.PrecomputedVisibilityVolume",
+      "pos": [
+        0.5,
+        1.3,
+        10.9
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "BrushType": "Brush_Add",
+        "Brush": "Model\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.PrecomputedVisibilityVolume_1.Model_7\u0027",
+        "BrushComponent": "BrushComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.PrecomputedVisibilityVolume_1.BrushComponent0\u0027",
+        "SavedSelections": "StructProperty[1]",
+        "bHidden": "False",
+        "Layers": "NameProperty[1]"
+      }
+    },
+    {
+      "name": "TemplateLabel",
+      "label": null,
+      "cls": "TextRenderActor",
+      "clsPath": "/Script/Engine.TextRenderActor",
+      "pos": [
+        -0.050000302,
+        1.3249999,
+        69.32
+      ],
+      "rot": [
+        0.49999893,
+        0.49999893,
+        -0.500001,
+        -0.500001
+      ],
+      "scale": [
+        20,
+        20,
+        20
+      ],
+      "props": {
+        "TextRender": "TextRenderComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.TemplateLabel.NewTextRenderComponent\u0027"
+      }
+    },
+    {
+      "name": "SkyShereBlueprint",
+      "label": null,
+      "cls": "BP_Sky_Sphere_C",
+      "clsPath": "Engine/Content/EngineSky/BP_Sky_Sphere.BP_Sky_Sphere_C",
+      "pos": [
+        2.6,
+        1.3,
+        11.9
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "SkySphereMesh": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.SkyShereBlueprint.SkySphereMesh\u0027",
+        "Base": "SceneComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.SkyShereBlueprint.Base\u0027",
+        "Sky material": "MaterialInstanceDynamic\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.SkyShereBlueprint.SkySphereMesh.MaterialInstanceDynamic_0\u0027",
+        "Directional light actor": "DirectionalLight\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.LightSource\u0027",
+        "Sun height": "0.736771",
+        "Sun brightness": "75",
+        "Cloud speed": "2",
+        "Cloud opacity": "1"
+      }
+    },
+    {
+      "name": "NetworkPlayerStart_1",
+      "label": null,
+      "cls": "PlayerStart",
+      "clsPath": "/Script/Engine.PlayerStart",
+      "pos": [
+        -2.8999999,
+        2.6,
+        75
+      ],
+      "rot": [
+        -2.5288102E-07,
+        -0.70710665,
+        -2.528811E-07,
+        -0.7071069
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CapsuleComponent": "CapsuleComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.NetworkPlayerStart_1.CollisionCapsule\u0027",
+        "GoodSprite": "0",
+        "BadSprite": "0"
+      }
+    },
+    {
+      "name": "NetworkPlayerStart2",
+      "label": null,
+      "cls": "PlayerStart",
+      "clsPath": "/Script/Engine.PlayerStart",
+      "pos": [
+        2.1,
+        2.6,
+        75
+      ],
+      "rot": [
+        -2.5288102E-07,
+        -0.70710665,
+        -2.528811E-07,
+        -0.7071069
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CapsuleComponent": "CapsuleComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.NetworkPlayerStart2.CollisionCapsule\u0027",
+        "GoodSprite": "0",
+        "BadSprite": "0"
+      }
+    },
+    {
+      "name": "NetworkPlayerStart3_0",
+      "label": null,
+      "cls": "PlayerStart",
+      "clsPath": "/Script/Engine.PlayerStart",
+      "pos": [
+        7.1,
+        2.6,
+        75
+      ],
+      "rot": [
+        -2.5288102E-07,
+        -0.70710665,
+        -2.528811E-07,
+        -0.7071069
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CapsuleComponent": "CapsuleComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.NetworkPlayerStart3_0.CollisionCapsule\u0027",
+        "GoodSprite": "0",
+        "BadSprite": "0"
+      }
+    },
+    {
+      "name": "LightSource",
+      "label": null,
+      "cls": "DirectionalLight",
+      "clsPath": "/Script/Engine.DirectionalLight",
+      "pos": [
+        1,
+        5.7,
+        -2
+      ],
+      "rot": [
+        0.010429662,
+        0.025477232,
+        0.5479751,
+        -0.8360415
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "LightComponent": "DirectionalLightComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.LightSource.LightComponent0\u0027"
+      }
+    },
+    {
+      "name": "PostProcessVolume_2",
+      "label": null,
+      "cls": "PostProcessVolume",
+      "clsPath": "/Script/Engine.PostProcessVolume",
+      "pos": [
+        0.23831238,
+        5.2,
+        0.061596658
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        85.5,
+        19.75,
+        150
+      ],
+      "props": {
+        "Settings": "CUE4Parse.UE4.Assets.Objects.FStructFallback (FStructFallback)",
+        "bUnbound": "True",
+        "BrushType": "Brush_Add",
+        "Brush": "Model\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.PostProcessVolume_2.Model_8\u0027",
+        "BrushComponent": "BrushComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.PostProcessVolume_2.BrushComponent0\u0027",
+        "bHidden": "False"
+      }
+    },
+    {
+      "name": "SkyLight_1",
+      "label": null,
+      "cls": "SkyLight",
+      "clsPath": "/Script/Engine.SkyLight",
+      "pos": [
+        0.30162475,
+        0.2000006,
+        0.07713703
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "LightComponent": "SkyLightComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.SkyLight_1.SkyLightComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp_2",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        5.0090756,
+        1.9982568
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp_2.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp2",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        4.8667297,
+        -3.979365
+      ],
+      "rot": [
+        0.024541229,
+        0,
+        0,
+        -0.9996988
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp2.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp3",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        4.418826,
+        -9.966924
+      ],
+      "rot": [
+        0.049067676,
+        0,
+        0,
+        -0.99879545
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp3.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp4",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        3.6880357,
+        -15.931436
+      ],
+      "rot": [
+        0.073564835,
+        0,
+        0,
+        -0.99729043
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp4.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp5",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        2.804015,
+        -21.895527
+      ],
+      "rot": [
+        0.073564835,
+        0,
+        0,
+        -0.99729043
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp5.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp6",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        2.0614374,
+        -27.895077
+      ],
+      "rot": [
+        0.049067676,
+        0,
+        0,
+        -0.99879545
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp6.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp7",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        1.6135333,
+        -33.92999
+      ],
+      "rot": [
+        0.024541229,
+        0,
+        0,
+        -0.9996988
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp7.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp8",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        1.3188596,
+        -39.953117
+      ],
+      "rot": [
+        0.024541229,
+        0,
+        0,
+        -0.9996988
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp8.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp9",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.940315,
+        4.8666863,
+        7.9957223
+      ],
+      "rot": [
+        1.0717235E-07,
+        -0.9996988,
+        -0.024541229,
+        -4.3657174E-06
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp9.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp10",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.940254,
+        4.4187913,
+        13.983164
+      ],
+      "rot": [
+        2.1428013E-07,
+        -0.99879545,
+        -0.049067676,
+        -4.361772E-06
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp10.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp11",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.940212,
+        3.6880133,
+        19.947157
+      ],
+      "rot": [
+        3.2125885E-07,
+        -0.99729043,
+        -0.07356457,
+        -4.3551995E-06
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp11.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp12",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.94016,
+        2.8040056,
+        25.911455
+      ],
+      "rot": [
+        3.2125885E-07,
+        -0.99729043,
+        -0.07356457,
+        -4.3551995E-06
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp12.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp13",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.940105,
+        2.0614197,
+        31.910604
+      ],
+      "rot": [
+        2.1428013E-07,
+        -0.99879545,
+        -0.049067676,
+        -4.361772E-06
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp13.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp14",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.940052,
+        1.6135358,
+        37.94621
+      ],
+      "rot": [
+        1.0717235E-07,
+        -0.9996988,
+        -0.024541229,
+        -4.3657174E-06
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp14.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Ramp15",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        54.939987,
+        1.3188913,
+        43.96959
+      ],
+      "rot": [
+        5.1587033E-08,
+        -0.9996988,
+        -0.024541229,
+        -2.1014228E-06
+      ],
+      "scale": [
+        10,
+        0.294674,
+        6
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Ramp15.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Column_17",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        0,
+        5.580552,
+        -77.82
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        -2.1020558E-06
+      ],
+      "scale": [
+        1,
+        10,
+        1
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Column_17.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Physic_Cube_18",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        16.1,
+        1.9413714,
+        -77.82
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        -2.1020558E-06
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube_18.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube2",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        12.000005,
+        1.940574,
+        -88.82
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        -2.1020558E-06
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube2.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube3",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        0,
+        1.9422052,
+        -93.32
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        -2.1020558E-06
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube3.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube4",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -11.999995,
+        1.9409033,
+        -88.82001
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        -2.1020558E-06
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube4.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube5",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -16.000002,
+        1.9418026,
+        -77.82
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        -2.1020558E-06
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube5.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube6",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        0,
+        1.9422053,
+        29.88
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube6.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube7",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        0,
+        1.9422053,
+        14.88
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube7.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube8",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        0,
+        1.9422053,
+        -0.12
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube8.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube9",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        0,
+        1.9422053,
+        -15.12
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube9.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "Physic_Cube10",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        0,
+        1.9422053,
+        44.879997
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Physic_Cube10.StaticMeshComponent0\u0027",
+        "bCanBeDamaged": "True"
+      }
+    },
+    {
+      "name": "RoughTerrain_StaticMesh_4",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -53.3,
+        1.3,
+        43.1
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.RoughTerrain_StaticMesh_4.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall9_29",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -47.91046,
+        3.3999999,
+        108.86788
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall9_29.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall8_30",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        2.0895362,
+        2.6,
+        108.86788
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        50,
+        3,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall8_30.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall7_31",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        52.089535,
+        4.1,
+        108.86788
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall7_31.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall6_32",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -47.756454,
+        4.0999875,
+        -137.68484
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall6_32.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall5_33",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        2.2435448,
+        2.5999877,
+        -137.68484
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        50,
+        3,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall5_33.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall3_34",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        52.243546,
+        4.0999875,
+        -137.68484
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall3_34.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall12_35",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        76,
+        4.1,
+        -112.899994
+      ],
+      "rot": [
+        0,
+        0.70710677,
+        -0,
+        -0.70710677
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall12_35.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall13_36",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        76,
+        2.6,
+        -62.899998
+      ],
+      "rot": [
+        0,
+        0.70710677,
+        -0,
+        -0.70710677
+      ],
+      "scale": [
+        50,
+        3,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall13_36.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall16_37",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        76,
+        4.1,
+        -13
+      ],
+      "rot": [
+        0,
+        0.70710677,
+        -0,
+        -0.70710677
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall16_37.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall15_38",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        76,
+        2.6,
+        37
+      ],
+      "rot": [
+        0,
+        0.70710677,
+        -0,
+        -0.70710677
+      ],
+      "scale": [
+        50,
+        3,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall15_38.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall4_39",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        76,
+        4.1,
+        84.9
+      ],
+      "rot": [
+        0,
+        0.70710677,
+        -0,
+        -0.70710677
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall4_39.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall14_7",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -71.94343,
+        4.1,
+        -114.54702
+      ],
+      "rot": [
+        0,
+        0.70710665,
+        0,
+        -0.7071069
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall14_7.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall17",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -71.94343,
+        2.6,
+        -64.54702
+      ],
+      "rot": [
+        0,
+        0.70710665,
+        0,
+        -0.7071069
+      ],
+      "scale": [
+        50,
+        3,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall17.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall18",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -71.94343,
+        4.1,
+        -14.647021
+      ],
+      "rot": [
+        0,
+        0.70710665,
+        0,
+        -0.7071069
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall18.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall19",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -71.94343,
+        2.6,
+        35.352978
+      ],
+      "rot": [
+        0,
+        0.70710665,
+        0,
+        -0.7071069
+      ],
+      "scale": [
+        50,
+        3,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall19.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Wall10_8",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -71.94351,
+        4.1,
+        85.352974
+      ],
+      "rot": [
+        0,
+        0.70710665,
+        0,
+        -0.7071069
+      ],
+      "scale": [
+        50,
+        6,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Wall10_8.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "Sedan_C_0",
+      "label": null,
+      "cls": "Sedan_C",
+      "clsPath": "spongebobs_meth/Content/VehicleBP/Sedan/Sedan.Sedan_C",
+      "pos": [
+        -7.8999996,
+        1.1276987,
+        75
+      ],
+      "rot": [
+        -9.527515E-06,
+        -0.70710677,
+        -9.527515E-06,
+        -0.70710677
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "SkeletalMesh": "SkeletalMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.SkeletalMesh\u0027",
+        "boat_DrawCall_0": "StaticMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.boat_DrawCall_0\u0027",
+        "Box": "BoxComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.Box\u0027",
+        "InternalCamera": "CameraComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.InternalCamera\u0027",
+        "Scene": "SceneComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.Scene\u0027",
+        "ChaseCamera": "CameraComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.ChaseCamera\u0027",
+        "SpringArm": "SpringArmComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.SpringArm\u0027",
+        "Mesh": "SkeletalMeshComponent\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.VehicleMesh\u0027",
+        "VehicleMovement": "WheeledVehicleMovementComponent4W\u0027spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap:PersistentLevel.Sedan_C_0.MovementComp\u0027",
+        "AutoPossessPlayer": "EAutoReceiveInput::Player0",
+        "SpawnCollisionHandlingMethod": "ESpawnActorCollisionHandlingMethod::AlwaysSpawn"
+      }
+    },
+    {
+      "name": "VehicleExampleMap_C_1",
+      "label": null,
+      "cls": "VehicleExampleMap_C",
+      "clsPath": "spongebobs_meth/Content/VehicleBP/Maps/VehicleExampleMap.VehicleExampleMap_C",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {}
+    }
+  ],
+  "boxes": [],
+  "bsp": [
+    {
+      "mat": {
+        "name": "CubeMaterial",
+        "tex": null,
+        "col": null
+      },
+      "p": [
+        -72.68453,
+        -0.9,
+        -138.09448,
+        -72.68453,
+        1.1,
+        -138.09448,
+        -72.68453,
+        1.1,
+        109.89449,
+        -72.68453,
+        -0.9,
+        -138.09448,
+        -72.68453,
+        1.1,
+        109.89449,
+        -72.68453,
+        -0.9,
+        109.89449,
+        -72.68453,
+        -0.9,
+        109.89449,
+        -72.68453,
+        1.1,
+        109.89449,
+        77.084526,
+        1.1,
+        109.89449,
+        -72.68453,
+        -0.9,
+        109.89449,
+        77.084526,
+        1.1,
+        109.89449,
+        77.084526,
+        -0.9,
+        109.89449,
+        77.084526,
+        -0.9,
+        109.89449,
+        77.084526,
+        1.1,
+        109.89449,
+        77.084526,
+        1.1,
+        -138.09448,
+        77.084526,
+        -0.9,
+        109.89449,
+        77.084526,
+        1.1,
+        -138.09448,
+        77.084526,
+        -0.9,
+        -138.09448,
+        77.084526,
+        -0.9,
+        -138.09448,
+        77.084526,
+        1.1,
+        -138.09448,
+        -72.68453,
+        1.1,
+        -138.09448,
+        77.084526,
+        -0.9,
+        -138.09448,
+        -72.68453,
+        1.1,
+        -138.09448,
+        -72.68453,
+        -0.9,
+        -138.09448,
+        -72.68453,
+        1.1,
+        109.89449,
+        -72.68453,
+        1.1,
+        -138.09448,
+        77.084526,
+        1.1,
+        -138.09448,
+        -72.68453,
+        1.1,
+        109.89449,
+        77.084526,
+        1.1,
+        -138.09448,
+        77.084526,
+        1.1,
+        109.89449,
+        -72.68453,
+        -0.9,
+        -138.09448,
+        -72.68453,
+        -0.9,
+        109.89449,
+        77.084526,
+        -0.9,
+        109.89449,
+        -72.68453,
+        -0.9,
+        -138.09448,
+        77.084526,
+        -0.9,
+        109.89449,
+        77.084526,
+        -0.9,
+        -138.09448
+      ],
+      "uv": [
+        0,
+        0,
+        0,
+        -1.9999999,
+        247.98898,
+        -1.9999999,
+        0,
+        0,
+        247.98898,
+        -1.9999999,
+        247.98898,
+        0,
+        0,
+        0,
+        0,
+        -1.9999999,
+        149.76906,
+        -1.9999999,
+        0,
+        0,
+        149.76906,
+        -1.9999999,
+        149.76906,
+        0,
+        0,
+        0,
+        0,
+        -1.9999999,
+        247.98898,
+        -1.9999999,
+        0,
+        0,
+        247.98898,
+        -1.9999999,
+        247.98898,
+        0,
+        0,
+        0,
+        0,
+        -1.9999999,
+        149.76906,
+        -1.9999999,
+        0,
+        0,
+        149.76906,
+        -1.9999999,
+        149.76906,
+        0,
+        0,
+        0,
+        0,
+        -247.98898,
+        149.76906,
+        -247.98898,
+        0,
+        0,
+        149.76906,
+        -247.98898,
+        149.76906,
+        0,
+        0,
+        0,
+        0,
+        -247.98898,
+        149.76906,
+        -247.98898,
+        0,
+        0,
+        149.76906,
+        -247.98898,
+        149.76906,
+        0
+      ],
+      "n": [
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0,
+        0,
+        -0.99999994,
+        0
+      ]
+    }
+  ],
+  "landscapes": []
+}

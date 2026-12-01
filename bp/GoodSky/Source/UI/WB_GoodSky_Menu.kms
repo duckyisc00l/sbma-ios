@@ -1,0 +1,426 @@
+
+[Import("/Script/UMG")]
+public BackgroundBlur Default__BackgroundBlur;
+
+[Import("/Script/UMG")]
+public BackgroundBlurSlot Default__BackgroundBlurSlot;
+
+[Import("/Script/UMG")]
+public Button Default__Button;
+
+[Import("/Script/UMG")]
+public CanvasPanel Default__CanvasPanel;
+
+[Import("/Script/UMG")]
+public CanvasPanelSlot Default__CanvasPanelSlot;
+
+[Import("/Script/UMG")]
+public class BackgroundBlur {}
+
+[Import("/Script/UMG")]
+public class BackgroundBlurSlot {}
+
+[Import("/Script/UMG")]
+public class Button {}
+
+[Import("/Script/UMG")]
+public class CanvasPanel {}
+
+[Import("/Script/UMG")]
+public class CanvasPanelSlot {}
+
+[Import("/Script/UMG")]
+public class ComboBoxString {}
+
+[Import("/Script/UMG")]
+public class Image {}
+
+[Import("/Script/UMG")]
+public class Overlay {}
+
+[Import("/Script/UMG")]
+public class OverlaySlot {}
+
+[Import("/Script/UMG")]
+public class Slider {}
+
+[Import("/Script/UMG")]
+public class TextBlock {}
+
+[Import("/Script/UMG")]
+public class UserWidget {}
+
+[Import("/Script/UMG")]
+public class Widget {}
+
+[Import("/Script/UMG")]
+public class WidgetBlueprintGeneratedClass {}
+
+[Import("/Script/UMG")]
+public class WidgetTree {}
+
+[Import("/Script/UMG")]
+public ComboBoxString Default__ComboBoxString;
+
+[Import("/Script/UMG")]
+public Image Default__Image;
+
+[Import("/Script/UMG")]
+public Overlay Default__Overlay;
+
+[Import("/Script/UMG")]
+public OverlaySlot Default__OverlaySlot;
+
+[Import("/Script/UMG")]
+public Slider Default__Slider;
+
+[Import("/Script/UMG")]
+public TextBlock Default__TextBlock;
+
+[Import("/Script/UMG")]
+public UserWidget Default__UserWidget;
+
+[Import("/Script/UMG")]
+public WidgetBlueprintGeneratedClass Default__WidgetBlueprintGeneratedClass;
+
+[Import("/Script/UMG")]
+public WidgetTree Default__WidgetTree;
+
+
+[Import("/Script/SlateCore")]
+public Enum ESelectInfo;
+
+
+[Import("/Script/Engine")]
+public class ComponentDelegateBinding {}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Multiply_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void Subtract_FloatFloat();
+}
+
+[Import("/Script/Engine")]
+public ComponentDelegateBinding Default__ComponentDelegateBinding;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Enum {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StrProperty {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ByteProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class MulticastInlineDelegateProperty {}
+
+
+[Parsed, ReplicationDataIsSetUp, EditInlineNew, CompiledFromBlueprint, DefaultToInstanced, HasInstancedReference]
+class WB_GoodSky_Menu_C : UserWidget {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> background_01;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> background_02;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Button> Button_110;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<ComboBoxString> ComboBoxString_0;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<ComboBoxString> ComboBoxString_1;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<ComboBoxString> ComboBoxString_Pedestal;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<ComboBoxString> SkyPreset_ComboBoxString;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Slider> Slider_CameraPitch;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Slider> Slider_TurnSpeedRate;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Slider> Slider_TurnTable;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate Camera_Rotate;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate `GoodSky_Style Clouds`;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate changeMat;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate Camera_ChangeRotateSpeed;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate Camera_Pitch;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate `Surface Rough Intensity`;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate `AO Intensity`;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate Statues;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate `Sky Preset`;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate GoodSky_MeshType;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate GoodSky_Clouds_Coverage;
+    [Edit, BlueprintVisible, DisableEditOnInstance, BlueprintAssignable, BlueprintCallable] MulticastInlineDelegate GoodSky_Randomize;
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void Camera_Rotate__DelegateSignature([BlueprintVisible, BlueprintReadOnly] float NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void `GoodSky_Style Clouds__DelegateSignature`([BlueprintVisible, BlueprintReadOnly] string NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void changeMat__DelegateSignature([BlueprintVisible, BlueprintReadOnly] float NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void Camera_ChangeRotateSpeed__DelegateSignature([BlueprintVisible, BlueprintReadOnly] float NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void Camera_Pitch__DelegateSignature([BlueprintVisible, BlueprintReadOnly] float NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void `Surface Rough Intensity__DelegateSignature`([BlueprintVisible, BlueprintReadOnly] float NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void `AO Intensity__DelegateSignature`([BlueprintVisible, BlueprintReadOnly] float NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void Statues__DelegateSignature([BlueprintVisible, BlueprintReadOnly] string NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void `Sky Preset__DelegateSignature`([BlueprintVisible, BlueprintReadOnly] string NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void GoodSky_MeshType__DelegateSignature([BlueprintVisible, BlueprintReadOnly] string NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void GoodSky_Clouds_Coverage__DelegateSignature([BlueprintVisible, BlueprintReadOnly] string NewParam) {
+        // Block 1
+
+    }
+
+    [Delegate, BlueprintCallable, BlueprintEvent]
+    public void GoodSky_Randomize__DelegateSignature() {
+        // Block 1
+
+    }
+
+    [UbergraphFunction]
+    sealed void ExecuteUbergraph_WB_GoodSky_Menu([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        string K2Node_ComponentBoundEvent_SelectedItem_3;
+        byte K2Node_ComponentBoundEvent_SelectionType_3;
+        float K2Node_ComponentBoundEvent_Value_2;
+        float CallFunc_Multiply_FloatFloat_ReturnValue;
+        float K2Node_ComponentBoundEvent_Value_1;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_1;
+        float K2Node_ComponentBoundEvent_Value;
+        float CallFunc_Subtract_FloatFloat_ReturnValue;
+        string K2Node_ComponentBoundEvent_SelectedItem_2;
+        byte K2Node_ComponentBoundEvent_SelectionType_2;
+        float CallFunc_Multiply_FloatFloat_ReturnValue_2;
+        string K2Node_ComponentBoundEvent_SelectedItem_1;
+        byte K2Node_ComponentBoundEvent_SelectionType_1;
+        string K2Node_ComponentBoundEvent_SelectedItem;
+        byte K2Node_ComponentBoundEvent_SelectionType;
+
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_WB_GoodSky_Menu_10: EX_CallMulticastDelegate(this.GoodSky_Randomize__DelegateSignature, this.GoodSky_Randomize);
+        return;
+
+        // Block 3
+        ExecuteUbergraph_WB_GoodSky_Menu_34_BndEvt__ComboBoxString_47_K2Node_ComponentBoundEvent_83_OnSelectionChangedEvent__DelegateSignature: EX_CallMulticastDelegate(this.`GoodSky_Style Clouds__DelegateSignature`, K2Node_ComponentBoundEvent_SelectedItem_3, this.`GoodSky_Style Clouds`);
+        return;
+
+        // Block 4
+        ExecuteUbergraph_WB_GoodSky_Menu_67_BndEvt__Slider_41_K2Node_ComponentBoundEvent_120_OnFloatValueChangedEvent__DelegateSignature: CallFunc_Multiply_FloatFloat_ReturnValue = KismetMathLibrary.Multiply_FloatFloat(K2Node_ComponentBoundEvent_Value_2, 360f);
+        EX_CallMulticastDelegate(this.Camera_Rotate__DelegateSignature, CallFunc_Multiply_FloatFloat_ReturnValue, this.Camera_Rotate);
+        return;
+
+        // Block 5
+        ExecuteUbergraph_WB_GoodSky_Menu_142_BndEvt__Slider_157_K2Node_ComponentBoundEvent_869_OnFloatValueChangedEvent__DelegateSignature: CallFunc_Multiply_FloatFloat_ReturnValue_1 = KismetMathLibrary.Multiply_FloatFloat(K2Node_ComponentBoundEvent_Value_1, 4f);
+        EX_CallMulticastDelegate(this.Camera_ChangeRotateSpeed__DelegateSignature, CallFunc_Multiply_FloatFloat_ReturnValue_1, this.Camera_ChangeRotateSpeed);
+        return;
+
+        // Block 6
+        ExecuteUbergraph_WB_GoodSky_Menu_217_BndEvt__Slider_0_K2Node_ComponentBoundEvent_148_OnFloatValueChangedEvent__DelegateSignature: CallFunc_Subtract_FloatFloat_ReturnValue = KismetMathLibrary.Subtract_FloatFloat(K2Node_ComponentBoundEvent_Value, 0.5f);
+        CallFunc_Multiply_FloatFloat_ReturnValue_2 = KismetMathLibrary.Multiply_FloatFloat(CallFunc_Subtract_FloatFloat_ReturnValue, 2f);
+        EX_CallMulticastDelegate(this.Camera_Pitch__DelegateSignature, CallFunc_Multiply_FloatFloat_ReturnValue_2, this.Camera_Pitch);
+        return;
+
+        // Block 7
+        ExecuteUbergraph_WB_GoodSky_Menu_334_BndEvt__ComboBoxString_0_K2Node_ComponentBoundEvent_265_OnSelectionChangedEvent__DelegateSignature: EX_CallMulticastDelegate(this.`Sky Preset__DelegateSignature`, K2Node_ComponentBoundEvent_SelectedItem_2, this.`Sky Preset`);
+        return;
+
+        // Block 8
+        ExecuteUbergraph_WB_GoodSky_Menu_367_BndEvt__ComboBoxString_0_K2Node_ComponentBoundEvent_501_OnSelectionChangedEvent__DelegateSignature: EX_CallMulticastDelegate(this.GoodSky_MeshType__DelegateSignature, K2Node_ComponentBoundEvent_SelectedItem_1, this.GoodSky_MeshType);
+        return;
+
+        // Block 9
+        ExecuteUbergraph_WB_GoodSky_Menu_400_BndEvt__ComboBoxString_1_K2Node_ComponentBoundEvent_714_OnSelectionChangedEvent__DelegateSignature: EX_CallMulticastDelegate(this.GoodSky_Clouds_Coverage__DelegateSignature, K2Node_ComponentBoundEvent_SelectedItem, this.GoodSky_Clouds_Coverage);
+        return;
+
+        // Block 10
+        ExecuteUbergraph_WB_GoodSky_Menu_433_BndEvt__Button_110_K2Node_ComponentBoundEvent_422_OnButtonClickedEvent__DelegateSignature: goto ExecuteUbergraph_WB_GoodSky_Menu_10;
+
+        // Block 11
+        ExecuteUbergraph_WB_GoodSky_Menu_438:
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__Button_110_K2Node_ComponentBoundEvent_422_OnButtonClickedEvent__DelegateSignature() {
+        // Block 1
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_433_BndEvt__Button_110_K2Node_ComponentBoundEvent_422_OnButtonClickedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__ComboBoxString_1_K2Node_ComponentBoundEvent_714_OnSelectionChangedEvent__DelegateSignature([BlueprintVisible, BlueprintReadOnly] string SelectedItem, [BlueprintVisible, BlueprintReadOnly] byte SelectionType) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectedItem", SelectedItem);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectionType", SelectionType);
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_400_BndEvt__ComboBoxString_1_K2Node_ComponentBoundEvent_714_OnSelectionChangedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__ComboBoxString_0_K2Node_ComponentBoundEvent_501_OnSelectionChangedEvent__DelegateSignature([BlueprintVisible, BlueprintReadOnly] string SelectedItem, [BlueprintVisible, BlueprintReadOnly] byte SelectionType) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectedItem_1", SelectedItem);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectionType_1", SelectionType);
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_367_BndEvt__ComboBoxString_0_K2Node_ComponentBoundEvent_501_OnSelectionChangedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__ComboBoxString_0_K2Node_ComponentBoundEvent_265_OnSelectionChangedEvent__DelegateSignature([BlueprintVisible, BlueprintReadOnly] string SelectedItem, [BlueprintVisible, BlueprintReadOnly] byte SelectionType) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectedItem_2", SelectedItem);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectionType_2", SelectionType);
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_334_BndEvt__ComboBoxString_0_K2Node_ComponentBoundEvent_265_OnSelectionChangedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__Slider_0_K2Node_ComponentBoundEvent_148_OnFloatValueChangedEvent__DelegateSignature([BlueprintVisible, BlueprintReadOnly] float Value) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_Value", Value);
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_217_BndEvt__Slider_0_K2Node_ComponentBoundEvent_148_OnFloatValueChangedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__Slider_157_K2Node_ComponentBoundEvent_869_OnFloatValueChangedEvent__DelegateSignature([BlueprintVisible, BlueprintReadOnly] float Value) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_Value_1", Value);
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_142_BndEvt__Slider_157_K2Node_ComponentBoundEvent_869_OnFloatValueChangedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__Slider_41_K2Node_ComponentBoundEvent_120_OnFloatValueChangedEvent__DelegateSignature([BlueprintVisible, BlueprintReadOnly] float Value) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_Value_2", Value);
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_67_BndEvt__Slider_41_K2Node_ComponentBoundEvent_120_OnFloatValueChangedEvent__DelegateSignature);
+
+    }
+
+    [BlueprintEvent]
+    void BndEvt__ComboBoxString_47_K2Node_ComponentBoundEvent_83_OnSelectionChangedEvent__DelegateSignature([BlueprintVisible, BlueprintReadOnly] string SelectedItem, [BlueprintVisible, BlueprintReadOnly] byte SelectionType) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectedItem_3", SelectedItem);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SelectionType_3", SelectionType);
+        this.ExecuteUbergraph_WB_GoodSky_Menu(ExecuteUbergraph_WB_GoodSky_Menu_34_BndEvt__ComboBoxString_47_K2Node_ComponentBoundEvent_83_OnSelectionChangedEvent__DelegateSignature);
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent, BlueprintPure]
+    public void GetValue_0([Return] out float ReturnValue) {
+        // Block 1
+        ReturnValue = 0f;
+        return ReturnValue;
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent, BlueprintPure]
+    public void GetValue_1([Return] out float ReturnValue) {
+        // Locals
+        [Edit, BlueprintVisible] float GSM_CamYaw;
+
+        // Block 1
+        ReturnValue = 0f;
+        return ReturnValue;
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent]
+    public void OnGenerateWidget_0([BlueprintVisible, BlueprintReadOnly] string Item, [Return, InstancedReference] out Object<Widget> ReturnValue) {
+        // Block 1
+        EX_LetObj(ReturnValue,EX_NoObject());
+        return ReturnValue;
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent]
+    public void OnGenerateWidget_1([BlueprintVisible, BlueprintReadOnly] string Item, [Return, InstancedReference] out Object<Widget> ReturnValue) {
+        // Block 1
+        EX_LetObj(ReturnValue,EX_NoObject());
+        return ReturnValue;
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent, BlueprintPure]
+    public void GetValue_2([Return] out float ReturnValue) {
+        // Block 1
+        ReturnValue = 0f;
+        return ReturnValue;
+
+    }
+
+}

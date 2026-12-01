@@ -1,0 +1,682 @@
+
+[Import("/Script/UMG")]
+public CanvasPanel Default__CanvasPanel;
+
+[Import("/Script/UMG")]
+public CanvasPanelSlot Default__CanvasPanelSlot;
+
+[Import("/Script/UMG")]
+public class CanvasPanel {}
+
+[Import("/Script/UMG")]
+public class CanvasPanelSlot {}
+
+[Import("/Script/UMG")]
+public class Image {
+    [UnknownSignature, VirtualFunction] public virtual void SetVisibility();
+}
+
+[Import("/Script/UMG")]
+public class ProgressBar {}
+
+[Import("/Script/UMG")]
+public class TextBlock {
+    [UnknownSignature, VirtualFunction] public virtual void SetVisibility();
+}
+
+[Import("/Script/UMG")]
+public class UserWidget {
+    [UnknownSignature] public  void Tick();
+}
+
+[Import("/Script/UMG")]
+public class WidgetAnimation {}
+
+[Import("/Script/UMG")]
+public class WidgetBlueprintGeneratedClass {}
+
+[Import("/Script/UMG")]
+public class WidgetTree {}
+
+[Import("/Script/UMG")]
+public Image Default__Image;
+
+[Import("/Script/UMG")]
+public ProgressBar Default__ProgressBar;
+
+[Import("/Script/UMG")]
+public TextBlock Default__TextBlock;
+
+[Import("/Script/UMG")]
+public UserWidget Default__UserWidget;
+
+[Import("/Script/UMG")]
+public WidgetAnimation Default__WidgetAnimation;
+
+[Import("/Script/UMG")]
+public WidgetBlueprintGeneratedClass Default__WidgetBlueprintGeneratedClass;
+
+[Import("/Script/UMG")]
+public WidgetTree Default__WidgetTree;
+
+
+[Import("/Script/SlateCore")]
+public ScriptStruct Geometry;
+
+
+[Import("/Script/MovieSceneTracks")]
+public class MovieSceneFloatSection {}
+
+[Import("/Script/MovieSceneTracks")]
+public class MovieSceneFloatTrack {}
+
+[Import("/Script/MovieSceneTracks")]
+public class Default__MovieSceneFloatSection {
+    public MovieSceneBuiltInEasingFunction EaseInFunction;
+    public MovieSceneBuiltInEasingFunction EaseOutFunction;
+}
+
+[Import("/Script/MovieSceneTracks")]
+public MovieSceneFloatTrack Default__MovieSceneFloatTrack;
+
+
+[Import("/Script/MovieScene")]
+public class MovieScene {}
+
+[Import("/Script/MovieScene")]
+public class MovieSceneBuiltInEasingFunction {}
+
+[Import("/Script/MovieScene")]
+public MovieScene Default__MovieScene;
+
+
+[Import("/Script/Engine")]
+public class Character {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerCharacter();
+}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Divide_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void GreaterEqual_IntInt();
+}
+
+[Import("/Script/Engine")]
+public static class KismetSystemLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Delay();
+}
+
+[Import("/Script/Engine")]
+public static class KismetTextLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Conv_FloatToText();
+    [UnknownSignature, MathFunction] public static sealed void Conv_IntToText();
+}
+
+[Import("/Script/Engine")]
+public ScriptStruct LatentActionInfo;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BoxComponent {}
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class CapsuleComponent {}
+
+[Import("/Script/Engine")]
+public class CharacterMovementComponent {}
+
+[Import("/Script/Engine")]
+public class Font {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public class SpringArmComponent {}
+
+[Import("/Script/Engine")]
+public class Texture2D {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class TextProperty {}
+
+
+[Import("/Game/UI/Spongebob_font_Font")]
+public Font Spongebob_font_Font;
+
+
+[Import("/Game/UI/rep")]
+public Texture2D rep;
+
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class ThirdPersonCharacter_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+    public BoxComponent Box;
+    public ObjectProperty `IsInKrabsCutscene1?`;
+    public ObjectProperty `IsInKrabsCutscene2?`;
+    public ObjectProperty `IsInSquiddyCutscene1?`;
+    public ObjectProperty `IsInPlanktonCutscene?`;
+    public ObjectProperty `HasFinishedPlanktonCutscene?`;
+    public ObjectProperty `IsInSquiddyCutscene2?`;
+    public ObjectProperty `IsInSandyCutscene1?`;
+    public ObjectProperty `HasFinishedSandyCutscene1?`;
+    public ObjectProperty `Theifs killed`;
+    public ObjectProperty `IsInSandyCutscene2?`;
+    public ObjectProperty `HasFinishedSandyCutscene2?`;
+    public ObjectProperty `IsInPatrickCutscene1?`;
+    public ObjectProperty `Has picked up crate?`;
+    public ObjectProperty `IsInPatrickCutscene2?`;
+    public ObjectProperty `HasFinishedPatrickCutscene2?`;
+    public ObjectProperty `Mr Krabs call`;
+    public ObjectProperty Meth_bags;
+    public ObjectProperty `Full Health`;
+    public ObjectProperty `current health`;
+}
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class Default__ThirdPersonCharacter_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/models/meth_bag/meth")]
+public Texture2D meth;
+
+
+[Parsed, ReplicationDataIsSetUp, EditInlineNew, CompiledFromBlueprint, DefaultToInstanced, HasInstancedReference]
+class UI_C : UserWidget {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, BlueprintReadOnly, Transient, RepSkip] Object<WidgetAnimation> fade;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> `+overduemethmoney`;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> `-overduemethmoney`;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> `3`;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box10;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box2;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box3;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box4;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box5;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box6;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box7;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box8;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> box9;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> Image_68;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> methbag;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> number;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> number2;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective1;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective10;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective11;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective2;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective3;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective4;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective5;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective6;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective7;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective8;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> objective9;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> outof5;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<ProgressBar> ProgressBar_70;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech1;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech10;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech11;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech2;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech3;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech4;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech5;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech6;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech7;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> speech9;
+    [ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<TextBlock> TextBlock_168;
+    [UbergraphFunction, HasDefaults]
+    sealed void ExecuteUbergraph_UI([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        bool Temp_bool_Has_Been_Initd_Variable;
+        bool Temp_bool_IsClosed_Variable;
+        bool Temp_bool_Has_Been_Initd_Variable_1;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        bool CallFunc_GreaterEqual_IntInt_ReturnValue;
+        Struct<Geometry> K2Node_Event_MyGeometry;
+        float K2Node_Event_InDeltaTime;
+        bool Temp_bool_IsClosed_Variable_1;
+
+        while (true) {
+            // Block 1
+            goto EntryPoint;
+
+            // Block 2
+            this.`+overduemethmoney`.SetVisibility((byte)(2));
+            EX_PopExecutionFlow();
+
+            // Block 3
+            this.`-overduemethmoney`.SetVisibility((byte)(2));
+            this.objective5.SetVisibility((byte)(2));
+            EX_PopExecutionFlow();
+
+            // Block 4
+            ExecuteUbergraph_UI_131: EX_PopExecutionFlowIfNot(false);
+
+            // Block 5
+            Temp_bool_IsClosed_Variable_1 = (bool)(true);
+            EX_PopExecutionFlow();
+
+            // Block 6
+            ExecuteUbergraph_UI_145: Temp_bool_Has_Been_Initd_Variable = (bool)(true);
+            goto ExecuteUbergraph_UI_131;
+
+            // Block 7
+
+            ExecuteUbergraph_UI_161:
+            if (Temp_bool_IsClosed_Variable) {
+                // Block 8
+                break;
+
+            }
+
+
+            // Block 9
+            ExecuteUbergraph_UI_176: Temp_bool_IsClosed_Variable = (bool)(true);
+            this.speech5.SetVisibility((byte)(0));
+            this.box5.SetVisibility((byte)(0));
+            this.objective6.SetVisibility((byte)(0));
+            this.`-overduemethmoney`.SetVisibility((byte)(0));
+            KismetSystemLibrary.Delay(this, 4f, EX_StructConst(LatentActionInfo, 32, EX_SkipOffsetConst(54), 107139148, EX_NameConst("ExecuteUbergraph_UI"), this));
+            EX_PopExecutionFlow();
+
+            // Block 10
+            ExecuteUbergraph_UI_394: Temp_bool_IsClosed_Variable = (bool)(true);
+            EX_PopExecutionFlow();
+
+            // Block 11
+            ExecuteUbergraph_UI_406: if (!(Temp_bool_Has_Been_Initd_Variable)) goto ExecuteUbergraph_UI_145;
+
+            // Block 12
+            EX_PopExecutionFlow();
+
+            // Block 13
+            ExecuteUbergraph_UI_421: EX_PushExecutionFlow(ExecuteUbergraph_UI_161);
+
+            // Block 14
+
+            if (Temp_bool_Has_Been_Initd_Variable_1) {
+                // Block 15
+                break;
+
+            }
+
+
+            // Block 16
+            ExecuteUbergraph_UI_441: Temp_bool_Has_Been_Initd_Variable_1 = (bool)(true);
+            EX_PopExecutionFlowIfNot(false);
+
+            // Block 17
+            goto ExecuteUbergraph_UI_394;
+
+            // Block 18
+            ExecuteUbergraph_UI_459: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue);
+            K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess);
+
+            // Block 19
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInKrabsCutscene1?`) {
+                // Block 20
+                this.box.SetVisibility((byte)(0));
+                this.speech1.SetVisibility((byte)(0));
+                this.objective2.SetVisibility((byte)(0));
+                this.number.SetVisibility((byte)(0));
+                this.outof5.SetVisibility((byte)(0));
+                this.objective1.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 21
+            ExecuteUbergraph_UI_825: this.box.SetVisibility((byte)(2));
+            this.speech1.SetVisibility((byte)(2));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInKrabsCutscene2?`) {
+                // Block 22
+                this.speech2.SetVisibility((byte)(0));
+                this.box2.SetVisibility((byte)(0));
+                this.objective3.SetVisibility((byte)(0));
+                this.objective2.SetVisibility((byte)(2));
+                this.box.SetVisibility((byte)(2));
+                this.number.SetVisibility((byte)(2));
+                this.outof5.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 23
+            ExecuteUbergraph_UI_1204: this.box2.SetVisibility((byte)(2));
+            this.speech2.SetVisibility((byte)(2));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInSquiddyCutscene1?`) {
+                // Block 24
+                this.speech3.SetVisibility((byte)(0));
+                this.box3.SetVisibility((byte)(0));
+                this.objective4.SetVisibility((byte)(0));
+                this.objective3.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 25
+            ExecuteUbergraph_UI_1469: this.speech3.SetVisibility((byte)(2));
+            this.box3.SetVisibility((byte)(2));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInPlanktonCutscene?`) {
+                // Block 26
+                this.box4.SetVisibility((byte)(0));
+                this.speech4.SetVisibility((byte)(0));
+                this.objective4.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 27
+            ExecuteUbergraph_UI_1696: this.box4.SetVisibility((byte)(2));
+            this.speech4.SetVisibility((byte)(2));
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character.`HasFinishedPlanktonCutscene?`);
+
+            while (true) {
+                // Block 28
+                EX_PushExecutionFlow(ExecuteUbergraph_UI_3722);
+
+                // Block 29
+                goto ExecuteUbergraph_UI_406;
+
+            }
+
+
+            // Block 30
+
+            ExecuteUbergraph_UI_1819:
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInSquiddyCutscene2?`) {
+                // Block 31
+                goto ExecuteUbergraph_UI_421;
+
+            }
+
+
+            // Block 32
+            ExecuteUbergraph_UI_1860: this.box5.SetVisibility((byte)(2));
+            this.speech5.SetVisibility((byte)(2));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInSandyCutscene1?`) {
+                // Block 33
+                this.speech6.SetVisibility((byte)(0));
+                this.box6.SetVisibility((byte)(0));
+                this.objective7.SetVisibility((byte)(0));
+                this.number2.SetVisibility((byte)(0));
+                this.`3`.SetVisibility((byte)(0));
+                this.objective6.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 34
+            ExecuteUbergraph_UI_2201: this.speech6.SetVisibility((byte)(2));
+            this.box6.SetVisibility((byte)(2));
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character.`HasFinishedSandyCutscene1?`);
+
+            // Block 35
+            CallFunc_GreaterEqual_IntInt_ReturnValue = (bool)(KismetMathLibrary.GreaterEqual_IntInt(K2Node_DynamicCast_AsThird_Person_Character.`Theifs killed`, 3));
+            EX_PopExecutionFlowIfNot(CallFunc_GreaterEqual_IntInt_ReturnValue);
+
+            // Block 36
+            this.objective7.SetVisibility((byte)(2));
+            this.objective8.SetVisibility((byte)(0));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInSandyCutscene2?`) {
+                // Block 37
+                this.box7.SetVisibility((byte)(0));
+                this.objective9.SetVisibility((byte)(0));
+                this.speech7.SetVisibility((byte)(0));
+                this.objective8.SetVisibility((byte)(2));
+                this.`3`.SetVisibility((byte)(2));
+                this.number2.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 38
+            ExecuteUbergraph_UI_2716: this.speech7.SetVisibility((byte)(2));
+            this.box7.SetVisibility((byte)(2));
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character.`HasFinishedSandyCutscene2?`);
+
+            // Block 39
+            this.objective8.SetVisibility((byte)(2));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInPatrickCutscene1?`) {
+                // Block 40
+                this.box8.SetVisibility((byte)(0));
+                this.speech9.SetVisibility((byte)(0));
+                this.objective10.SetVisibility((byte)(0));
+                this.objective9.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 41
+            ExecuteUbergraph_UI_3051: this.box8.SetVisibility((byte)(2));
+            this.speech9.SetVisibility((byte)(2));
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character.`Has picked up crate?`);
+
+            // Block 42
+            this.objective10.SetVisibility((byte)(2));
+            this.objective11.SetVisibility((byte)(0));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`IsInPatrickCutscene2?`) {
+                // Block 43
+                this.speech10.SetVisibility((byte)(0));
+                this.box9.SetVisibility((byte)(0));
+                this.objective11.SetVisibility((byte)(2));
+                break;
+
+            }
+
+
+            // Block 44
+            ExecuteUbergraph_UI_3386: this.speech10.SetVisibility((byte)(1));
+            this.box9.SetVisibility((byte)(1));
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character.`HasFinishedPatrickCutscene2?`);
+
+            // Block 45
+            this.objective11.SetVisibility((byte)(2));
+
+            if (K2Node_DynamicCast_AsThird_Person_Character.`Mr Krabs call`) {
+                // Block 46
+                this.box10.SetVisibility((byte)(0));
+                this.speech11.SetVisibility((byte)(0));
+                break;
+
+            }
+
+
+            // Block 47
+            ExecuteUbergraph_UI_3645: this.speech11.SetVisibility((byte)(2));
+            this.box10.SetVisibility((byte)(2));
+            EX_PopExecutionFlow();
+
+            // Block 48
+
+            ExecuteUbergraph_UI_3722:
+            if (Temp_bool_IsClosed_Variable_1) {
+                // Block 49
+                break;
+
+            }
+
+
+            // Block 50
+            ExecuteUbergraph_UI_3737: Temp_bool_IsClosed_Variable_1 = (bool)(true);
+            this.objective5.SetVisibility((byte)(0));
+            this.`+overduemethmoney`.SetVisibility((byte)(0));
+            KismetSystemLibrary.Delay(this, 4f, EX_StructConst(LatentActionInfo, 32, EX_SkipOffsetConst(15), 1766416016, EX_NameConst("ExecuteUbergraph_UI"), this));
+            EX_PopExecutionFlow();
+
+            // Block 51
+            ExecuteUbergraph_UI_3879_Tick: goto ExecuteUbergraph_UI_459;
+
+        }
+
+
+        // Block 52
+        ExecuteUbergraph_UI_3884:
+
+    }
+
+    [BlueprintCosmetic, Event, BlueprintEvent]
+    public override void Tick([BlueprintVisible, BlueprintReadOnly] Struct<Geometry> MyGeometry, [BlueprintVisible, BlueprintReadOnly] float InDeltaTime) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_Event_MyGeometry", MyGeometry);
+        EX_LetValueOnPersistentFrame("K2Node_Event_InDeltaTime", InDeltaTime);
+        this.ExecuteUbergraph_UI(ExecuteUbergraph_UI_3879_Tick);
+
+    }
+
+    [HasOutParms, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure]
+    public void GetText_0([Return] out Text ReturnValue) {
+        // Locals
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        Text CallFunc_Conv_FloatToText_ReturnValue;
+
+        // Block 1
+        EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+        K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue);
+        K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+
+        if (K2Node_DynamicCast_bSuccess) {
+            // Block 2
+            CallFunc_Conv_FloatToText_ReturnValue = KismetTextLibrary.Conv_FloatToText(K2Node_DynamicCast_AsThird_Person_Character.Meth_bags, (byte)(0), false, true, 1, 324, 0, 3);
+            ReturnValue = CallFunc_Conv_FloatToText_ReturnValue;
+
+        }
+
+
+        // Block 3
+        GetText_0_215: return ReturnValue;
+
+    }
+
+    [HasOutParms, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure]
+    public void Get_number2_Text_0([Return] out Text ReturnValue) {
+        // Locals
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        Text CallFunc_Conv_IntToText_ReturnValue;
+
+        // Block 1
+        EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+        K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue);
+        K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+
+        if (K2Node_DynamicCast_bSuccess) {
+            // Block 2
+            CallFunc_Conv_IntToText_ReturnValue = KismetTextLibrary.Conv_IntToText(K2Node_DynamicCast_AsThird_Person_Character.`Theifs killed`, false, true, 1, 324);
+            ReturnValue = CallFunc_Conv_IntToText_ReturnValue;
+
+        }
+
+
+        // Block 3
+        Get_number2_Text_0_203: return ReturnValue;
+
+    }
+
+    [HasOutParms, BlueprintCallable, BlueprintEvent, BlueprintPure]
+    public void GetPercent_0([Return] out float ReturnValue) {
+        // Locals
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        float CallFunc_Divide_FloatFloat_ReturnValue;
+
+        // Block 1
+        EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+        K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue);
+        K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+
+        if (K2Node_DynamicCast_bSuccess) {
+            // Block 2
+            CallFunc_Divide_FloatFloat_ReturnValue = KismetMathLibrary.Divide_FloatFloat(K2Node_DynamicCast_AsThird_Person_Character.`Full Health`, K2Node_DynamicCast_AsThird_Person_Character.`current health`);
+            ReturnValue = CallFunc_Divide_FloatFloat_ReturnValue;
+
+        }
+
+
+        // Block 3
+        GetPercent_0_222: return ReturnValue;
+
+    }
+
+}

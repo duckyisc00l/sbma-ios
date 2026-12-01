@@ -1,0 +1,190 @@
+
+[Import("/Script/UMG")]
+public CanvasPanel Default__CanvasPanel;
+
+[Import("/Script/UMG")]
+public CanvasPanelSlot Default__CanvasPanelSlot;
+
+[Import("/Script/UMG")]
+public class CanvasPanel {}
+
+[Import("/Script/UMG")]
+public class CanvasPanelSlot {}
+
+[Import("/Script/UMG")]
+public class Image {
+    [UnknownSignature, VirtualFunction] public virtual void SetVisibility();
+}
+
+[Import("/Script/UMG")]
+public class UserWidget {
+    [UnknownSignature] public  void Tick();
+}
+
+[Import("/Script/UMG")]
+public class WidgetBlueprintGeneratedClass {}
+
+[Import("/Script/UMG")]
+public class WidgetTree {}
+
+[Import("/Script/UMG")]
+public Image Default__Image;
+
+[Import("/Script/UMG")]
+public UserWidget Default__UserWidget;
+
+[Import("/Script/UMG")]
+public WidgetBlueprintGeneratedClass Default__WidgetBlueprintGeneratedClass;
+
+[Import("/Script/UMG")]
+public WidgetTree Default__WidgetTree;
+
+
+[Import("/Script/SlateCore")]
+public ScriptStruct Geometry;
+
+
+[Import("/Script/Engine")]
+public class Character {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerCharacter();
+}
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BoxComponent {}
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class CapsuleComponent {}
+
+[Import("/Script/Engine")]
+public class CharacterMovementComponent {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public class SpringArmComponent {}
+
+[Import("/Script/Engine")]
+public class StaticMeshComponent {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+
+[Import("/Game/ThirdPersonBP/Blueprints/ending_3character")]
+public class ending_3character_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+    public StaticMeshComponent gun_GEN_VARIABLE;
+    public BoxComponent Box;
+    public StaticMeshComponent gun;
+    public ObjectProperty `black screen`;
+}
+
+[Import("/Game/ThirdPersonBP/Blueprints/ending_3character")]
+public class Default__ending_3character_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Parsed, ReplicationDataIsSetUp, EditInlineNew, CompiledFromBlueprint, DefaultToInstanced, HasInstancedReference]
+class ending_3_C : UserWidget {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, ExportObject, InstancedReference, RepSkip, PersistentInstance] Object<Image> Image_38;
+    [UbergraphFunction, HasDefaults]
+    sealed void ExecuteUbergraph_ending_3([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        Struct<Geometry> K2Node_Event_MyGeometry;
+        float K2Node_Event_InDeltaTime;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        Object<ending_3character_C> K2Node_DynamicCast_AsEnding_3character;
+        bool K2Node_DynamicCast_bSuccess;
+
+        // Block 1
+        goto EntryPoint;
+
+        // Block 2
+        ExecuteUbergraph_ending_3_10: this.Image_38.SetVisibility((byte)(2));
+        return;
+
+        // Block 3
+        ExecuteUbergraph_ending_3_53: this.Image_38.SetVisibility((byte)(0));
+        return;
+
+        // Block 4
+        ExecuteUbergraph_ending_3_96_Tick: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+        K2Node_DynamicCast_AsEnding_3character = EX_DynamicCast("ending_3character_C", CallFunc_GetPlayerCharacter_ReturnValue);
+        K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsEnding_3character);
+        if (!K2Node_DynamicCast_bSuccess) return;
+
+        // Block 5
+        if (!(K2Node_DynamicCast_AsEnding_3character.`black screen`)) goto ExecuteUbergraph_ending_3_10;
+
+        // Block 6
+        goto ExecuteUbergraph_ending_3_53;
+
+        // Block 7
+        ExecuteUbergraph_ending_3_242:
+
+    }
+
+    [BlueprintCosmetic, Event, BlueprintEvent]
+    public override void Tick([BlueprintVisible, BlueprintReadOnly] Struct<Geometry> MyGeometry, [BlueprintVisible, BlueprintReadOnly] float InDeltaTime) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_Event_MyGeometry", MyGeometry);
+        EX_LetValueOnPersistentFrame("K2Node_Event_InDeltaTime", InDeltaTime);
+        this.ExecuteUbergraph_ending_3(ExecuteUbergraph_ending_3_96_Tick);
+
+    }
+
+}

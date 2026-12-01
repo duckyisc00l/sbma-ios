@@ -1,0 +1,255 @@
+{
+  "map": "spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.umap",
+  "actors": 8,
+  "cells": 0,
+  "meshes": [],
+  "lights": [],
+  "objects": [
+    {
+      "name": "WorldSettings_1",
+      "label": null,
+      "cls": "WorldSettings",
+      "clsPath": "/Script/Engine.WorldSettings",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "bEnableNavigationSystem": "False",
+        "NavigationSystemConfig": "NavigationSystemModuleConfig\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.WorldSettings_1.NavigationSystemModuleConfig_0\u0027",
+        "BookmarkArray": "ObjectProperty[10]"
+      }
+    },
+    {
+      "name": "PlayerStart",
+      "label": null,
+      "cls": "PlayerStart",
+      "clsPath": "/Script/Engine.PlayerStart",
+      "pos": [
+        0,
+        1.5200067,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CapsuleComponent": "CapsuleComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.PlayerStart.CollisionCapsule\u0027",
+        "GoodSprite": "0",
+        "BadSprite": "0"
+      }
+    },
+    {
+      "name": "InstancedFoliageActor_0",
+      "label": null,
+      "cls": "InstancedFoliageActor",
+      "clsPath": "/Script/Foliage.InstancedFoliageActor",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {}
+    },
+    {
+      "name": "ExponentialHeightFog_1",
+      "label": null,
+      "cls": "ExponentialHeightFog",
+      "clsPath": "/Script/Engine.ExponentialHeightFog",
+      "pos": [
+        -2.55,
+        3.25,
+        1.15
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "Component": "ExponentialHeightFogComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.ExponentialHeightFog_1.HeightFogComponent0\u0027"
+      }
+    },
+    {
+      "name": "CameraRig_Crane_1",
+      "label": null,
+      "cls": "CameraRig_Crane",
+      "clsPath": "/Script/CinematicCamera.CameraRig_Crane",
+      "pos": [
+        0,
+        0.22999999,
+        0
+      ],
+      "rot": [
+        -5.903439E-13,
+        -1,
+        2.8084122E-07,
+        -2.1020558E-06
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CraneArmLength": "300",
+        "bLockMountPitch": "True",
+        "bLockMountYaw": "True",
+        "TransformComponent": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.CameraRig_Crane_1.TransformComponent\u0027",
+        "CraneYawControl": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.CameraRig_Crane_1.CraneYawControl\u0027",
+        "CranePitchControl": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.CameraRig_Crane_1.CranePitchControl\u0027",
+        "CraneCameraMount": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.CameraRig_Crane_1.CraneCameraMount\u0027"
+      }
+    },
+    {
+      "name": "DocumentationActor_1",
+      "label": null,
+      "cls": "DocumentationActor",
+      "clsPath": "/Script/Engine.DocumentationActor",
+      "pos": [
+        -0.56,
+        1.2099999,
+        -1.63
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {}
+    },
+    {
+      "name": "BP_GoodSky_305",
+      "label": null,
+      "cls": "BP_GoodSky_C",
+      "clsPath": "spongebobs_meth/Content/GoodSky/Blueprint/BP_GoodSky.BP_GoodSky_C",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "SunSphere_Group": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.SunSphere_Group\u0027",
+        "StarMesh": "StaticMeshComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.StarMesh\u0027",
+        "Mesh_Group": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.Mesh_Group\u0027",
+        "SunMesh": "StaticMeshComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.SunMesh\u0027",
+        "NOW_Arrow": "ArrowComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.NOW_Arrow\u0027",
+        "Sky Ring": "StaticMeshComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.Sky Ring\u0027",
+        "NowTime_Arrow_Group": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.NowTime_Arrow_Group\u0027",
+        "SunRiseArrow_Group": "ArrowComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.SunRiseArrow_Group\u0027",
+        "ArrowTool": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.ArrowTool\u0027",
+        "TextRender": "TextRenderComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.TextRender\u0027",
+        "StaticMesh": "StaticMeshComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.StaticMesh\u0027",
+        "DefaultSceneRoot": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.DefaultSceneRoot\u0027",
+        "SkyMaterial": "MaterialInstanceDynamic\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.BP_GoodSky_305.StaticMesh.MaterialInstanceDynamic_0\u0027",
+        "Stars Brightness": "2.21425"
+      }
+    },
+    {
+      "name": "Level_GoodSky_Showcase_C_5",
+      "label": null,
+      "cls": "Level_GoodSky_Showcase_C",
+      "clsPath": "spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase_C",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {}
+    },
+    {
+      "name": "CameraActor_1",
+      "label": null,
+      "cls": "CameraActor",
+      "clsPath": "/Script/Engine.CameraActor",
+      "pos": [
+        -2.3800378,
+        0.98272395,
+        0.0033767493
+      ],
+      "rot": [
+        2.6513482E-07,
+        2.3196208E-08,
+        -0.087155774,
+        -0.9961947
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CameraComponent": "CameraComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.CameraActor_1.CameraComponent\u0027",
+        "SceneComponent": "SceneComponent\u0027spongebobs_meth/Content/GoodSky/Maps/Level_GoodSky_Showcase.Level_GoodSky_Showcase:PersistentLevel.CameraActor_1.SceneComponent\u0027"
+      }
+    }
+  ],
+  "boxes": [],
+  "bsp": [],
+  "landscapes": []
+}

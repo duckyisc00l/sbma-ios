@@ -1,0 +1,299 @@
+
+[Import("/Script/NavigationSystem")]
+public class NavArea_Obstacle {}
+
+
+[Import("/Script/Engine")]
+public Actor Default__Actor;
+
+[Import("/Script/Engine")]
+public class Default__BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public BoxComponent Default__BoxComponent;
+
+[Import("/Script/Engine")]
+public class Actor {
+    [UnknownSignature, FinalFunction] public sealed void K2_AddActorLocalRotation();
+    [UnknownSignature] public  void ReceiveTick();
+}
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BoxComponent {}
+
+[Import("/Script/Engine")]
+public class ComponentDelegateBinding {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetAllActorsOfClass();
+    [UnknownSignature, MathFunction] public static sealed void PlaySoundAtLocation();
+}
+
+[Import("/Script/Engine")]
+public class KismetArrayLibrary {
+    [UnknownSignature, FinalFunction] public sealed void Array_Get();
+}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Add_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void MakeRotator();
+    [UnknownSignature, MathFunction] public static sealed void Multiply_RotatorFloat();
+}
+
+[Import("/Script/Engine")]
+public class PrimitiveComponent {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {
+    [UnknownSignature, FinalFunction] public sealed void SetVisibility();
+}
+
+[Import("/Script/Engine")]
+public class SCS_Node {}
+
+[Import("/Script/Engine")]
+public class SimpleConstructionScript {}
+
+[Import("/Script/Engine")]
+public class StaticMeshComponent : SceneComponent {
+    [UnknownSignature, VirtualFunction] public virtual void SetCollisionEnabled();
+}
+
+[Import("/Script/Engine")]
+public ComponentDelegateBinding Default__ComponentDelegateBinding;
+
+[Import("/Script/Engine")]
+public KismetArrayLibrary Default__KismetArrayLibrary;
+
+[Import("/Script/Engine")]
+public SceneComponent Default__SceneComponent;
+
+[Import("/Script/Engine")]
+public ScriptStruct HitResult;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public SCS_Node Default__SCS_Node;
+
+[Import("/Script/Engine")]
+public SimpleConstructionScript Default__SimpleConstructionScript;
+
+[Import("/Script/Engine")]
+public StaticMeshComponent Default__StaticMeshComponent;
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class CapsuleComponent {}
+
+[Import("/Script/Engine")]
+public class CharacterMovementComponent {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent {}
+
+[Import("/Script/Engine")]
+public class SoundCue {}
+
+[Import("/Script/Engine")]
+public class SpringArmComponent {}
+
+[Import("/Script/Engine")]
+public class StaticMesh {}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Rotator;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ArrayProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class ThirdPersonCharacter_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+    public BoxComponent Box;
+    public ObjectProperty Meth_bags;
+}
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class Default__ThirdPersonCharacter_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/sound/pick_up_Cue")]
+public SoundCue pick_up_Cue;
+
+
+[Import("/Game/models/meth_bag/lowpoly")]
+public StaticMesh lowpoly;
+
+
+[Config, Parsed, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class meth_bag_C : Actor {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<BoxComponent> Box;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<StaticMeshComponent> StaticMesh;
+    [BlueprintVisible, InstancedReference, NonTransactional] Object<SceneComponent> DefaultSceneRoot;
+    [Edit, BlueprintVisible, DisableEditOnInstance] float Rotation_Speed;
+    [UbergraphFunction, HasDefaults]
+    sealed void ExecuteUbergraph_meth_bag([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        bool Temp_bool_Has_Been_Initd_Variable;
+        bool Temp_bool_IsClosed_Variable;
+        float K2Node_Event_DeltaSeconds;
+        Struct<Rotator> CallFunc_MakeRotator_ReturnValue;
+        Struct<Rotator> CallFunc_Multiply_RotatorFloat_ReturnValue;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_AddActorLocalRotation_SweepHitResult;
+        ref Array<Object<ThirdPersonCharacter_C>> CallFunc_GetAllActorsOfClass_OutActors;
+        [InstancedReference] Object<PrimitiveComponent> K2Node_ComponentBoundEvent_OverlappedComponent;
+        Object<Actor> K2Node_ComponentBoundEvent_OtherActor;
+        [InstancedReference] Object<PrimitiveComponent> K2Node_ComponentBoundEvent_OtherComp;
+        int K2Node_ComponentBoundEvent_OtherBodyIndex;
+        bool K2Node_ComponentBoundEvent_bFromSweep;
+        [ContainsInstancedReference] const Struct<HitResult> K2Node_ComponentBoundEvent_SweepResult;
+        Object<ThirdPersonCharacter_C> CallFunc_Array_Get_Item;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        float CallFunc_Add_FloatFloat_ReturnValue;
+
+        while (true) {
+            // Block 1
+            goto EntryPoint;
+
+            // Block 2
+            ExecuteUbergraph_meth_bag_15: GameplayStatics.PlaySoundAtLocation(this, pick_up_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 3
+            ExecuteUbergraph_meth_bag_80: EX_PushExecutionFlow(ExecuteUbergraph_meth_bag_100);
+
+            // Block 4
+
+            if (Temp_bool_Has_Been_Initd_Variable) {
+                // Block 5
+                break;
+
+                // Block 6
+
+                ExecuteUbergraph_meth_bag_100:
+                if (Temp_bool_IsClosed_Variable) {
+                    // Block 7
+                    break;
+
+                }
+
+
+                // Block 8
+                ExecuteUbergraph_meth_bag_115: Temp_bool_IsClosed_Variable = (bool)(true);
+                CallFunc_GetAllActorsOfClass_OutActors = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, ThirdPersonCharacter_C, CallFunc_GetAllActorsOfClass_OutActors);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors, 0, CallFunc_Array_Get_Item);
+                CallFunc_Add_FloatFloat_ReturnValue = KismetMathLibrary.Add_FloatFloat(CallFunc_Array_Get_Item.Meth_bags, 1f);
+                CallFunc_Array_Get_Item.Meth_bags = CallFunc_Add_FloatFloat_ReturnValue;
+                this.StaticMesh.SetCollisionEnabled((byte)(0));
+                this.StaticMesh.SetVisibility(false, false);
+                goto ExecuteUbergraph_meth_bag_15;
+
+            }
+
+
+            // Block 9
+            ExecuteUbergraph_meth_bag_411: Temp_bool_Has_Been_Initd_Variable = (bool)(true);
+            EX_PopExecutionFlowIfNot(false);
+
+            // Block 10
+            Temp_bool_IsClosed_Variable = (bool)(true);
+            EX_PopExecutionFlow();
+
+            // Block 11
+            ExecuteUbergraph_meth_bag_436_ReceiveTick: CallFunc_MakeRotator_ReturnValue = KismetMathLibrary.MakeRotator(0f, 0f, this.Rotation_Speed);
+            CallFunc_Multiply_RotatorFloat_ReturnValue = KismetMathLibrary.Multiply_RotatorFloat(CallFunc_MakeRotator_ReturnValue, K2Node_Event_DeltaSeconds);
+            this.K2_AddActorLocalRotation(CallFunc_Multiply_RotatorFloat_ReturnValue, false, CallFunc_K2_AddActorLocalRotation_SweepHitResult, false);
+            EX_PopExecutionFlow();
+
+            // Block 12
+            ExecuteUbergraph_meth_bag_560_BndEvt__Box_K2Node_ComponentBoundEvent_1_ComponentBeginOverlapSignature__DelegateSignature: K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", K2Node_ComponentBoundEvent_OtherActor);
+            K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess);
+
+            // Block 13
+            goto ExecuteUbergraph_meth_bag_80;
+
+        }
+
+
+        // Block 14
+        ExecuteUbergraph_meth_bag_640:
+
+    }
+
+    [HasOutParms, BlueprintEvent]
+    void BndEvt__Box_K2Node_ComponentBoundEvent_1_ComponentBeginOverlapSignature__DelegateSignature([BlueprintVisible, BlueprintReadOnly, InstancedReference] Object<PrimitiveComponent> OverlappedComponent, [BlueprintVisible, BlueprintReadOnly] Object<Actor> OtherActor, [BlueprintVisible, BlueprintReadOnly, InstancedReference] Object<PrimitiveComponent> OtherComp, [BlueprintVisible, BlueprintReadOnly] int OtherBodyIndex, [BlueprintVisible, BlueprintReadOnly] bool bFromSweep, [BlueprintVisible, BlueprintReadOnly, ContainsInstancedReference] const out ref Struct<HitResult> SweepResult) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OverlappedComponent", OverlappedComponent);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherActor", OtherActor);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherComp", OtherComp);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_OtherBodyIndex", OtherBodyIndex);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_bFromSweep", bFromSweep);
+        EX_LetValueOnPersistentFrame("K2Node_ComponentBoundEvent_SweepResult", SweepResult);
+        this.ExecuteUbergraph_meth_bag(ExecuteUbergraph_meth_bag_560_BndEvt__Box_K2Node_ComponentBoundEvent_1_ComponentBeginOverlapSignature__DelegateSignature);
+
+    }
+
+    [Event, BlueprintEvent]
+    public override void ReceiveTick([BlueprintVisible, BlueprintReadOnly] float DeltaSeconds) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_Event_DeltaSeconds", DeltaSeconds);
+        this.ExecuteUbergraph_meth_bag(ExecuteUbergraph_meth_bag_436_ReceiveTick);
+
+    }
+
+}

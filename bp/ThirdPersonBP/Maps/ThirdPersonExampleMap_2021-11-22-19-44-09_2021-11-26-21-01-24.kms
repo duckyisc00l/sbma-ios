@@ -1,0 +1,1847 @@
+
+[Import("/Script/UMG")]
+public class UserWidget {
+    [UnknownSignature, FinalFunction] public sealed void AddToViewport();
+}
+
+[Import("/Script/UMG")]
+public class WidgetBlueprintLibrary {
+    [UnknownSignature, FinalFunction] public sealed void Create();
+}
+
+[Import("/Script/UMG")]
+public class WidgetLayoutLibrary {
+    [UnknownSignature, FinalFunction] public sealed void RemoveAllWidgets();
+}
+
+[Import("/Script/UMG")]
+public WidgetBlueprintLibrary Default__WidgetBlueprintLibrary;
+
+[Import("/Script/UMG")]
+public WidgetLayoutLibrary Default__WidgetLayoutLibrary;
+
+[Import("/Script/UMG")]
+public class WidgetBlueprintGeneratedClass : UserWidget {}
+
+
+[Import("/Script/PhysXVehicles")]
+public class WheeledVehicleMovementComponent4W {}
+
+
+[Import("/Script/NavigationSystem")]
+public class NavArea_Obstacle {}
+
+[Import("/Script/NavigationSystem")]
+public class NavMeshBoundsVolume {}
+
+[Import("/Script/NavigationSystem")]
+public class RecastNavMesh {}
+
+[Import("/Script/NavigationSystem")]
+public class Default__NavMeshBoundsVolume {
+    public BrushComponent BrushComponent0;
+}
+
+[Import("/Script/NavigationSystem")]
+public class Default__RecastNavMesh {
+    public SceneComponent SceneComp;
+}
+
+
+[Import("/Script/InputCore")]
+public ScriptStruct Key;
+
+
+[Import("/Script/Engine")]
+public class Default__AtmosphericFog {
+    public AtmosphericFogComponent AtmosphericFogComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public BodySetup Default__BodySetup;
+
+[Import("/Script/Engine")]
+public BookMark Default__BookMark;
+
+[Import("/Script/Engine")]
+public class Default__CameraActor {
+    public CameraComponent CameraComponent;
+    public SceneComponent SceneComponent;
+}
+
+[Import("/Script/Engine")]
+public class Actor {
+    [UnknownSignature, FinalFunction] public sealed void K2_GetActorLocation();
+    [UnknownSignature, FinalFunction] public sealed void K2_GetRootComponent();
+    [UnknownSignature, FinalFunction] public sealed void K2_SetActorLocation();
+    [UnknownSignature] public  void ReceiveBeginPlay();
+    [UnknownSignature] public  void ReceiveTick();
+    [UnknownSignature, FinalFunction] public sealed void SetActorEnableCollision();
+}
+
+[Import("/Script/Engine")]
+public class ArrowComponent {}
+
+[Import("/Script/Engine")]
+public class AtmosphericFog {}
+
+[Import("/Script/Engine")]
+public class AtmosphericFogComponent {}
+
+[Import("/Script/Engine")]
+public class BlueprintGeneratedClass {}
+
+[Import("/Script/Engine")]
+public class BodySetup {}
+
+[Import("/Script/Engine")]
+public class BookMark {}
+
+[Import("/Script/Engine")]
+public class BoxComponent {}
+
+[Import("/Script/Engine")]
+public class BrushComponent {}
+
+[Import("/Script/Engine")]
+public class CameraActor {}
+
+[Import("/Script/Engine")]
+public class CameraComponent {}
+
+[Import("/Script/Engine")]
+public class CapsuleComponent {}
+
+[Import("/Script/Engine")]
+public class Character : Actor {
+    public AnonymousClass_1af9146e60924f0e80f062a30b3e9ac9 Mesh;
+}
+
+[Import("/Script/Engine")]
+public class CharacterMovementComponent {}
+
+[Import("/Script/Engine")]
+public class Controller {
+    [UnknownSignature, FinalFunction] public sealed void Possess();
+    [UnknownSignature, VirtualFunction] public virtual void SetViewTargetWithBlend();
+}
+
+[Import("/Script/Engine")]
+public class DirectionalLight {}
+
+[Import("/Script/Engine")]
+public class DirectionalLightComponent {}
+
+[Import("/Script/Engine")]
+public class DrawSphereComponent {}
+
+[Import("/Script/Engine")]
+public class Emitter {}
+
+[Import("/Script/Engine")]
+public static class GameplayStatics {
+    [UnknownSignature, MathFunction] public static sealed void GetAllActorsOfClass();
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerCharacter();
+    [UnknownSignature, MathFunction] public static sealed void GetPlayerController();
+    [UnknownSignature, MathFunction] public static sealed void PlaySoundAtLocation();
+}
+
+[Import("/Script/Engine")]
+public class InputActionDelegateBinding {}
+
+[Import("/Script/Engine")]
+public class InputKeyDelegateBinding {}
+
+[Import("/Script/Engine")]
+public class KismetArrayLibrary {
+    [UnknownSignature, FinalFunction] public sealed void Array_Get();
+}
+
+[Import("/Script/Engine")]
+public static class KismetMathLibrary {
+    [UnknownSignature, MathFunction] public static sealed void BreakVector();
+    [UnknownSignature, MathFunction] public static sealed void GreaterEqual_FloatFloat();
+    [UnknownSignature, MathFunction] public static sealed void MakeVector();
+    [UnknownSignature, MathFunction] public static sealed void Subtract_FloatFloat();
+}
+
+[Import("/Script/Engine")]
+public static class KismetSystemLibrary {
+    [UnknownSignature, MathFunction] public static sealed void Delay();
+}
+
+[Import("/Script/Engine")]
+public class Level {}
+
+[Import("/Script/Engine")]
+public class LevelScriptActor {}
+
+[Import("/Script/Engine")]
+public class LightmassImportanceVolume {}
+
+[Import("/Script/Engine")]
+public class MaterialInstanceDynamic {}
+
+[Import("/Script/Engine")]
+public class MeshComponent {}
+
+[Import("/Script/Engine")]
+public class Model {}
+
+[Import("/Script/Engine")]
+public class NavigationSystemConfig {}
+
+[Import("/Script/Engine")]
+public class ParticleSystemComponent {}
+
+[Import("/Script/Engine")]
+public class PlayerController : Controller {
+    public ObjectProperty bShowMouseCursor;
+}
+
+[Import("/Script/Engine")]
+public class PlayerStart {}
+
+[Import("/Script/Engine")]
+public class PointLight {}
+
+[Import("/Script/Engine")]
+public class PointLightComponent {}
+
+[Import("/Script/Engine")]
+public class PostProcessVolume {}
+
+[Import("/Script/Engine")]
+public class SceneComponent {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshActor : Actor {}
+
+[Import("/Script/Engine")]
+public class SkeletalMeshComponent : SceneComponent {}
+
+[Import("/Script/Engine")]
+public class SkyLight {}
+
+[Import("/Script/Engine")]
+public class SkyLightComponent {}
+
+[Import("/Script/Engine")]
+public class SphereReflectionCapture {}
+
+[Import("/Script/Engine")]
+public class SphereReflectionCaptureComponent {}
+
+[Import("/Script/Engine")]
+public class SpringArmComponent {}
+
+[Import("/Script/Engine")]
+public class StaticMeshActor : Actor {}
+
+[Import("/Script/Engine")]
+public class StaticMeshComponent {}
+
+[Import("/Script/Engine")]
+public class TextRenderComponent {}
+
+[Import("/Script/Engine")]
+public class TimelineComponent {}
+
+[Import("/Script/Engine")]
+public class World {}
+
+[Import("/Script/Engine")]
+public class WorldSettings {}
+
+[Import("/Script/Engine")]
+public class Default__DirectionalLight {
+    public DirectionalLightComponent LightComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__Emitter {
+    public ParticleSystemComponent ParticleSystemComponent0;
+}
+
+[Import("/Script/Engine")]
+public InputActionDelegateBinding Default__InputActionDelegateBinding;
+
+[Import("/Script/Engine")]
+public InputKeyDelegateBinding Default__InputKeyDelegateBinding;
+
+[Import("/Script/Engine")]
+public KismetArrayLibrary Default__KismetArrayLibrary;
+
+[Import("/Script/Engine")]
+public Level Default__Level;
+
+[Import("/Script/Engine")]
+public LevelScriptActor Default__LevelScriptActor;
+
+[Import("/Script/Engine")]
+public class Default__LightmassImportanceVolume {
+    public BrushComponent BrushComponent0;
+}
+
+[Import("/Script/Engine")]
+public MaterialInstanceDynamic Default__MaterialInstanceDynamic;
+
+[Import("/Script/Engine")]
+public Model Default__Model;
+
+[Import("/Script/Engine")]
+public NavigationSystemConfig Default__NavigationSystemConfig;
+
+[Import("/Script/Engine")]
+public class Default__PlayerStart {
+    public CapsuleComponent CollisionCapsule;
+}
+
+[Import("/Script/Engine")]
+public class Default__PointLight {
+    public PointLightComponent LightComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__PostProcessVolume {
+    public BrushComponent BrushComponent0;
+}
+
+[Import("/Script/Engine")]
+public ScriptStruct HitResult;
+
+[Import("/Script/Engine")]
+public ScriptStruct LatentActionInfo;
+
+[Import("/Script/Engine")]
+public ScriptStruct PointerToUberGraphFrame;
+
+[Import("/Script/Engine")]
+public class Default__SkeletalMeshActor {
+    public SkeletalMeshComponent SkeletalMeshComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__SkyLight {
+    public SkyLightComponent SkyLightComponent0;
+}
+
+[Import("/Script/Engine")]
+public class Default__SphereReflectionCapture {
+    public DrawSphereComponent DrawRadius0;
+    public DrawSphereComponent DrawRadius1;
+    public SphereReflectionCaptureComponent NewReflectionComponent;
+}
+
+[Import("/Script/Engine")]
+public class Default__StaticMeshActor {
+    public StaticMeshComponent StaticMeshComponent0;
+}
+
+[Import("/Script/Engine")]
+public StaticMeshComponent Default__StaticMeshComponent;
+
+[Import("/Script/Engine")]
+public TimelineComponent Default__TimelineComponent;
+
+[Import("/Script/Engine")]
+public World Default__World;
+
+[Import("/Script/Engine")]
+public WorldSettings Default__WorldSettings;
+
+[Import("/Script/Engine")]
+public class AnimSequence {}
+
+[Import("/Script/Engine")]
+public class CurveFloat {}
+
+[Import("/Script/Engine")]
+public class MapBuildDataRegistry {}
+
+[Import("/Script/Engine")]
+public class Material {}
+
+[Import("/Script/Engine")]
+public class ParticleSystem {}
+
+[Import("/Script/Engine")]
+public class SkeletalMesh {}
+
+[Import("/Script/Engine")]
+public class SoundCue {}
+
+[Import("/Script/Engine")]
+public class StaticMesh {}
+
+[Import("/Script/Engine")]
+public class Texture2D {}
+
+[Import("/Script/Engine")]
+public class AnonymousClass_1af9146e60924f0e80f062a30b3e9ac9 {
+    [UnknownSignature, FinalFunction] public sealed void SetVisibility();
+}
+
+
+[Import("/Script/CoreUObject")]
+public class Function {}
+
+[Import("/Script/CoreUObject")]
+public class Object {}
+
+[Import("/Script/CoreUObject")]
+Function Default__Function;
+
+[Import("/Script/CoreUObject")]
+public ScriptStruct Vector;
+
+[Import("/Script/CoreUObject")]
+public class Class {}
+
+[Import("/Script/CoreUObject")]
+public class Package {}
+
+[Import("/Script/CoreUObject")]
+public class ScriptStruct {}
+
+[Import("/Script/CoreUObject")]
+public class IntProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ObjectProperty {}
+
+[Import("/Script/CoreUObject")]
+public class ArrayProperty {}
+
+[Import("/Script/CoreUObject")]
+public class StructProperty {}
+
+[Import("/Script/CoreUObject")]
+public class FloatProperty {}
+
+[Import("/Script/CoreUObject")]
+public class BoolProperty {}
+
+
+[Import("/Script/ClothingSystemRuntimeNv")]
+public class ClothingSimulationFactoryNv {}
+
+
+[Import("/Game/VehicleBP/Sedan/Sedan")]
+public class Sedan_C : Actor {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public CameraComponent CameraComponent_3;
+    public SceneComponent Scene_GEN_VARIABLE;
+    public SkeletalMeshComponent SkeletalMesh_GEN_VARIABLE;
+    public SpringArmComponent SpringArmComponent_0;
+    public StaticMeshComponent boat_DrawCall_0_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent Scene;
+    public SkeletalMeshComponent SkeletalMesh;
+    public StaticMeshComponent boat_DrawCall_0;
+    public ObjectProperty `IsOverLapped?`;
+}
+
+[Import("/Game/VehicleBP/Sedan/Sedan")]
+public class Default__Sedan_C {
+    public SkeletalMeshComponent VehicleMesh;
+    public WheeledVehicleMovementComponent4W MovementComp;
+}
+
+
+[Import("/Game/UI/UI")]
+public UI_C Default__UI_C;
+
+[Import("/Game/UI/UI")]
+public WidgetBlueprintGeneratedClass UI_C;
+
+
+[Import("/Game/UI/pause_menu")]
+public pause_menu_C Default__pause_menu_C;
+
+[Import("/Game/UI/pause_menu")]
+public WidgetBlueprintGeneratedClass pause_menu_C;
+
+
+[Import("/Game/UI/ending_menu")]
+public ending_menu_C Default__ending_menu_C;
+
+[Import("/Game/UI/ending_menu")]
+public WidgetBlueprintGeneratedClass ending_menu_C;
+
+
+[Import("/Game/triggerboxes/TriggerBox_Blueprint_2")]
+public class TriggerBox_Blueprint_2_C {
+    public ArrowComponent Arrow_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public ArrowComponent Arrow;
+    public SceneComponent DefaultSceneRoot;
+}
+
+[Import("/Game/triggerboxes/TriggerBox_Blueprint_2")]
+public class Default__TriggerBox_Blueprint_2_C {
+    public BoxComponent CollisionComp;
+}
+
+
+[Import("/Game/triggerboxes/TriggerBox_Blueprint")]
+public class TriggerBox_Blueprint_C {
+    public ArrowComponent Arrow_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public ArrowComponent Arrow;
+    public SceneComponent DefaultSceneRoot;
+}
+
+[Import("/Game/triggerboxes/TriggerBox_Blueprint")]
+public class Default__TriggerBox_Blueprint_C {
+    public BoxComponent CollisionComp;
+}
+
+
+[Import("/Game/triggerboxes/triggerbox9")]
+public class triggerbox9_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox9")]
+public triggerbox9_C Default__triggerbox9_C;
+
+
+[Import("/Game/triggerboxes/triggerbox8")]
+public class triggerbox8_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox8")]
+public triggerbox8_C Default__triggerbox8_C;
+
+
+[Import("/Game/triggerboxes/triggerbox7")]
+public class triggerbox7_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox7")]
+public triggerbox7_C Default__triggerbox7_C;
+
+
+[Import("/Game/triggerboxes/triggerbox6")]
+public class triggerbox6_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox6")]
+public triggerbox6_C Default__triggerbox6_C;
+
+
+[Import("/Game/triggerboxes/triggerbox5")]
+public class triggerbox5_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox5")]
+public triggerbox5_C Default__triggerbox5_C;
+
+
+[Import("/Game/triggerboxes/triggerbox4")]
+public class triggerbox4_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox4")]
+public triggerbox4_C Default__triggerbox4_C;
+
+
+[Import("/Game/triggerboxes/triggerbox3")]
+public class triggerbox3_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox3")]
+public triggerbox3_C Default__triggerbox3_C;
+
+
+[Import("/Game/triggerboxes/triggerbox2")]
+public class triggerbox2_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox2")]
+public triggerbox2_C Default__triggerbox2_C;
+
+
+[Import("/Game/triggerboxes/triggerbox10")]
+public class triggerbox10_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    [UnknownSignature, VirtualFunction] public virtual void K2_DestroyActor();
+}
+
+[Import("/Game/triggerboxes/triggerbox10")]
+public triggerbox10_C Default__triggerbox10_C;
+
+
+[Import("/Game/ThirdPersonBP/Maps/ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_BuiltData")]
+public MapBuildDataRegistry `ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_BuiltData`;
+
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class ThirdPersonCharacter_C : Character {
+    public BoxComponent Box_GEN_VARIABLE;
+    public CameraComponent CameraComponent_0__CCE3C0B4;
+    public CurveFloat CurveFloat_0;
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+    public BoxComponent Box;
+    public ObjectProperty `Mr Krabs call`;
+    public ObjectProperty `disable movement`;
+    public ObjectProperty `CanTalkToMrKrab1?`;
+    public ObjectProperty `IsInKrabsCutscene1?`;
+    public ObjectProperty `HasFinishedKrabsCutscene1?`;
+    public ObjectProperty `IsInKrabsCutscene2?`;
+    public ObjectProperty `HasFinishedKrabsCutscene2?`;
+    public ObjectProperty `CanTalkToMrKrabs2?`;
+    public ObjectProperty Meth_bags;
+    public ObjectProperty `IsInPatrickCutscene2?`;
+    public ObjectProperty `HasFinishedPatrickCutscene2?`;
+    public ObjectProperty `CanTalkToPatrick2?`;
+    public ObjectProperty `IsInPlanktonCutscene?`;
+    public ObjectProperty `HasFinishedPlanktonCutscene?`;
+    public ObjectProperty `CanTalkToPlankton?`;
+    public ObjectProperty `IsInSquiddyCutscene1?`;
+    public ObjectProperty `HasFinishedSquiddyCutscene1?`;
+    public ObjectProperty `CanTalkToSquidward1?`;
+    public ObjectProperty `IsInPatrickCutscene1?`;
+    public ObjectProperty `HasFinishedPatrickCutscene1?`;
+    public ObjectProperty `CanTalkToPatrick1?`;
+    public ObjectProperty `IsInSquiddyCutscene2?`;
+    public ObjectProperty `HasFinshedSquiddyCutscene2?`;
+    public ObjectProperty `CanTalkToSquiddy2?`;
+    public ObjectProperty `IsInSandyCutscene2?`;
+    public ObjectProperty `HasFinishedSandyCutscene2?`;
+    public ObjectProperty CanTalkToSandy2;
+    public ObjectProperty `IsInSandyCutscene1?`;
+    public ObjectProperty `HasFinishedSandyCutscene1?`;
+    public ObjectProperty `CanTalkToSandy1?`;
+}
+
+[Import("/Game/ThirdPersonBP/Blueprints/ThirdPersonCharacter")]
+public class Default__ThirdPersonCharacter_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/StarterContent/Particles/P_Steam_Lit")]
+public ParticleSystem P_Steam_Lit;
+
+
+[Import("/Game/StarterContent/Materials/M_Metal_Burnished_Steel")]
+public Material M_Metal_Burnished_Steel;
+
+
+[Import("/Game/sound/Spongebob_-_Battle_for_Bikini_Bottom_music_-_Bikini_Bottom_Sand_Mountain_Cue")]
+public SoundCue `Spongebob_-_Battle_for_Bikini_Bottom_music_-_Bikini_Bottom_Sand_Mountain_Cue`;
+
+
+[Import("/Game/sound/speech/squidward/squiddy2")]
+public SoundCue squiddy2;
+
+
+[Import("/Game/sound/speech/squidward/squiddy1")]
+public SoundCue squiddy1;
+
+
+[Import("/Game/sound/speech/sandy/sandy_1_Cue")]
+public SoundCue sandy_1_Cue;
+
+
+[Import("/Game/sound/speech/sandy/sandy2_Cue")]
+public SoundCue sandy2_Cue;
+
+
+[Import("/Game/sound/speech/PLANKTON/planktonspeech_Cue")]
+public SoundCue planktonspeech_Cue;
+
+
+[Import("/Game/sound/speech/PLANKTON/plakton_scream_Cue")]
+public SoundCue plakton_scream_Cue;
+
+
+[Import("/Game/sound/speech/patrick/patrick2_Cue")]
+public SoundCue patrick2_Cue;
+
+
+[Import("/Game/sound/speech/patrick/patrick1_Cue")]
+public SoundCue patrick1_Cue;
+
+
+[Import("/Game/sound/speech/Mr_KRABS/krabs3_Cue")]
+public SoundCue krabs3_Cue;
+
+
+[Import("/Game/sound/speech/Mr_KRABS/krabs2_Cue")]
+public SoundCue krabs2_Cue;
+
+
+[Import("/Game/sound/speech/Mr_KRABS/krabs1_Cue")]
+public SoundCue krabs1_Cue;
+
+
+[Import("/Game/npcs/fish_h/snow/fish_h_beach")]
+public class fish_h_beach_C {
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+}
+
+[Import("/Game/npcs/fish_h/snow/fish_h_beach")]
+public class Default__fish_h_beach_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/npcs/fish_h/normal/frendly_normalfish")]
+public class frendly_normalfish_C {
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+}
+
+[Import("/Game/npcs/fish_h/normal/frendly_normalfish")]
+public class Default__frendly_normalfish_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/npcs/fish_h/normal/fish_h_normall")]
+public class fish_h_normall_C {
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+}
+
+[Import("/Game/npcs/fish_h/normal/fish_h_normall")]
+public class Default__fish_h_normall_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/npcs/fish_h/beach/fish_h_beach")]
+public class fish_h_beach_C {
+    public SceneComponent SceneComponent_0;
+    public SpringArmComponent SpringArmComponent_0__A9892D03;
+}
+
+[Import("/Game/npcs/fish_h/beach/fish_h_beach")]
+public class Default__fish_h_beach_C {
+    public CapsuleComponent CollisionCylinder;
+    public CharacterMovementComponent CharMoveComp;
+    public SkeletalMeshComponent CharacterMesh0;
+}
+
+
+[Import("/Game/models/van/RV")]
+public StaticMesh RV;
+
+
+[Import("/Game/models/van/Rc1_Material_003_MetallicSmoothness_Mat")]
+public Material Rc1_Material_003_MetallicSmoothness_Mat;
+
+
+[Import("/Game/models/van/Rc1_Material_002_AlbedoTransparency_Mat")]
+public Material Rc1_Material_002_AlbedoTransparency_Mat;
+
+
+[Import("/Game/models/van/Rc1_Light_001_MetallicSmoothness_Mat")]
+public Material Rc1_Light_001_MetallicSmoothness_Mat;
+
+
+[Import("/Game/models/van/Rc1_Glass_001_AlbedoTransparency_Mat")]
+public Material Rc1_Glass_001_AlbedoTransparency_Mat;
+
+
+[Import("/Game/models/squidward/squidward")]
+public SkeletalMesh squidward;
+
+
+[Import("/Game/models/squidward/GQQE78_5eb0efb5_14_Mat")]
+public Material GQQE78_5eb0efb5_14_Mat;
+
+
+[Import("/Game/models/squidward/Breathing_Idle")]
+public AnimSequence Breathing_Idle;
+
+
+[Import("/Game/models/sandy/Standing_Idle")]
+public AnimSequence Standing_Idle;
+
+
+[Import("/Game/models/sandy/sandy_Mat")]
+public Material sandy_Mat;
+
+
+[Import("/Game/models/sandy/sandy_bikini_bind")]
+public SkeletalMesh sandy_bikini_bind;
+
+
+[Import("/Game/models/plankton/pplankton")]
+public SkeletalMesh pplankton;
+
+
+[Import("/Game/models/plankton/plankton_Mat")]
+public Material plankton_Mat;
+
+
+[Import("/Game/models/plankton/p_Idle")]
+public AnimSequence p_Idle;
+
+
+[Import("/Game/models/plankton/dead_pankton_Mat")]
+public Material dead_pankton_Mat;
+
+
+[Import("/Game/models/patrick/patrick_skel")]
+public SkeletalMesh patrick_skel;
+
+
+[Import("/Game/models/patrick/patrick_02_gg_Mat")]
+public Material patrick_02_gg_Mat;
+
+
+[Import("/Game/models/patrick/pat_Zombie_Idle")]
+public AnimSequence pat_Zombie_Idle;
+
+
+[Import("/Game/models/mr_krabs/mr_krabs_skelebones")]
+public SkeletalMesh mr_krabs_skelebones;
+
+
+[Import("/Game/models/mr_krabs/mr__k_Drunk_Idle")]
+public AnimSequence mr__k_Drunk_Idle;
+
+
+[Import("/Game/models/mr_krabs/Material__41")]
+public Material Material__41;
+
+
+[Import("/Game/models/methlab/meth_labb")]
+public StaticMesh meth_labb;
+
+
+[Import("/Game/models/methlab/house/Roof_base_Mat")]
+public Material Roof_base_Mat;
+
+
+[Import("/Game/models/methlab/house/Laggue_base_Mat")]
+public Material Laggue_base_Mat;
+
+
+[Import("/Game/models/methlab/house/Glass_Base_Mat")]
+public Material Glass_Base_Mat;
+
+
+[Import("/Game/models/methlab/house/Equipment_normal_Mat")]
+public Material Equipment_normal_Mat;
+
+
+[Import("/Game/models/methlab/house/DirtyBuild_Base_Mat")]
+public Material DirtyBuild_Base_Mat;
+
+
+[Import("/Game/models/meth_bag/meth_bag")]
+public class meth_bag_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public StaticMeshComponent StaticMesh_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    public StaticMeshComponent StaticMesh;
+}
+
+[Import("/Game/models/meth_bag/meth_bag")]
+public meth_bag_C Default__meth_bag_C;
+
+
+[Import("/Game/models/crate/cratee")]
+public class cratee_C {
+    public BoxComponent Box_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public StaticMeshComponent StaticMesh_GEN_VARIABLE;
+    public BoxComponent Box;
+    public SceneComponent DefaultSceneRoot;
+    public StaticMeshComponent StaticMesh;
+}
+
+[Import("/Game/models/crate/cratee")]
+public cratee_C Default__cratee_C;
+
+
+[Import("/Game/models/conch_street/squiddyhouse/MSH_SquidwardHouse")]
+public StaticMesh MSH_SquidwardHouse;
+
+
+[Import("/Game/models/conch_street/rock/patrock_model")]
+public StaticMesh patrock_model;
+
+
+[Import("/Game/models/conch_street/pinapple/pinapple")]
+public StaticMesh pinapple;
+
+
+[Import("/Game/models/conch_street/pinapple/M_Basic_Wall_3")]
+public Material M_Basic_Wall_3;
+
+
+[Import("/Game/models/conch_street/pinapple/M_Basic_Wall_2")]
+public Material M_Basic_Wall_2;
+
+
+[Import("/Game/models/conch_street/pinapple/M_Basic_Wall")]
+public Material M_Basic_Wall;
+
+
+[Import("/Game/models/conch_street/pinapple/gltf_embedded_1_Mat")]
+public Material gltf_embedded_1_Mat;
+
+
+[Import("/Game/models/conch_street/pinapple/gltf_embedded_0_Mat")]
+public Material gltf_embedded_0_Mat;
+
+
+[Import("/Game/models/conch_street/krustykrab/KrustyKrab")]
+public StaticMesh KrustyKrab;
+
+
+[Import("/Game/models/bottom/bottom")]
+public StaticMesh bottom;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_sphere")]
+public Texture2D T_GoodSky_clouds_sphere;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_F")]
+public Texture2D T_GoodSky_clouds_F;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_D")]
+public Texture2D T_GoodSky_clouds_D;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_B")]
+public Texture2D T_GoodSky_clouds_B;
+
+
+[Import("/Game/GoodSky/Source/Textures/T_GoodSky_clouds_A")]
+public Texture2D T_GoodSky_clouds_A;
+
+
+[Import("/Game/GoodSky/Source/Materials/M_GoodSky_Base")]
+public Material M_GoodSky_Base;
+
+
+[Import("/Game/GoodSky/Blueprint/BP_GoodSky")]
+public class BP_GoodSky_C {
+    public ArrowComponent NOW_Arrow_GEN_VARIABLE;
+    public ArrowComponent SunRiseArrow_Group_GEN_VARIABLE;
+    public SceneComponent ArrowTool_GEN_VARIABLE;
+    public SceneComponent DefaultSceneRoot_GEN_VARIABLE;
+    public SceneComponent Mesh_Group_GEN_VARIABLE;
+    public SceneComponent NowTime_Arrow_Group_GEN_VARIABLE;
+    public SceneComponent SunSphere_Group_GEN_VARIABLE;
+    public StaticMeshComponent `Sky Ring_GEN_VARIABLE`;
+    public StaticMeshComponent StarMesh_GEN_VARIABLE;
+    public StaticMeshComponent StaticMesh_GEN_VARIABLE;
+    public StaticMeshComponent SunMesh_GEN_VARIABLE;
+    public TextRenderComponent TextRender_GEN_VARIABLE;
+    public ArrowComponent NOW_Arrow;
+    public ArrowComponent SunRiseArrow_Group;
+    public SceneComponent ArrowTool;
+    public SceneComponent DefaultSceneRoot;
+    public SceneComponent Mesh_Group;
+    public SceneComponent NowTime_Arrow_Group;
+    public SceneComponent SunSphere_Group;
+    public StaticMeshComponent `Sky Ring`;
+    public StaticMeshComponent StarMesh;
+    public StaticMeshComponent StaticMesh;
+    public StaticMeshComponent SunMesh;
+    public TextRenderComponent TextRender;
+}
+
+[Import("/Game/GoodSky/Blueprint/BP_GoodSky")]
+public BP_GoodSky_C Default__BP_GoodSky_C;
+
+
+[Import("/Engine/BasicShapes/Cylinder")]
+public StaticMesh Cylinder;
+
+
+[Import("/Engine/BasicShapes/Cube")]
+public StaticMesh Cube;
+
+
+[Import("/Engine/BasicShapes/BasicShapeMaterial")]
+public Material BasicShapeMaterial;
+
+
+[Config, Parsed, NotPlaceable, ReplicationDataIsSetUp, CompiledFromBlueprint, HasInstancedReference]
+class ThirdPersonExampleMap_C : LevelScriptActor {
+    [Transient, DuplicateTransient] Struct<PointerToUberGraphFrame> UberGraphFrame;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool `IsInCar?`;
+    [Edit, BlueprintVisible, DisableEditOnInstance] bool `IsOverLapped?`;
+    Object<ThirdPersonCharacter_C> `ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<CameraActor> `CameraActor_1_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<CameraActor> `CameraActor2_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<Sedan_C> `Sedan_2_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<CameraActor> `CameraActor3_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<StaticMeshActor> `dedpanky_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<SkeletalMeshActor> `p_Idle_5_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<CameraActor> `CameraActor4_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<CameraActor> `CameraActor5_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    Object<SkeletalMeshActor> `mr__k_Drunk_Idle_8_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`;
+    [UbergraphFunction, HasDefaults]
+    sealed void `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`([BlueprintVisible, BlueprintReadOnly] int EntryPoint) {
+        // Locals
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue;
+        [InstancedReference] Object<pause_menu_C> CallFunc_Create_ReturnValue;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_1;
+        ref Array<Object<ThirdPersonCharacter_C>> CallFunc_GetAllActorsOfClass_OutActors;
+        Object<ThirdPersonCharacter_C> CallFunc_Array_Get_Item;
+        ref Array<Object<ThirdPersonCharacter_C>> CallFunc_GetAllActorsOfClass_OutActors_1;
+        Object<ThirdPersonCharacter_C> CallFunc_Array_Get_Item_1;
+        ref Array<Object<Sedan_C>> CallFunc_GetAllActorsOfClass_OutActors_2;
+        Object<Sedan_C> CallFunc_Array_Get_Item_2;
+        Struct<Vector> CallFunc_K2_GetActorLocation_ReturnValue;
+        Struct<Key> K2Node_InputKeyEvent_Key;
+        float CallFunc_BreakVector_X;
+        float CallFunc_BreakVector_Y;
+        float CallFunc_BreakVector_Z;
+        Struct<Key> K2Node_InputKeyEvent_Key_1;
+        float CallFunc_Subtract_FloatFloat_ReturnValue;
+        ref Array<Object<Sedan_C>> CallFunc_GetAllActorsOfClass_OutActors_3;
+        Struct<Vector> CallFunc_MakeVector_ReturnValue;
+        Object<Sedan_C> CallFunc_Array_Get_Item_3;
+        [ContainsInstancedReference] Struct<HitResult> CallFunc_K2_SetActorLocation_SweepHitResult;
+        bool CallFunc_K2_SetActorLocation_ReturnValue;
+        ref Array<Object<Sedan_C>> CallFunc_GetAllActorsOfClass_OutActors_4;
+        Object<Sedan_C> CallFunc_Array_Get_Item_4;
+        Struct<Key> K2Node_InputKeyEvent_Key_2;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_2;
+        [InstancedReference] Object<UI_C> CallFunc_Create_ReturnValue_1;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character;
+        bool K2Node_DynamicCast_bSuccess;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_3;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_4;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_1;
+        ref Array<Object<triggerbox2_C>> CallFunc_GetAllActorsOfClass_OutActors_5;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_1;
+        bool K2Node_DynamicCast_bSuccess_1;
+        Object<triggerbox2_C> CallFunc_Array_Get_Item_5;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_2;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_5;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_2;
+        bool K2Node_DynamicCast_bSuccess_2;
+        float CallFunc_Subtract_FloatFloat_ReturnValue_1;
+        bool CallFunc_GreaterEqual_FloatFloat_ReturnValue;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_6;
+        ref Array<Object<triggerbox3_C>> CallFunc_GetAllActorsOfClass_OutActors_6;
+        Struct<Key> K2Node_InputKeyEvent_Key_3;
+        Object<triggerbox3_C> CallFunc_Array_Get_Item_6;
+        Struct<Key> K2Node_InputKeyEvent_Key_8;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_3;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_7;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_3;
+        bool K2Node_DynamicCast_bSuccess_3;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_8;
+        ref Array<Object<triggerbox4_C>> CallFunc_GetAllActorsOfClass_OutActors_7;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_4;
+        Object<triggerbox4_C> CallFunc_Array_Get_Item_7;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_4;
+        bool K2Node_DynamicCast_bSuccess_4;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_9;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_10;
+        ref Array<Object<triggerbox5_C>> CallFunc_GetAllActorsOfClass_OutActors_8;
+        Object<triggerbox5_C> CallFunc_Array_Get_Item_8;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_11;
+        Struct<Key> K2Node_InputKeyEvent_Key_4;
+        [InstancedReference] Object<SceneComponent> CallFunc_K2_GetRootComponent_ReturnValue;
+        [InstancedReference] Object<SceneComponent> CallFunc_K2_GetRootComponent_ReturnValue_1;
+        Struct<Key> K2Node_InputKeyEvent_Key_9;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_5;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_5;
+        bool K2Node_DynamicCast_bSuccess_5;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_12;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_13;
+        ref Array<Object<triggerbox6_C>> CallFunc_GetAllActorsOfClass_OutActors_9;
+        Object<triggerbox6_C> CallFunc_Array_Get_Item_9;
+        Struct<Key> K2Node_InputKeyEvent_Key_5;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_6;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_6;
+        bool K2Node_DynamicCast_bSuccess_6;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_14;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_15;
+        ref Array<Object<triggerbox7_C>> CallFunc_GetAllActorsOfClass_OutActors_10;
+        Object<triggerbox7_C> CallFunc_Array_Get_Item_10;
+        Struct<Key> K2Node_InputKeyEvent_Key_10;
+        Struct<Key> K2Node_InputActionEvent_Key;
+        bool Temp_bool_IsClosed_Variable;
+        ref Array<Object<Sedan_C>> CallFunc_GetAllActorsOfClass_OutActors_11;
+        Object<Sedan_C> CallFunc_Array_Get_Item_11;
+        float K2Node_Event_DeltaSeconds;
+        bool Temp_bool_Has_Been_Initd_Variable;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_7;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_7;
+        bool K2Node_DynamicCast_bSuccess_7;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_16;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_17;
+        ref Array<Object<triggerbox8_C>> CallFunc_GetAllActorsOfClass_OutActors_12;
+        Object<triggerbox8_C> CallFunc_Array_Get_Item_12;
+        Struct<Key> K2Node_InputKeyEvent_Key_11;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_8;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_18;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_8;
+        bool K2Node_DynamicCast_bSuccess_8;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_19;
+        ref Array<Object<triggerbox9_C>> CallFunc_GetAllActorsOfClass_OutActors_13;
+        Object<triggerbox9_C> CallFunc_Array_Get_Item_13;
+        Struct<Key> K2Node_InputKeyEvent_Key_6;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_9;
+        [InstancedReference] Object<SceneComponent> CallFunc_K2_GetRootComponent_ReturnValue_2;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_9;
+        bool K2Node_DynamicCast_bSuccess_9;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_20;
+        ref Array<Object<triggerbox10_C>> CallFunc_GetAllActorsOfClass_OutActors_14;
+        Struct<Key> K2Node_InputKeyEvent_Key_7;
+        Object<triggerbox10_C> CallFunc_Array_Get_Item_14;
+        Object<Character> CallFunc_GetPlayerCharacter_ReturnValue_10;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_21;
+        Object<ThirdPersonCharacter_C> K2Node_DynamicCast_AsThird_Person_Character_10;
+        bool K2Node_DynamicCast_bSuccess_10;
+        [InstancedReference] Object<ending_menu_C> CallFunc_Create_ReturnValue_2;
+        Object<PlayerController> CallFunc_GetPlayerController_ReturnValue_22;
+        [InstancedReference] Object<pause_menu_C> CallFunc_Create_ReturnValue_3;
+
+        while (true) {
+            // Block 1
+            goto EntryPoint;
+
+            // Block 2
+            EX_PopExecutionFlowIfNot(this.`IsOverLapped?`);
+
+            // Block 3
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_11,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_11.Possess(this.`Sedan_2_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`);
+            this.`IsInCar?` = (bool)(true);
+            CallFunc_GetAllActorsOfClass_OutActors = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, ThirdPersonCharacter_C, CallFunc_GetAllActorsOfClass_OutActors);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors, 0, CallFunc_Array_Get_Item);
+            CallFunc_Array_Get_Item.Mesh.SetVisibility(false, false);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors, 0, CallFunc_Array_Get_Item);
+            CallFunc_Array_Get_Item.SetActorEnableCollision(false);
+            CallFunc_GetAllActorsOfClass_OutActors_3 = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, Sedan_C, CallFunc_GetAllActorsOfClass_OutActors_3);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_3, 0, CallFunc_Array_Get_Item_3);
+            CallFunc_Array_Get_Item_3.SkeletalMesh.SetVisibility(true, false);
+            EX_PopExecutionFlow();
+
+            // Block 4
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_494`: EX_LetObj(CallFunc_GetPlayerController_ReturnValue,GameplayStatics.GetPlayerController(this, 0));
+            EX_LetObj(CallFunc_Create_ReturnValue,Default__WidgetBlueprintLibrary.Create(this, pause_menu_C, CallFunc_GetPlayerController_ReturnValue));
+            CallFunc_Create_ReturnValue.AddToViewport(0);
+            EX_PopExecutionFlow();
+
+            // Block 5
+            K2Node_DynamicCast_AsThird_Person_Character_9.`Mr Krabs call` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_9.`disable movement` = (bool)(true);
+            GameplayStatics.PlaySoundAtLocation(this, krabs3_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            CallFunc_GetAllActorsOfClass_OutActors_14 = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, triggerbox10_C, CallFunc_GetAllActorsOfClass_OutActors_14);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_14, 0, CallFunc_Array_Get_Item_14);
+            CallFunc_Array_Get_Item_14.K2_DestroyActor();
+            EX_PopExecutionFlow();
+
+            // Block 6
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_881`: this.`IsInCar?` = (bool)(false);
+            CallFunc_GetAllActorsOfClass_OutActors_4 = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, Sedan_C, CallFunc_GetAllActorsOfClass_OutActors_4);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_4, 0, CallFunc_Array_Get_Item_4);
+            CallFunc_Array_Get_Item_4.SkeletalMesh.SetVisibility(false, false);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors, 0, CallFunc_Array_Get_Item);
+            CallFunc_Array_Get_Item.SetActorEnableCollision(true);
+            CallFunc_GetAllActorsOfClass_OutActors_1 = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, ThirdPersonCharacter_C, CallFunc_GetAllActorsOfClass_OutActors_1);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_1, 0, CallFunc_Array_Get_Item_1);
+            CallFunc_Array_Get_Item_1.Mesh.SetVisibility(true, false);
+            CallFunc_GetAllActorsOfClass_OutActors_2 = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, Sedan_C, CallFunc_GetAllActorsOfClass_OutActors_2);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_1, 0, CallFunc_Array_Get_Item_1);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_2, 0, CallFunc_Array_Get_Item_2);
+            CallFunc_K2_GetActorLocation_ReturnValue = CallFunc_Array_Get_Item_2.K2_GetActorLocation();
+            KismetMathLibrary.BreakVector(CallFunc_K2_GetActorLocation_ReturnValue, CallFunc_BreakVector_X, CallFunc_BreakVector_Y, CallFunc_BreakVector_Z);
+            CallFunc_Subtract_FloatFloat_ReturnValue = KismetMathLibrary.Subtract_FloatFloat(CallFunc_BreakVector_Y, 250f);
+            CallFunc_MakeVector_ReturnValue = KismetMathLibrary.MakeVector(CallFunc_BreakVector_X, CallFunc_Subtract_FloatFloat_ReturnValue, CallFunc_BreakVector_Z);
+            CallFunc_K2_SetActorLocation_ReturnValue = (bool)(CallFunc_Array_Get_Item_1.K2_SetActorLocation(CallFunc_MakeVector_ReturnValue, false, CallFunc_K2_SetActorLocation_SweepHitResult, false));
+            EX_PopExecutionFlow();
+
+            // Block 7
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_1688`: EX_LetObj(CallFunc_GetPlayerController_ReturnValue_1,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_1.Possess(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`);
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_881`;
+
+            // Block 8
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_1760`: EX_PopExecutionFlowIfNot(this.`IsInCar?`);
+
+            // Block 9
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_1688`;
+
+            // Block 10
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_1775_InpActEvt_Escape_K2Node_InputKeyEvent_0`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_494`;
+
+            // Block 11
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_1780_InpActEvt_P_K2Node_InputKeyEvent_1`: EX_LetObj(CallFunc_GetPlayerController_ReturnValue_22,GameplayStatics.GetPlayerController(this, 0));
+            EX_LetObj(CallFunc_Create_ReturnValue_3,Default__WidgetBlueprintLibrary.Create(this, pause_menu_C, CallFunc_GetPlayerController_ReturnValue_22));
+            CallFunc_Create_ReturnValue_3.AddToViewport(0);
+            EX_PopExecutionFlow();
+
+            // Block 12
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_1905_InpActEvt_E_K2Node_InputKeyEvent_2`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_10,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_10 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_10);
+            K2Node_DynamicCast_bSuccess_10 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_10);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_10);
+
+            // Block 13
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_10.`Mr Krabs call`);
+
+            // Block 14
+            K2Node_DynamicCast_AsThird_Person_Character_10.`Mr Krabs call` = (bool)(false);
+            Default__WidgetLayoutLibrary.RemoveAllWidgets(this);
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_21,GameplayStatics.GetPlayerController(this, 0));
+            EX_LetObj(CallFunc_Create_ReturnValue_2,Default__WidgetBlueprintLibrary.Create(this, ending_menu_C, CallFunc_GetPlayerController_ReturnValue_21));
+            CallFunc_Create_ReturnValue_2.AddToViewport(0);
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_21,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_21.bShowMouseCursor = (bool)(true);
+            EX_PopExecutionFlow();
+
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2288_ReceiveBeginPlay`:
+            while (true) {
+                // Block 15
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_2,GameplayStatics.GetPlayerController(this, 0));
+                EX_LetObj(CallFunc_Create_ReturnValue_1,Default__WidgetBlueprintLibrary.Create(this, UI_C, CallFunc_GetPlayerController_ReturnValue_2));
+                CallFunc_Create_ReturnValue_1.AddToViewport(0);
+                break;
+
+            }
+
+
+            // Block 16
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2418`: EX_PushExecutionFlow(`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2438`);
+
+            // Block 17
+
+            if (Temp_bool_Has_Been_Initd_Variable) {
+                // Block 18
+                break;
+
+                // Block 19
+
+                `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2438`:
+                if (Temp_bool_IsClosed_Variable) {
+                    // Block 20
+                    break;
+
+                }
+
+
+                // Block 21
+                `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2453`: Temp_bool_IsClosed_Variable = (bool)(true);
+                GameplayStatics.PlaySoundAtLocation(this, `Spongebob_-_Battle_for_Bikini_Bottom_music_-_Bikini_Bottom_Sand_Mountain_Cue`, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+                break;
+
+            }
+
+
+            // Block 22
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2529`: Temp_bool_Has_Been_Initd_Variable = (bool)(true);
+            EX_PopExecutionFlowIfNot(false);
+
+            // Block 23
+            Temp_bool_IsClosed_Variable = (bool)(true);
+            EX_PopExecutionFlow();
+
+            // Block 24
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2554`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue);
+            K2Node_DynamicCast_bSuccess = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess);
+
+            // Block 25
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character.`CanTalkToMrKrab1?`);
+
+            // Block 26
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_3,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_3.SetViewTargetWithBlend(this.`CameraActor_1_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character.`IsInKrabsCutscene1?` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character.`disable movement` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character.Mesh.SetVisibility(false, false);
+            GameplayStatics.PlaySoundAtLocation(this, krabs1_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 27
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2958`: K2Node_DynamicCast_AsThird_Person_Character.`HasFinishedKrabsCutscene1?` = (bool)(true);
+            CallFunc_GetAllActorsOfClass_OutActors_5 = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, triggerbox2_C, CallFunc_GetAllActorsOfClass_OutActors_5);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_5, 0, CallFunc_Array_Get_Item_5);
+            CallFunc_Array_Get_Item_5.K2_DestroyActor();
+            EX_PopExecutionFlow();
+
+            // Block 28
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3123`: K2Node_DynamicCast_AsThird_Person_Character.`IsInKrabsCutscene2?` = (bool)(false);
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2958`;
+
+            // Block 29
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3161`: K2Node_DynamicCast_AsThird_Person_Character.`IsInKrabsCutscene1?` = (bool)(false);
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3123`;
+
+            // Block 30
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3199`: K2Node_DynamicCast_AsThird_Person_Character.`disable movement` = (bool)(false);
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3161`;
+
+            // Block 31
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3237`: K2Node_DynamicCast_AsThird_Person_Character.Mesh.SetVisibility(true, false);
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3199`;
+
+            // Block 32
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3298`: KismetSystemLibrary.Delay(this, 0.5f, EX_StructConst(LatentActionInfo, 32, EX_SkipOffsetConst(15), 1476563652, EX_NameConst("ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24"), this));
+            EX_PopExecutionFlow();
+
+            // Block 33
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3353`: EX_LetObj(CallFunc_GetPlayerController_ReturnValue_4,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_4.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3237`;
+
+            // Block 34
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3442`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_1,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_1 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_1);
+            K2Node_DynamicCast_bSuccess_1 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_1);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_1);
+
+            // Block 35
+            if (!(K2Node_DynamicCast_AsThird_Person_Character_1.`IsInKrabsCutscene1?`)) goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_2554`;
+
+            // Block 36
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3353`;
+
+            // Block 37
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3584`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_2,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_2 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_2);
+            K2Node_DynamicCast_bSuccess_2 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_2);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_2);
+
+            // Block 38
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_2.`IsInKrabsCutscene2?`) {
+                // Block 39
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_6,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_6.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_2.Mesh.SetVisibility(true, true);
+                K2Node_DynamicCast_AsThird_Person_Character_2.`IsInKrabsCutscene2?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_2.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_2.`HasFinishedKrabsCutscene2?` = (bool)(true);
+                CallFunc_GetAllActorsOfClass_OutActors_6 = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, triggerbox3_C, CallFunc_GetAllActorsOfClass_OutActors_6);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_6, 0, CallFunc_Array_Get_Item_6);
+                CallFunc_Array_Get_Item_6.K2_DestroyActor();
+                break;
+
+            }
+
+
+            // Block 40
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_4092`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_2.`CanTalkToMrKrabs2?`);
+
+            // Block 41
+            CallFunc_GreaterEqual_FloatFloat_ReturnValue = (bool)(KismetMathLibrary.GreaterEqual_FloatFloat(K2Node_DynamicCast_AsThird_Person_Character_2.Meth_bags, 5f));
+            EX_PopExecutionFlowIfNot(CallFunc_GreaterEqual_FloatFloat_ReturnValue);
+
+            // Block 42
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_5,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_5.SetViewTargetWithBlend(this.`CameraActor_1_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_2.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_2.`IsInKrabsCutscene2?` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_2.`disable movement` = (bool)(true);
+            CallFunc_Subtract_FloatFloat_ReturnValue_1 = KismetMathLibrary.Subtract_FloatFloat(K2Node_DynamicCast_AsThird_Person_Character_2.Meth_bags, 5f);
+            K2Node_DynamicCast_AsThird_Person_Character_2.Meth_bags = CallFunc_Subtract_FloatFloat_ReturnValue_1;
+            GameplayStatics.PlaySoundAtLocation(this, krabs2_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 43
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_4574`: EX_PushExecutionFlow(`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_1760`);
+
+            // Block 44
+            goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3298`;
+
+            // Block 45
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_4584_InpActEvt_E_K2Node_InputKeyEvent_3`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_9,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_9 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_9);
+            K2Node_DynamicCast_bSuccess_9 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_9);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_9);
+
+            // Block 46
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_9.`IsInPatrickCutscene2?`) {
+                // Block 47
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_20,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_20.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_9.Mesh.SetVisibility(true, false);
+                K2Node_DynamicCast_AsThird_Person_Character_9.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_9.`IsInPatrickCutscene2?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_9.`HasFinishedPatrickCutscene2?` = (bool)(true);
+                KismetSystemLibrary.Delay(this, 5f, EX_StructConst(LatentActionInfo, 32, EX_SkipOffsetConst(619), -289969628, EX_NameConst("ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24"), this));
+                break;
+
+            }
+
+
+            // Block 48
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_5015`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_9.`CanTalkToPatrick2?`);
+
+            // Block 49
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_20,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_20.SetViewTargetWithBlend(this.`CameraActor5_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_9.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_9.`disable movement` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_9.`IsInPatrickCutscene2?` = (bool)(true);
+            GameplayStatics.PlaySoundAtLocation(this, patrick2_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 50
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_5318_InpActEvt_E_K2Node_InputKeyEvent_8`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_4,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_4 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_4);
+            K2Node_DynamicCast_bSuccess_4 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_4);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_4);
+
+            // Block 51
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_4.`IsInPlanktonCutscene?`) {
+                // Block 52
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_10,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_10.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_4.Mesh.SetVisibility(true, false);
+                K2Node_DynamicCast_AsThird_Person_Character_4.`IsInPlanktonCutscene?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_4.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_4.`HasFinishedPlanktonCutscene?` = (bool)(true);
+                EX_LetObj(CallFunc_K2_GetRootComponent_ReturnValue,this.`dedpanky_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`.K2_GetRootComponent());
+                CallFunc_K2_GetRootComponent_ReturnValue.SetVisibility(true, false);
+                EX_LetObj(CallFunc_K2_GetRootComponent_ReturnValue_1,this.`p_Idle_5_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`.K2_GetRootComponent());
+                CallFunc_K2_GetRootComponent_ReturnValue_1.SetVisibility(false, false);
+                GameplayStatics.PlaySoundAtLocation(this, plakton_scream_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+                CallFunc_GetAllActorsOfClass_OutActors_8 = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, triggerbox5_C, CallFunc_GetAllActorsOfClass_OutActors_8);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_8, 0, CallFunc_Array_Get_Item_8);
+                CallFunc_Array_Get_Item_8.K2_DestroyActor();
+                break;
+
+            }
+
+
+            // Block 53
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_6042`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_4.`CanTalkToPlankton?`);
+
+            // Block 54
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_9,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_9.SetViewTargetWithBlend(this.`CameraActor3_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_4.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_4.`IsInPlanktonCutscene?` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_4.`disable movement` = (bool)(true);
+            GameplayStatics.PlaySoundAtLocation(this, planktonspeech_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 55
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_6345`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_3,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_3 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_3);
+            K2Node_DynamicCast_bSuccess_3 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_3);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_3);
+
+            // Block 56
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_3.`IsInSquiddyCutscene1?`) {
+                // Block 57
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_8,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_8.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_3.`HasFinishedSquiddyCutscene1?` = (bool)(true);
+                K2Node_DynamicCast_AsThird_Person_Character_3.`IsInSquiddyCutscene1?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_3.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_3.Mesh.SetVisibility(true, false);
+                CallFunc_GetAllActorsOfClass_OutActors_7 = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, triggerbox4_C, CallFunc_GetAllActorsOfClass_OutActors_7);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_7, 0, CallFunc_Array_Get_Item_7);
+                CallFunc_Array_Get_Item_7.K2_DestroyActor();
+                break;
+
+            }
+
+
+            // Block 58
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_6853`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_3.`CanTalkToSquidward1?`);
+
+            // Block 59
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_7,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_7.SetViewTargetWithBlend(this.`CameraActor2_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_3.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_3.`IsInSquiddyCutscene1?` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_3.`disable movement` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_3.Mesh.SetVisibility(false, false);
+            GameplayStatics.PlaySoundAtLocation(this, squiddy1, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 60
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_7212_InpActEvt_E_K2Node_InputKeyEvent_4`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_8,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_8 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_8);
+            K2Node_DynamicCast_bSuccess_8 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_8);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_8);
+
+            // Block 61
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_8.`IsInPatrickCutscene1?`) {
+                // Block 62
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_19,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_19.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_8.Mesh.SetVisibility(true, false);
+                K2Node_DynamicCast_AsThird_Person_Character_8.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_8.`IsInPatrickCutscene1?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_8.`HasFinishedPatrickCutscene1?` = (bool)(true);
+                EX_LetObj(CallFunc_K2_GetRootComponent_ReturnValue_2,this.`mr__k_Drunk_Idle_8_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`.K2_GetRootComponent());
+                CallFunc_K2_GetRootComponent_ReturnValue_2.SetVisibility(false, false);
+                CallFunc_GetAllActorsOfClass_OutActors_13 = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, triggerbox9_C, CallFunc_GetAllActorsOfClass_OutActors_13);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_13, 0, CallFunc_Array_Get_Item_13);
+                CallFunc_Array_Get_Item_13.K2_DestroyActor();
+                break;
+
+            }
+
+
+            // Block 63
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_7796`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_8.`CanTalkToPatrick1?`);
+
+            // Block 64
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_18,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_18.SetViewTargetWithBlend(this.`CameraActor5_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_8.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_8.`disable movement` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_8.`IsInPatrickCutscene1?` = (bool)(true);
+            GameplayStatics.PlaySoundAtLocation(this, patrick1_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 65
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_8099_InpActEvt_E_K2Node_InputKeyEvent_9`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_6345`;
+
+            // Block 66
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_8104`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_5,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_5 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_5);
+            K2Node_DynamicCast_bSuccess_5 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_5);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_5);
+
+            // Block 67
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_5.`IsInSquiddyCutscene2?`) {
+                // Block 68
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_13,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_13.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_5.`HasFinshedSquiddyCutscene2?` = (bool)(true);
+                K2Node_DynamicCast_AsThird_Person_Character_5.`IsInSquiddyCutscene2?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_5.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_5.Mesh.SetVisibility(true, false);
+                CallFunc_GetAllActorsOfClass_OutActors_9 = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, triggerbox6_C, CallFunc_GetAllActorsOfClass_OutActors_9);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_9, 0, CallFunc_Array_Get_Item_9);
+                CallFunc_Array_Get_Item_9.K2_DestroyActor();
+                break;
+
+            }
+
+
+            // Block 69
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_8612`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_5.`CanTalkToSquiddy2?`);
+
+            // Block 70
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_12,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_12.SetViewTargetWithBlend(this.`CameraActor2_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_5.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_5.`IsInSquiddyCutscene2?` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_5.`disable movement` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_5.Mesh.SetVisibility(false, false);
+            GameplayStatics.PlaySoundAtLocation(this, squiddy2, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 71
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_8971_InpActEvt_E_K2Node_InputKeyEvent_5`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_7,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_7 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_7);
+            K2Node_DynamicCast_bSuccess_7 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_7);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_7);
+
+            // Block 72
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_7.`IsInSandyCutscene2?`) {
+                // Block 73
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_17,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_17.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_7.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_7.`IsInSandyCutscene2?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_7.`HasFinishedSandyCutscene2?` = (bool)(true);
+                K2Node_DynamicCast_AsThird_Person_Character_7.Mesh.SetVisibility(true, false);
+                CallFunc_GetAllActorsOfClass_OutActors_12 = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, triggerbox8_C, CallFunc_GetAllActorsOfClass_OutActors_12);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_12, 0, CallFunc_Array_Get_Item_12);
+                CallFunc_Array_Get_Item_12.K2_DestroyActor();
+                break;
+
+            }
+
+
+            // Block 74
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_9479`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_7.CanTalkToSandy2);
+
+            // Block 75
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_16,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_16.SetViewTargetWithBlend(this.`CameraActor4_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_7.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_7.`disable movement` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_7.`IsInSandyCutscene2?` = (bool)(true);
+            GameplayStatics.PlaySoundAtLocation(this, sandy2_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 76
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_9782`: EX_LetObj(CallFunc_GetPlayerCharacter_ReturnValue_6,GameplayStatics.GetPlayerCharacter(this, 0));
+            K2Node_DynamicCast_AsThird_Person_Character_6 = EX_DynamicCast("ThirdPersonCharacter_C", CallFunc_GetPlayerCharacter_ReturnValue_6);
+            K2Node_DynamicCast_bSuccess_6 = EX_PrimitiveCast("ObjectToBool", K2Node_DynamicCast_AsThird_Person_Character_6);
+            EX_PopExecutionFlowIfNot(K2Node_DynamicCast_bSuccess_6);
+
+            // Block 77
+
+            if (K2Node_DynamicCast_AsThird_Person_Character_6.`IsInSandyCutscene1?`) {
+                // Block 78
+                EX_LetObj(CallFunc_GetPlayerController_ReturnValue_15,GameplayStatics.GetPlayerController(this, 0));
+                CallFunc_GetPlayerController_ReturnValue_15.SetViewTargetWithBlend(this.`ThirdPersonCharacter_167_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+                K2Node_DynamicCast_AsThird_Person_Character_6.`IsInSandyCutscene1?` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_6.`disable movement` = (bool)(false);
+                K2Node_DynamicCast_AsThird_Person_Character_6.`HasFinishedSandyCutscene1?` = (bool)(true);
+                K2Node_DynamicCast_AsThird_Person_Character_6.Mesh.SetVisibility(true, false);
+                CallFunc_GetAllActorsOfClass_OutActors_10 = new[] {};
+                GameplayStatics.GetAllActorsOfClass(this, triggerbox7_C, CallFunc_GetAllActorsOfClass_OutActors_10);
+                Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_10, 0, CallFunc_Array_Get_Item_10);
+                CallFunc_Array_Get_Item_10.K2_DestroyActor();
+                break;
+
+            }
+
+
+            // Block 79
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10290`: EX_PopExecutionFlowIfNot(K2Node_DynamicCast_AsThird_Person_Character_6.`CanTalkToSandy1?`);
+
+            // Block 80
+            EX_LetObj(CallFunc_GetPlayerController_ReturnValue_14,GameplayStatics.GetPlayerController(this, 0));
+            CallFunc_GetPlayerController_ReturnValue_14.SetViewTargetWithBlend(this.`CameraActor4_3_ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_RefProperty`, 0f, (byte)(0), 0f, false);
+            K2Node_DynamicCast_AsThird_Person_Character_6.Mesh.SetVisibility(false, false);
+            K2Node_DynamicCast_AsThird_Person_Character_6.`IsInSandyCutscene1?` = (bool)(true);
+            K2Node_DynamicCast_AsThird_Person_Character_6.`disable movement` = (bool)(true);
+            GameplayStatics.PlaySoundAtLocation(this, sandy_1_Cue, EX_VectorConst(0, 0, 0), EX_RotationConst(0, 0, 0), 1f, 1f, 0f, EX_NoObject(), EX_NoObject(), EX_NoObject());
+            EX_PopExecutionFlow();
+
+            // Block 81
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10593_InpActEvt_E_K2Node_InputKeyEvent_10`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3584`;
+
+            // Block 82
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10598_InpActEvt_Interact_K2Node_InputActionEvent_0`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_4574`;
+
+            // Block 83
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10603`: CallFunc_GetAllActorsOfClass_OutActors_11 = new[] {};
+            GameplayStatics.GetAllActorsOfClass(this, Sedan_C, CallFunc_GetAllActorsOfClass_OutActors_11);
+            Default__KismetArrayLibrary.Array_Get(CallFunc_GetAllActorsOfClass_OutActors_11, 0, CallFunc_Array_Get_Item_11);
+            this.`IsOverLapped?` = (bool)(CallFunc_Array_Get_Item_11.`IsOverLapped?`);
+            EX_PopExecutionFlow();
+
+            // Block 84
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10740_ReceiveTick`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10603`;
+
+            // Block 85
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10745_InpActEvt_E_K2Node_InputKeyEvent_11`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_3442`;
+
+            // Block 86
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10750_InpActEvt_E_K2Node_InputKeyEvent_6`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_9782`;
+
+            // Block 87
+            `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10755_InpActEvt_E_K2Node_InputKeyEvent_7`: goto `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_8104`;
+
+        }
+
+
+        // Block 88
+        `ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24_10760`:
+
+    }
+
+    [Event, BlueprintEvent]
+    public override void ReceiveTick([BlueprintVisible, BlueprintReadOnly] float DeltaSeconds) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_Event_DeltaSeconds", DeltaSeconds);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_10740_ReceiveTick`);
+
+    }
+
+    [Event, BlueprintEvent]
+    protected override void ReceiveBeginPlay() {
+        // Block 1
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_2288_ReceiveBeginPlay`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_Escape_K2Node_InputKeyEvent_0([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_1775_InpActEvt_Escape_K2Node_InputKeyEvent_0`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_P_K2Node_InputKeyEvent_1([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_1", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_1780_InpActEvt_P_K2Node_InputKeyEvent_1`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_2([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_2", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_1905_InpActEvt_E_K2Node_InputKeyEvent_2`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_3([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_3", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_4584_InpActEvt_E_K2Node_InputKeyEvent_3`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_4([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_4", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_7212_InpActEvt_E_K2Node_InputKeyEvent_4`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_5([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_5", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_8971_InpActEvt_E_K2Node_InputKeyEvent_5`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_Interact_K2Node_InputActionEvent_0([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputActionEvent_Key", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_10598_InpActEvt_Interact_K2Node_InputActionEvent_0`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_6([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_6", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_10750_InpActEvt_E_K2Node_InputKeyEvent_6`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_7([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_7", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_10755_InpActEvt_E_K2Node_InputKeyEvent_7`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_8([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_8", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_5318_InpActEvt_E_K2Node_InputKeyEvent_8`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_9([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_9", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_8099_InpActEvt_E_K2Node_InputKeyEvent_9`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_10([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_10", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_10593_InpActEvt_E_K2Node_InputKeyEvent_10`);
+
+    }
+
+    [BlueprintEvent]
+    void InpActEvt_E_K2Node_InputKeyEvent_11([BlueprintVisible, BlueprintReadOnly] Struct<Key> Key) {
+        // Block 1
+        EX_LetValueOnPersistentFrame("K2Node_InputKeyEvent_Key_11", Key);
+        this.`ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`(``ExecuteUbergraph_ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24`_10745_InpActEvt_E_K2Node_InputKeyEvent_11`);
+
+    }
+
+}

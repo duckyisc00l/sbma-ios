@@ -490,7 +490,11 @@ void BlueprintParts(UObject actor, FTransform actorXf, List<object> placedOut)
         var w = parent;
         if (node.TryGetValue(out CUE4Parse.UE4.Objects.UObject.FPackageIndex tp, "ComponentTemplate") && tp.TryLoad<UObject>(out var tpl))
         {
-            w = root ? parent : Rel(tpl) * parent;
+            // a "root" node that hangs under one of the class's native components (a vehicle's mesh, a character's
+            // capsule) is not the actor's root: its own relative transform (offset, scale) applies
+            var pname = node.GetOrDefault<FName>("ParentComponentOrVariableName").Text;
+            var attached = !string.IsNullOrEmpty(pname) && pname != "None";
+            w = root && !attached ? parent : Rel(tpl) * parent;
             var nm = node.GetOrDefault<FName>("InternalVariableName").Text;
             Comp(tpl, w, string.IsNullOrEmpty(nm) || nm == "None" ? tpl.Name.Replace("_GEN_VARIABLE", "") : nm);
         }

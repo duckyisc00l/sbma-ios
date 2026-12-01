@@ -94,12 +94,12 @@ func _load_scene3d(level: String) -> Node3D:
 	var path = "res://levels/%s.tscn" % level
 	if not ResourceLoader.exists(path): return null
 	var root = Node3D.new(); root.name = "Scene3D"; add_child(root); move_child(root, 0)
-	root.add_child(load(path).instantiate())
-	_environment(root)
+	var lv = load(path).instantiate(); root.add_child(lv)
+	_environment(root, int(lv.get_meta("lightmapped", 0)) > 0)
 	scene3d = root
 	return root
 
-func _environment(root: Node3D):
+func _environment(root: Node3D, baked := false):
 	var we = WorldEnvironment.new(); var e = Environment.new()
 	e.background_mode = Environment.BG_SKY
 	var sky = Sky.new(); var ps = ProceduralSkyMaterial.new()
@@ -111,6 +111,8 @@ func _environment(root: Node3D):
 	we.environment = e; root.add_child(we)
 	var sun = DirectionalLight3D.new(); sun.light_energy = 1.0; sun.shadow_enabled = true
 	sun.rotation_degrees = Vector3(-55, 30, 0); root.add_child(sun)
+	if baked:   # the walls and ground carry Unreal's own baked light: the fill only lifts what isn't baked
+		e.ambient_light_energy = 0.45; sun.light_energy = 0.35
 
 # a fixed camera placed like one of the map's CameraActors
 func camera_at(level_json: Dictionary, actor: String, parent: Node) -> Camera3D:
@@ -147,7 +149,8 @@ func show_menu():
 	if root: camera_at(level_json("main_menu"), "CameraActor_1", root)
 	play_music("drunken_sailor")
 	var p = _page()
-	var box = _column(p, 260)
+	var box = _column(p, 230)
+	box.offset_left = -560; box.offset_right = -100   # left of SpongeBob on his bed
 	_button(box, T.PLAY, start_game)
 	_button(box, T.CREDITS, show_credits)
 	# the original's Quit button is left out: iPhone apps don't close themselves
@@ -242,9 +245,9 @@ func play_ending(which: int):
 	var j = level_json(name)
 	fade(false, 0.3)
 	play_sound("endin_1")
+	var sb = _ending_spongebob(root, j)
 	if which == 3:
-		# SpongeBob alone with the gun (ending_3character): standing, then the shot
-		var sb = _ending_spongebob(root, j)
+		# SpongeBob alone with the gun: standing, then the shot
 		camera_at(j, "CameraActor_1", root)
 		await _wait(5.0)
 		camera_at(j, "CameraActor2", root)
@@ -275,10 +278,15 @@ func play_ending(which: int):
 func _ending_spongebob(root: Node3D, j: Dictionary) -> Node3D:
 	for o in j["objects"]:
 		if o["cls"] == "ending_3character_C":
+			var still = root.find_child(("A_" + o["name"]).validate_node_name(), true, false)
+			var mesh_xf = null
+			for m in j["meshes"]:
+				if m.get("actor", "") == o["name"] and m.get("skel", false): mesh_xf = AnimUtil.xf(m["xf"])
+			if still: still.visible = false
 			var m = _player_model()
-			if m == null: return null
-			var holder = Node3D.new(); holder.transform = AnimUtil.xf(o); root.add_child(holder)
-			holder.add_child(m); m.position.y = -0.9
+			if m == null or mesh_xf == null: return null
+			var holder = Node3D.new(); root.add_child(holder); holder.transform = mesh_xf
+			holder.add_child(m)
 			AnimUtil.play(m, "idle")
 			return holder
 	return null

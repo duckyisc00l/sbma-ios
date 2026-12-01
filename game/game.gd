@@ -526,8 +526,12 @@ func _drive(dt):
 	car.velocity.x = fwd.x * car_v; car.velocity.z = fwd.z * car_v
 	car.velocity.y = 0.0 if car.is_on_floor() else car.velocity.y - GRAVITY * dt
 	car.move_and_slide()
-	player.global_position = car.global_position + Vector3(0, 0.75, 0)
 	player.rotation.y = car.rotation.y
+	var holder = player.get_node_or_null("Model")
+	if car_skel and holder:   # sit where the Sedan's own SpongeBob sits
+		player.global_position = car_skel.global_position - (holder.global_position - player.global_position)
+	else:
+		player.global_position = car.global_position + Vector3(0, 0.75, 0)
 	cam_yaw = lerp_angle(cam_yaw, _yaw_of(fwd) - PI / 2, min(1.0, 3.0 * dt))
 
 func _camera(_dt):
@@ -541,18 +545,21 @@ func _hud():
 	hud = Control.new(); hud.set_anchors_preset(Control.PRESET_FULL_RECT); hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var layer = CanvasLayer.new(); layer.layer = 5; add_child(layer); layer.add_child(hud)
 	var inset = 0.08 * get_viewport().get_visible_rect().size.x
-	hud_obj = _label(hud, 30, Vector2(inset, 24), Vector2(760, 120), HORIZONTAL_ALIGNMENT_LEFT)
-	hud_count = _label(hud, 34, Vector2(inset, 150), Vector2(400, 50), HORIZONTAL_ALIGNMENT_LEFT)
-	hud_overdue = _label(hud, 34, Vector2(inset, 200), Vector2(600, 50), HORIZONTAL_ALIGNMENT_LEFT)
+	hud_obj = _label(hud, 28, Vector2(inset + 90, 24), Vector2(640, 110), HORIZONTAL_ALIGNMENT_LEFT)
+	hud_count = _label(hud, 34, Vector2(inset + 90, 110), Vector2(400, 50), HORIZONTAL_ALIGNMENT_LEFT)
+	hud_overdue = _label(hud, 34, Vector2(inset + 90, 160), Vector2(600, 50), HORIZONTAL_ALIGNMENT_LEFT)
 	hud_health = ProgressBar.new(); hud_health.show_percentage = false; hud_health.min_value = 0; hud_health.max_value = 1; hud_health.step = 0.001
 	hud_health.position = Vector2(get_viewport().get_visible_rect().size.x - inset - 360, 30); hud_health.size = Vector2(360, 30)
 	var fg = StyleBoxFlat.new(); fg.bg_color = Color(0.85, 0.1, 0.1); var bg = StyleBoxFlat.new(); bg.bg_color = Color(0, 0, 0, 0.5)
+	var rep = "res://assets/tex/spongebobs_meth/Content/UI/rep.png"   # the widget's sponge picture fills the bar
+	if ResourceLoader.exists(rep):
+		var tx = StyleBoxTexture.new(); tx.texture = load(rep); tx.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT; fg = tx
 	hud_health.add_theme_stylebox_override("fill", fg); hud_health.add_theme_stylebox_override("background", bg); hud.add_child(hud_health)
 	hud_bags = _label(hud, 28, Vector2(get_viewport().get_visible_rect().size.x - inset - 360, 66), Vector2(360, 40), HORIZONTAL_ALIGNMENT_RIGHT)
 	hud_speech_box = Panel.new(); var sb = StyleBoxFlat.new(); sb.bg_color = Color(0, 0, 0, 0.6); sb.set_corner_radius_all(12)
 	hud_speech_box.add_theme_stylebox_override("panel", sb); hud.add_child(hud_speech_box)
-	hud_speech_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	hud_speech_box.offset_left = -620; hud_speech_box.offset_right = 620; hud_speech_box.offset_top = -230; hud_speech_box.offset_bottom = -40
+	hud_speech_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	hud_speech_box.offset_left = -470; hud_speech_box.offset_right = 470; hud_speech_box.offset_top = 210; hud_speech_box.offset_bottom = 400
 	hud_speech = Label.new(); main._style(hud_speech, 30); hud_speech.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud_speech.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); hud_speech.offset_left = 24; hud_speech.offset_right = -24; hud_speech.offset_top = 12; hud_speech.offset_bottom = -12
 	hud_speech.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; hud_speech.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -678,6 +685,8 @@ func _lab_tick():
 			if not fi["dead"] and is_instance_valid(fi["body"]) and fi["thief"]: near = fi; break
 		if near:   # walk up to a thief and face it
 			var d = near["body"].global_position - player.global_position; d.y = 0
-			if d.length() > 1.2: player.global_position = near["body"].global_position - d.normalized() * 1.1
+			if d.length() > 1.2:
+				var y = player.global_position.y
+				player.global_position = near["body"].global_position - d.normalized() * 1.0; player.global_position.y = y
 			player.rotation.y = _yaw_of(d)
 		punch()

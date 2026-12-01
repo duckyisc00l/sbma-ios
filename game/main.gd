@@ -26,6 +26,8 @@ func glog(m: String):
 	if logf: logf.store_line("%.1f %s" % [Time.get_ticks_msec() / 1000.0, m]); logf.flush()
 
 func _ready():
+	# phones run hot at full resolution: draw the 3D a bit smaller and scale it up (the HUD stays sharp)
+	get_viewport().scaling_3d_scale = 0.8
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	glog("SBMA starting: %s %s %s" % [OS.get_name(), RenderingServer.get_current_rendering_method(), DisplayServer.screen_get_size()])
 	for k in ["LAB_AUTOSTART", "LAB_AT", "LAB_SHOTS", "LAB_PAGE", "LAB_STORY", "LAB_BAGS", "LAB_ENDING", "LAB_MOVE", "LAB_TOP", "LAB_PUNCH", "LAB_METH", "LAB_CAR", "LAB_LOOK", "LAB_ACT", "LAB_PAUSE", "LAB_LIGHT"]:

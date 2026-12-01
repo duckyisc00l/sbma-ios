@@ -88,6 +88,8 @@ jobs:
       - name: Import, build the levels
         run: |
           ./godot --headless --path game --import > out/import.log 2>&1 || true
+          bad=0; for sc in $(cd game && ls *.gd); do ./godot --headless --path game --check-only --script res://$sc > /tmp/chk.txt 2>&1; if grep -q "Parse Error\|SCRIPT ERROR" /tmp/chk.txt; then echo "== $sc"; grep -A2 "Parse Error\|SCRIPT ERROR" /tmp/chk.txt | head -8; bad=1; fi; done
+          [ $bad = 0 ] || { echo "::error::script errors"; exit 1; }
           grep -E "ERROR|SCRIPT ERROR|Parse Error" out/import.log | sort | uniq -c | sort -rn | head -20 | tee out/lab.md
           # lightmaps hold encoded data, not colours: import them lossless, without mipmaps or sRGB/3D compression
           python3 - <<'PY2' | tee -a out/lab.md

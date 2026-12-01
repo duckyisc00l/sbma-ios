@@ -161,7 +161,8 @@ func _materials(mi: MeshInstance3D, mats: Array):
 			mat_stats["kept" if own_tex else "none"] += 1
 			if own is BaseMaterial3D: mi.set_surface_override_material(i, _two_sided(own))
 			continue
-		var key = str(info.get("name", ""))
+		# different packages reuse material names ("02_-_Default"): key on the looks too
+		var key = "%s|%s|%s" % [info.get("name", ""), info.get("tex"), info.get("col")]
 		if not matcache.has(key):
 			var m: StandardMaterial3D = null
 			var t = info.get("tex")

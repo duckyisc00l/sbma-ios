@@ -403,11 +403,15 @@ static List<object?> Mats(CUE4Parse.UE4.Objects.UObject.FPackageIndex?[]? over, 
         var prm = new CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2();
         try { m.GetParams(prm, CUE4Parse.UE4.Assets.Exports.Material.EMaterialDepth.AllLayers); } catch { }   // cooked materials keep only their referenced textures
         string? tex = null;
-        if (prm.TryGetTexture2d(out var t, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.Diffuse[0].Prepend(CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.FallbackDiffuse).ToArray())) tex = t.GetPathName();
-        else
+        // prefer the diffuse-named parameters, then any colour-looking texture; never Unreal's own placeholders
+        bool Good(CUE4Parse.UE4.Assets.Exports.Texture.UTexture? x) => x != null && !x.GetPathName().StartsWith("Engine/");
+        foreach (var nm in CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.Diffuse[0].Prepend(CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.FallbackDiffuse))
+            if (prm.Textures.TryGetValue(nm, out var lo) && lo.TryLoad<CUE4Parse.UE4.Assets.Exports.Texture.UTexture>(out var tt) && Good(tt)) { tex = tt.GetPathName(); break; }
+        if (tex == null)
             foreach (var kv in prm.Textures)
                 if (!System.Text.RegularExpressions.Regex.IsMatch(kv.Key, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexNormals + "|" + CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexSpecularMasks, System.Text.RegularExpressions.RegexOptions.IgnoreCase)
-                    && kv.Value.TryLoad<CUE4Parse.UE4.Assets.Exports.Texture.UTexture>(out var t2)) { tex = t2.GetPathName(); break; }
+                    && kv.Value.TryLoad<CUE4Parse.UE4.Assets.Exports.Texture.UTexture>(out var t2) && Good(t2)
+                    && !System.Text.RegularExpressions.Regex.IsMatch(t2.Name, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexNormals, System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { tex = t2.GetPathName(); break; }
         float[]? col = null;
         if (prm.TryGetLinearColor(out var c, "Color", "BaseColor", "Base Color", "Diffuse", "Base Colour", "Tint", "DiffuseColor")) col = [c.R, c.G, c.B];
         res.Add(new { name = m.Name, tex = tex?.Split('.')[0], col });

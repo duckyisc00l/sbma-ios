@@ -60,7 +60,7 @@ func _input(e):
 		match e.keycode:
 			KEY_E: game.use()
 			KEY_SPACE: game.jump()
-			KEY_Q: game.use_meth()
+			KEY_F: game.use_meth()
 			KEY_ESCAPE, KEY_P: game.pause()
 			KEY_ENTER: game.punch()
 

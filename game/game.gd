@@ -129,7 +129,7 @@ func _player():
 		if m.get("actor", "") == o["name"] and m.get("skel", false): mesh_entry = m; break
 	var sp = "anims/spongebob"
 	var anims = {"idle": AnimUtil.find("idle", sp), "run": AnimUtil.find("run", sp), "jump": AnimUtil.find("s_Jumping_Up", sp),
-		"fall": AnimUtil.find("s_Fall_A_Loop", sp), "land": AnimUtil.find("s_Jumping_Down", sp), "punch": AnimUtil.find("s_Punching", sp), "stomp": AnimUtil.find("s_Stomp", sp)}
+		"fall": AnimUtil.find("s_Fall_A_Loop", sp), "land": AnimUtil.find("s_Jumping_Down", sp), "punch": AnimUtil.find("s_Punching", sp), "stomp": AnimUtil.find("s_Stomp", sp), "sit": AnimUtil.find("Sitting_Idle", sp)}
 	main.glog("player anims: %s" % anims)
 	if mesh_entry:
 		model = AnimUtil.character("res://assets/meshes/" + str(mesh_entry["mesh"]).trim_prefix("/"), anims, {"punch": false, "stomp": false, "jump": false, "land": false})
@@ -165,13 +165,13 @@ func punch():
 	if in_car or disable_movement or punching or not player.is_on_floor(): return
 	punching = true
 	AnimUtil.play(model, "punch", 0.1)
-	await get_tree().create_timer(0.35).timeout
+	await get_tree().create_timer(0.35, false).timeout
 	var fwd = player.global_transform.basis.x
 	for fi in fish:
 		if fi["dead"] or not is_instance_valid(fi["body"]): continue
 		var d = fi["body"].global_position - player.global_position; d.y = 0
 		if d.length() < 1.7 and d.normalized().dot(fwd) > 0.0: _hit_fish(fi)
-	await get_tree().create_timer(0.65).timeout
+	await get_tree().create_timer(0.65, false).timeout
 	punching = false
 
 # "Use" (meth): snort one bag: game speed to 3 for 12 s, full health -5
@@ -181,7 +181,7 @@ func use_meth():
 	main.play_sound("meth_snort")
 	game_speed = 3.0
 	full_health -= 5.0
-	await get_tree().create_timer(12.0).timeout
+	await get_tree().create_timer(12.0, false).timeout
 	game_speed = 1.0
 
 # E: the level blueprint's E handlers all run on the same press
@@ -228,14 +228,14 @@ func _end_scene(s: String):
 			_stomp()
 		"patrick1": _hide_actor("mr__k_Drunk_Idle_8")
 		"patrick2":
-			await get_tree().create_timer(5.0).timeout
+			await get_tree().create_timer(5.0, false).timeout
 			_mr_krabs_call()
 
 func _stomp():
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.2, false).timeout
 	stomping = true
 	AnimUtil.play(model, "stomp", 0.1)
-	await get_tree().create_timer(1.87).timeout
+	await get_tree().create_timer(1.87, false).timeout
 	stomping = false
 
 func _mr_krabs_call():
@@ -268,7 +268,7 @@ func _car():
 	if src:
 		for c in src.get_children():
 			var g = c.global_transform; src.remove_child(c); car.add_child(c); c.global_transform = g
-			if c.name == "SkeletalMesh": car_skel = c
+			if c.name == "SkeletalMesh": car_skel = c; c.visible = false
 			for b in c.find_children("*", "StaticBody3D", true, false): b.queue_free()
 	main.glog("car at %s, parts %d, skeletal %s (visible %s)" % [car.global_position, car.get_child_count(), car_skel != null, car_skel.visible if car_skel else false])
 
@@ -276,7 +276,6 @@ func _car_toggle() -> bool:
 	if car == null: return false
 	if in_car:   # out: SpongeBob back, 2.5 m to the car's side (Unreal Y - 250)
 		in_car = false
-		if car_skel: car_skel.visible = false
 		player.global_position = car.global_position + Vector3(0, 0.9, -2.5)
 		player.visible = true; player.process_mode = Node.PROCESS_MODE_INHERIT
 		player.collision_layer = 1; player.collision_mask = 1
@@ -284,8 +283,7 @@ func _car_toggle() -> bool:
 		return true
 	if car_near and not disable_movement:
 		in_car = true
-		if car_skel: car_skel.visible = true
-		model.visible = false
+		AnimUtil.play(model, "sit", 0.2)
 		player.collision_layer = 0; player.collision_mask = 0
 		cam_yaw = _yaw_of(car.global_transform.basis.x) - PI / 2
 		return true
@@ -354,7 +352,7 @@ func _hit_fish(fi):
 	if fi["health"] <= 0 and not fi["dead"]:
 		fi["dead"] = true
 		AnimUtil.play(fi["model"], "death", 0.1)
-		await get_tree().create_timer(5.0).timeout
+		await get_tree().create_timer(5.0, false).timeout
 		if fi["thief"]: thieves += 1
 		if is_instance_valid(fi["body"]): fi["body"].queue_free()
 
@@ -528,7 +526,8 @@ func _drive(dt):
 	car.velocity.x = fwd.x * car_v; car.velocity.z = fwd.z * car_v
 	car.velocity.y = 0.0 if car.is_on_floor() else car.velocity.y - GRAVITY * dt
 	car.move_and_slide()
-	player.global_position = car.global_position + Vector3(0, 0.9, 0)
+	player.global_position = car.global_position + Vector3(0, 0.75, 0)
+	player.rotation.y = car.rotation.y
 	cam_yaw = lerp_angle(cam_yaw, _yaw_of(fwd) - PI / 2, min(1.0, 3.0 * dt))
 
 func _camera(_dt):
@@ -563,8 +562,12 @@ func _label(parent, size, pos, sz, align) -> Label:
 	var l = Label.new(); main._style(l, size); l.position = pos; l.size = sz; l.horizontal_alignment = align
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.mouse_filter = Control.MOUSE_FILTER_IGNORE; parent.add_child(l); return l
 
-var overdue_until := 0.0
 var overdue_text := ""
+func _overdue(t: String):   # "+/- Overdue meth money" for 4 s
+	overdue_text = t
+	await get_tree().create_timer(4.0, false).timeout
+	if overdue_text == t: overdue_text = ""
+
 func _hud_tick():
 	# the widget's Tick, in order: which objective, which speech box, the counters
 	var obj := "objective1"; var speech := ""; var count := ""
@@ -574,10 +577,10 @@ func _hud_tick():
 	if f.get("IsIn_plankton", false): obj = ""
 	if f.get("HasFinished_plankton", false):
 		obj = "objective5"
-		if not once.has("plus"): once["plus"] = true; overdue_text = T.OVERDUE_PLUS; overdue_until = _secs() + 4.0
+		if not once.has("plus"): once["plus"] = true; _overdue(T.OVERDUE_PLUS)
 	if f.get("IsIn_squidward2", false) or f.get("HasFinished_squidward2", false):
 		obj = "objective6"
-		if not once.has("minus"): once["minus"] = true; overdue_text = T.OVERDUE_MINUS; overdue_until = _secs() + 4.0
+		if not once.has("minus"): once["minus"] = true; _overdue(T.OVERDUE_MINUS)
 	if f.get("IsIn_sandy1", false) or f.get("HasFinished_sandy1", false): obj = "objective7"; count = "%d/3" % thieves
 	if f.get("HasFinished_sandy1", false) and thieves >= 3: obj = "objective8"
 	if f.get("IsIn_sandy2", false) or f.get("HasFinished_sandy2", false): obj = "objective9"; count = ""
@@ -591,7 +594,7 @@ func _hud_tick():
 	if krabs_call: speech = "speech11"
 	hud_obj.text = T.OBJECTIVE.get(obj, "")
 	hud_count.text = count
-	hud_overdue.text = overdue_text if _secs() < overdue_until else ""
+	hud_overdue.text = overdue_text
 	hud_speech.text = T.SPEECH.get(speech, "")
 	hud_speech_box.visible = speech != "" and hud_speech.text != ""
 	hud_health.value = full_health / max(current_health, 1.0)   # GetPercent: Full Health / current health
@@ -617,6 +620,8 @@ var lab := {}
 var lab_move := Vector2.ZERO
 var lab_move_until := 0.0
 var lab_next_punch := 0.0
+var lab_acts := []            # [seconds, callable], run in order by _lab_tick
+func _at(t: float, c: Callable): lab_acts.append([t, c]); lab_acts.sort_custom(func(a, b): return a[0] < b[0])
 
 func _lab_setup():
 	lab = main.lab
@@ -632,11 +637,12 @@ func _lab_setup():
 		var tp = lab["LAB_TOP"].split(","); var top = Camera3D.new(); top.projection = Camera3D.PROJECTION_ORTHOGONAL
 		top.size = float(tp[2]); top.far = 800.0; add_child(top); top.global_position = Vector3(float(tp[0]), 300, float(tp[1]))
 		top.rotation_degrees = Vector3(-90, 0, 0); top.current = true; touch.visible = false
-	if lab.has("LAB_METH"): get_tree().create_timer(1.0).timeout.connect(use_meth)
+	if lab.has("LAB_METH"): _at(1.0, use_meth)
 	if lab.has("LAB_CAR"):
 		player.global_position = car.global_position + Vector3(0, 0.9, -2.5)
-		get_tree().create_timer(1.0).timeout.connect(use)
-		lab_move = Vector2(0, -1); lab_move_until = 7.0
+		_at(1.0, use)
+		_at(2.0, func(): lab_move = Vector2(0, -1); lab_move_until = 9.0)
+		_at(4.5, func(): lab_move = Vector2(0.6, -1))
 
 func _lab_story(s: String):
 	var target = s.trim_suffix("-done")
@@ -647,11 +653,11 @@ func _lab_story(s: String):
 	for i in range(upto):
 		f["HasFinished_" + STORY[i]] = true
 		_destroy_box(SCENES[STORY[i]]["box"])
-	if upto > STORY.find("sandy1"): thieves = 3
+	if upto > STORY.find("sandy2") or target == "sandy2": thieves = 3
 	if upto > STORY.find("patrick1"): crate_taken = true
 	if s == "endmenu":
 		_mr_krabs_call()
-		get_tree().create_timer(1.5).timeout.connect(use)
+		_at(1.5, use)
 		return
 	if s.ends_with("-done"): return
 	if target == "krabs2": meth_bags = max(meth_bags, 5.0)
@@ -659,10 +665,12 @@ func _lab_story(s: String):
 	for t in triggers:
 		if t["cls"] == SCENES[target]["box"]:
 			player.global_position = t["xf"].origin
-	get_tree().create_timer(1.2).timeout.connect(use)
-	if s == "plankton" or s == "patrick2": get_tree().create_timer(4.6).timeout.connect(use)
+	_at(1.2, use)
+	if s == "plankton" or s == "patrick2": _at(4.6, use)
 
 func _lab_tick():
+	while not lab_acts.is_empty() and _secs() >= lab_acts[0][0]:
+		var a = lab_acts.pop_front(); a[1].call()
 	if lab.has("LAB_PUNCH") and _secs() > 2.0 and _secs() > lab_next_punch:
 		lab_next_punch = _secs() + 1.2
 		var near = null

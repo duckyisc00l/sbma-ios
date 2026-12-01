@@ -44,7 +44,7 @@ func _init():
 			# a character playing its animation: the whole rigged model plus an AnimationPlayer looping it
 			var ch = _animated(path, anim_json, root)
 			if ch:
-				inst.add_child(ch); _own(ch, root)
+				inst.add_child(ch); ch.owner = root; _own(ch, root)   # the model's own root too, or nothing of it is saved
 				for mi in ch.find_children("*", "MeshInstance3D", true, false): _materials(mi, mats)
 				inst.visible = bool(m.get("visible", true)); inst.set_meta("skel", true); placed += 1
 				continue

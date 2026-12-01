@@ -108,15 +108,16 @@ jobs:
       - name: Lab (Linux, screenshots)
         run: |
           mkdir -p out/shots; export SHOT_DIR=$GITHUB_WORKSPACE/out/shots
-          run() { echo "### $1" >> out/lab.md; shift; env "$@" timeout -s KILL 150 xvfb-run -a -s "-screen 0 1560x720x24" ./godot --path game --rendering-driver opengl3 --resolution 1560x720 2>&1 | grep -E "SHOT|LAB|STORY|SCRIPT ERROR|ERROR: |at: " | grep -v "RID allocations\|resources still in use\|PagedAllocator\|alsa\|audio_server\|set_use_vsync" | head -30 >> out/lab.md || true; }
+          run() { echo "### $1" >> out/lab.md; shift; env "$@" timeout -s KILL 150 xvfb-run -a -s "-screen 0 1560x720x24" ./godot --path game --rendering-driver opengl3 --resolution 1560x720 2>&1 | grep -E "SHOT|LAB|story|sound missing|rep.png|fish .* hit|door:|SCRIPT ERROR|ERROR: |at: " | grep -v "RID allocations\|resources still in use\|PagedAllocator\|alsa\|audio_server\|set_use_vsync" | head -30 >> out/lab.md || true; }
           run menu LAB_SHOTS="5:menu"
           run credits LAB_PAGE=credits LAB_SHOTS="4:credits"
+          run rep LAB_PAGE=rep LAB_SHOTS="4:rep"
           run start LAB_AUTOSTART=1 LAB_SHOTS="5:start,6.5:start-walk" LAB_MOVE="0,-1,6"
           run top LAB_AUTOSTART=1 LAB_TOP="20,0,330" LAB_SHOTS="4:top-all"
           run top-krusty LAB_AUTOSTART=1 LAB_TOP="172,-4,40" LAB_SHOTS="4:top-krusty"
           if [ "${{ inputs.lab }}" = all ]; then
           run krabs1 LAB_AUTOSTART=1 LAB_STORY=krabs1 LAB_SHOTS="4:krabs1-talk,6:krabs1-after"
-          run bags LAB_AUTOSTART=1 LAB_AT="32.5,2.2,-7.5,0" LAB_STORY=krabs1-done LAB_SHOTS="4:bag-before,6:bag-after"
+          run bags LAB_AUTOSTART=1 LAB_AT="32.5,2.3,-11.5,90" LAB_MOVE="0,-1,1.2" LAB_STORY=krabs1-done LAB_SHOTS="4:bag-before,6:bag-after"
           run krabs2 LAB_AUTOSTART=1 LAB_STORY=krabs2 LAB_BAGS=5 LAB_SHOTS="4:krabs2-talk"
           run squidward1 LAB_AUTOSTART=1 LAB_STORY=squidward1 LAB_SHOTS="4:squidward1-talk"
           run plankton LAB_AUTOSTART=1 LAB_STORY=plankton LAB_SHOTS="4:plankton-talk,6:plankton-after"

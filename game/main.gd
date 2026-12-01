@@ -28,7 +28,7 @@ func glog(m: String):
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	glog("SBMA starting: %s %s %s" % [OS.get_name(), RenderingServer.get_current_rendering_method(), DisplayServer.screen_get_size()])
-	for k in ["LAB_AUTOSTART", "LAB_AT", "LAB_SHOTS", "LAB_PAGE", "LAB_STORY", "LAB_BAGS", "LAB_ENDING", "LAB_MOVE", "LAB_TOP", "LAB_PUNCH", "LAB_METH", "LAB_CAR", "LAB_LOOK"]:
+	for k in ["LAB_AUTOSTART", "LAB_AT", "LAB_SHOTS", "LAB_PAGE", "LAB_STORY", "LAB_BAGS", "LAB_ENDING", "LAB_MOVE", "LAB_TOP", "LAB_PUNCH", "LAB_METH", "LAB_CAR", "LAB_LOOK", "LAB_ACT"]:
 		if OS.get_environment(k) != "": lab[k] = OS.get_environment(k)
 	for a in OS.get_cmdline_user_args() + OS.get_cmdline_args():   # iOS launch arguments: -LAB_AUTOSTART=1
 		var kv = a.trim_prefix("-").split("=", true, 1)
@@ -50,6 +50,10 @@ func _ready():
 	if lab.has("LAB_AUTOSTART"): start_game(); return
 	show_menu()
 	if lab.get("LAB_PAGE", "") == "credits": show_credits()
+	if lab.get("LAB_PAGE", "") == "rep":   # lab: the UI widget's one picture, to see what it is
+		var tr = TextureRect.new(); tr.texture = load("res://assets/tex/spongebobs_meth/Content/UI/rep.png"); tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; ui.add_child(tr)
+		glog("rep.png size %s" % tr.texture.get_size())
 
 # ---------- sounds ----------
 func _index_sounds(dir: String):
@@ -60,8 +64,10 @@ func _index_sounds(dir: String):
 	for d in DirAccess.get_directories_at(dir): _index_sounds(dir + "/" + d)
 
 # a sound by its Unreal cue or wave name ("krabs1_Cue" -> krabs1.ogg)
+const SOUND_ALIAS := {"squiddy1": "dead_squid", "squiddy2": "good_job", "planktonspeech": "plankton"}
 func snd(name: String) -> AudioStream:
 	var n = name.to_lower().trim_suffix("_cue")
+	n = SOUND_ALIAS.get(n, n)
 	var p = sounds.get(n, "")
 	if p == "":
 		for k in sounds:
@@ -141,9 +147,6 @@ func show_menu():
 	if root: camera_at(level_json("main_menu"), "CameraActor_1", root)
 	play_music("drunken_sailor")
 	var p = _page()
-	var title = Label.new(); title.text = T.TITLE; _style(title, 84, title_font, T.TITLE_COLOUR)
-	title.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP); title.offset_left = -700; title.offset_right = 700; title.offset_top = 40; title.offset_bottom = 170
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; p.add_child(title)
 	var box = _column(p, 260)
 	_button(box, T.PLAY, start_game)
 	_button(box, T.CREDITS, show_credits)
@@ -152,16 +155,14 @@ func show_menu():
 
 func show_credits():
 	var p = _page(0.75)
-	var l = Label.new(); l.text = T.CREDITS_TEXT; _style(l, 30)
-	l.set_anchors_and_offsets_preset(Control.PRESET_CENTER); l.offset_left = -560; l.offset_right = 560; l.offset_top = -260; l.offset_bottom = 40
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; p.add_child(l)
-	var row = HBoxContainer.new(); row.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	row.offset_left = -560; row.offset_right = 560; row.offset_top = 60; row.offset_bottom = 140
-	row.alignment = BoxContainer.ALIGNMENT_CENTER; row.add_theme_constant_override("separation", 30); p.add_child(row)
-	for link in T.CREDIT_LINKS:   # the original's channel buttons open the creators' YouTube pages
-		var url = link[1]
-		_button(row, link[0], func(): OS.shell_open(url), 30)
+	var box = _column(p, 150)
+	for link in T.CREDIT_LINKS:   # the original's name buttons open the voice actors' YouTube channels
+		var url = link[2]
+		var row = HBoxContainer.new(); row.alignment = BoxContainer.ALIGNMENT_CENTER; row.add_theme_constant_override("separation", 20)
+		box.add_child(row)
+		_button(row, link[0], func(): OS.shell_open(url), 32)
+		var l = Label.new(); l.text = link[1]; _style(l, 30); row.add_child(l)
+	box.offset_left = -560; box.offset_right = 560
 	var back = _row(p); _button(back, T.BACK, show_menu)
 
 func start_game():

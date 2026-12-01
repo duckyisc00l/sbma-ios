@@ -685,11 +685,16 @@ func _lab_story(s: String):
 	if s == "endmenu": idx = STORY.size()
 	if idx < 0: return
 	var upto = idx + (1 if s.ends_with("-done") else 0)
+	# play the earlier talks through (in and out of each), so the UI widget's Tick walks its states as in play
 	for i in range(upto):
-		f["HasFinished_" + STORY[i]] = true
+		if STORY[i] == "sandy2": thieves = 3
+		if STORY[i] == "patrick2": crate_taken = true
+		f["IsIn_" + STORY[i]] = true; _hud_tick()
+		f["IsIn_" + STORY[i]] = false; f["HasFinished_" + STORY[i]] = true; _hud_tick()
 		_destroy_box(SCENES[STORY[i]]["box"])
 	if upto > STORY.find("sandy2") or target == "sandy2": thieves = 3
 	if upto > STORY.find("patrick1"): crate_taken = true
+	_hud_tick()
 	if s == "endmenu":
 		_mr_krabs_call()
 		_at(1.5, use)

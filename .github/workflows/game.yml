@@ -125,7 +125,7 @@ jobs:
           run krabs2 LAB_AUTOSTART=1 LAB_STORY=krabs2 LAB_BAGS=5 LAB_SHOTS="4:krabs2-talk"
           run squidward1 LAB_AUTOSTART=1 LAB_STORY=squidward1 LAB_SHOTS="4:squidward1-talk"
           run plankton LAB_AUTOSTART=1 LAB_STORY=plankton LAB_SHOTS="4:plankton-talk,6:plankton-after"
-          run squidward2 LAB_AUTOSTART=1 LAB_STORY=squidward2 LAB_SHOTS="4:squidward2-talk"
+          run squidward2 LAB_AUTOSTART=1 LAB_STORY=squidward2 LAB_SHOTS="8:squidward2-talk"
           run thieves LAB_AUTOSTART=1 LAB_STORY=sandy1-done LAB_AT="10.5,2.4,-65.5,200" LAB_PUNCH=1 LAB_SHOTS="4:thieves,30:thieves-punched"
           run sandy1 LAB_AUTOSTART=1 LAB_STORY=sandy1 LAB_SHOTS="4:sandy1-talk"
           run sandy2 LAB_AUTOSTART=1 LAB_STORY=sandy2 LAB_SHOTS="4:sandy2-talk"

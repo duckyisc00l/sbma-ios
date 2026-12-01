@@ -31,8 +31,11 @@ jobs:
           sudo apt-get install -y -q unrar > /dev/null 2>&1 || true
           unzip -qo work/*.rar -d x 2>/dev/null || unrar x -o+ -inul work/*.rar x/ || 7z x -y -ox work/*.rar > /dev/null
           P=$(dirname "$(find x -name '*.pak' | head -1)"); echo "PAKS=$GITHUB_WORKSPACE/$P" >> $GITHUB_ENV; echo "paks: $P" | tee out/extract.md
-          curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/trumank/repak/releases/latest \
-            | python3 -c "import json,sys;r=json.load(sys.stdin);print([a['browser_download_url'] for a in r['assets'] if 'x86_64-unknown-linux' in a['name']][0])" | xargs curl -sSL -o repak.txz
+          for t in 1 2 3; do   # repak (pak unpacker): newest Linux build, retried; gh as the fallback
+            curl -sSLf -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/trumank/repak/releases/latest \
+              | python3 -c "import json,sys;r=json.load(sys.stdin);print([a['browser_download_url'] for a in r['assets'] if 'x86_64-unknown-linux' in a['name']][0])" | xargs curl -sSLf -o repak.txz \
+              || gh release download -R trumank/repak -p '*x86_64-unknown-linux-gnu.tar.xz' -O repak.txz --clobber
+            tar -tf repak.txz > /dev/null 2>&1 && break; sleep 10; done
           tar -xf repak.txz; R=$(find . -maxdepth 3 -type f -name repak | head -1); chmod +x "$R"
           "$R" unpack "$(find x -name '*.pak' | head -1)" -o unpacked > /dev/null
           echo "UNPACKED=$GITHUB_WORKSPACE/$(ls -d unpacked/*/Content | grep -v "/Engine/" | head -1)" >> $GITHUB_ENV

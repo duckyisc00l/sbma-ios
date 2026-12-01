@@ -1,0 +1,8 @@
+build/
+*.ipa
+Payload/
+game/.godot/
+game/assets/
+game/level.json
+game/level.tscn
+game/icon.png

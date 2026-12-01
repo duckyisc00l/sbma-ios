@@ -1,0 +1,27 @@
+# OpenChess (web route): puzzles (hint, solution), then a game against a bot. Web text is found by point lookups.
+# The puzzle board stays empty in the app: its puzzles come from IndexedDB ("JS promise error: Unable to open cursor").
+shot 0-home
+expect Play a bot
+tapon Solve puzzles
+wait 6
+shot 1-puzzle
+expect White to move
+tapon Home
+wait 3
+tapon Play a bot
+wait 5
+shot 2-bots
+expect Beginners
+# the big green Play button under the bot list
+tap 42% 82%
+wait 6
+shot 3-game
+ui game
+# e2-e4: the board fills the width, rank 2 at 50% down, rank 4 at 38% (e file at 56% across); the bot answers
+tap 56% 50%
+wait 1
+shot 4-e2-picked
+tap 56% 38%
+wait 6
+shot 5-e4
+expect Undo

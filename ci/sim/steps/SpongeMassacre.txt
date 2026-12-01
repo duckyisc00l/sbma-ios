@@ -1,0 +1,31 @@
+# Sponge Massacre by touch only: menu Start -> Story Continue -> Controls Start -> in game: walk, look, torch, shoot.
+# Landscape app drawn turned on the portrait screen (AXe 1.6.0, raw portrait %):
+#   screen x% = game y%, screen y% = 100 - game x%   (if the first shot shows the other turn, mirror these)
+shot a0-launch
+tap 50% 50%
+wait 2
+shot a1-menu
+hold 37% 50% 0.3
+wait 3
+shot b-story
+hold 87% 37.5% 0.3
+wait 3
+shot c-controls
+hold 87% 50% 0.3
+wait 25
+shot d-game
+hold 72% 85.7% 3.0
+wait 1
+shot e-walked
+swipe 40% 30% 40% 15%
+wait 1
+shot f-looked
+hold 56% 12.4% 0.3
+wait 1
+shot g-torch
+hold 80% 13% 0.3
+wait 1
+shot h-shot
+hold 72% 85.7% 4.0
+wait 2
+shot i-walked2

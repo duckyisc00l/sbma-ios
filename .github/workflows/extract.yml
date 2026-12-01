@@ -1,0 +1,115 @@
+name: extract
+# Skill step X2-X4 for Sponge Massacre (UE 4.26, PC): unpack the pak from the private `data` release,
+# decompile every game blueprint (KismetKompiler), export the levels and models (CUE4Parse + UE Viewer),
+# rebuild the main level in Godot and screenshot it in the Linux lab. Reports to branch r-extract
+# (text + screenshots only); the Godot project stays a private run artifact.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: extract
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  UEVER: "4.25"
+  EGAME: GAME_UE4_25
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Game data (from the data release; the first time, downloaded from itch.io and kept there)
+        run: |
+          mkdir -p work out x
+          if ! gh release download data -R ${{ github.repository }} -D work 2>/dev/null; then
+            python3 ci/itch/fetch.py https://primal-games.itch.io/spongebobs-meth-addiction itch > /dev/null
+            f=$(ls itch/files/* | head -1); mv "$f" work/
+            gh release create data work/* -R ${{ github.repository }} --notes "Original Windows build (private, for the conversion only)"
+          fi
+          sudo apt-get install -y -q unrar > /dev/null 2>&1 || true
+          unzip -qo work/*.rar -d x 2>/dev/null || unrar x -o+ -inul work/*.rar x/ || 7z x -y -ox work/*.rar > /dev/null
+          P=$(dirname "$(find x -name '*.pak' | head -1)"); echo "PAKS=$GITHUB_WORKSPACE/$P" >> $GITHUB_ENV; echo "paks: $P" | tee out/extract.md
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/trumank/repak/releases/latest \
+            | python3 -c "import json,sys;r=json.load(sys.stdin);print([a['browser_download_url'] for a in r['assets'] if 'x86_64-unknown-linux' in a['name']][0])" | xargs curl -sSL -o repak.txz
+          tar -xf repak.txz; R=$(find . -maxdepth 3 -type f -name repak | head -1); chmod +x "$R"
+          "$R" unpack "$(find x -name '*.pak' | head -1)" -o unpacked > /dev/null
+          echo "UNPACKED=$GITHUB_WORKSPACE/$(ls -d unpacked/*/Content | grep -v "/Engine/" | head -1)" >> $GITHUB_ENV
+          ls -d unpacked/* | tee -a out/extract.md
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+      - name: Blueprints -> readable code (X3, KismetKompiler)
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --recurse-submodules https://github.com/tge-was-taken/KismetKompiler kk
+          dotnet build -c Release kk/src/KismetKompiler/KismetKompiler.csproj -o kkbin > out/kk-build.log 2>&1; echo "kk build exit $?" | tee -a out/extract.md
+          K=$(ls kkbin/KismetKompiler kkbin/KismetKompiler.dll 2>/dev/null | head -1)
+          run() { case "$K" in *.dll) dotnet "$K" "$@";; *) "$K" "$@";; esac; }
+          grep -l -a -r ExecuteUbergraph "$UNPACKED" --include='*.uasset' --include='*.umap' | sort > bps.txt
+          mkdir -p out/bp; ok=0; : > out/kk-run.log
+          while read f; do rel=${f#$UNPACKED/}; o="out/bp/${rel%.*}.kms"; mkdir -p "$(dirname "$o")"
+            if run decompile -i "$f" -v "$UEVER" -o "$o" >> out/kk-run.log 2>&1 && [ -s "$o" ]; then ok=$((ok+1)); iconv -f UTF-16 -t UTF-8 "$o" > "$o.txt" 2>/dev/null && mv "$o.txt" "$o"; else echo "FAILED $rel" >> out/extract.md; fi
+          done < bps.txt
+          echo "decompiled: $ok of $(wc -l < bps.txt)" | tee -a out/extract.md
+          # widget layouts and data (UMG text, button names) as plain strings, for rebuilding the menus
+          mkdir -p out/strings; for f in $(find "$UNPACKED" -path '*Widget*' -name '*.uasset' -o -path '*Widgets*' -name '*.uasset'); do
+            rel=${f#$UNPACKED/}; o="out/strings/${rel%.uasset}.txt"; mkdir -p "$(dirname "$o")"; { strings -n 3 "$f"; strings -n 3 "${f%.uasset}.uexp" 2>/dev/null; strings -n 3 -el "${f%.uasset}.uexp" 2>/dev/null; } | sort -u > "$o"; done
+      - name: Levels -> glTF meshes + placement JSON (X4, CUE4Parse)
+        run: |
+          git clone -q --depth 1 https://github.com/FabianFG/CUE4Parse c4p
+          echo "CUE4Parse $(git -C c4p log -1 --format='%h %ad' --date=short)" | tee -a out/extract.md
+          set -o pipefail
+          dotnet run -c Release --project ci/unreal/ue2godot -- "$PAKS" "$EGAME" export spongebobs_meth/Content 2>&1 | grep -vE "^\s*$" | tail -150 > out/ue2godot.log
+          ls export/levels | tee -a out/extract.md; echo "glb: $(find export/meshes -name '*.glb' | wc -l)" | tee -a out/extract.md
+          cat export/summary.txt >> out/extract.md
+          for l in export/levels/*.json; do python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(sys.argv[1], {k:(len(v) if isinstance(v,list) else v) for k,v in d.items()})" "$l"; done | tee -a out/extract.md
+          cp export/levels/*.json out/ 2>/dev/null || true
+          (cd export && find sounds -type f | sort) > out/sounds.txt; (cd export && find meshes -name '*.glb' | sort) > out/meshes.txt; (cd export && find tex -type f | sort) > out/tex.txt
+          [ -d export/bp ] && cp -r export/bp out/bp-pseudo
+      - name: Models CUE4Parse can't read -> UE Viewer
+        continue-on-error: true
+        run: |
+          echo "{}" > export/umodel_map.json
+          python3 -c "import json,glob;print('\n'.join(sorted({x['mesh'] for f in glob.glob('export/levels/*.json') for x in json.load(open(f))['meshes']})))" > meshes.txt
+          n=0; while read m; do [ -f "export/meshes/$m" ] || n=$((n+1)); done < meshes.txt
+          echo "meshes CUE4Parse couldn't export: $n" | tee -a out/extract.md; [ "$n" = 0 ] && exit 0
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -qq libsdl2-dev zlib1g-dev libpng-dev > /dev/null 2>&1
+          git clone -q --depth 1 https://github.com/gildor2/UEViewer uev && (cd uev && ./build.sh > ../out/umodel-build.log 2>&1)
+          echo "{" > export/umodel_map.json; miss=0; got=0
+          while read m; do
+            [ -f "export/meshes/$m" ] && continue; miss=$((miss+1))
+            pkg="${m%.glb}"; game="/Game/${pkg#*/Content/}"
+            ./uev/umodel -path="$PAKS" -game=ue4.26 -export -gltf -out="$GITHUB_WORKSPACE/export/um" "$game" >> out/umodel.log 2>&1 || true
+            f=$(find export/um -ipath "*${game#/}.gltf" | head -1)
+            [ -n "$f" ] && { echo "\"$m\": \"${f#export/}\"," >> export/umodel_map.json; got=$((got+1)); }
+          done < meshes.txt
+          echo '"": ""}' >> export/umodel_map.json; echo "meshes missing from CUE4Parse: $miss, recovered by UE Viewer: $got" | tee -a out/extract.md
+      - name: Godot (newest stable)
+        run: |
+          tag=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/godotengine/godot-builds/releases/latest | python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'])")
+          echo "Godot $tag" | tee -a out/extract.md
+          curl -sSLf -o g.zip "https://github.com/godotengine/godot-builds/releases/download/$tag/Godot_v${tag}_linux.x86_64.zip" && unzip -q g.zip && mv Godot_v*_linux.x86_64 godot && chmod +x godot
+      - name: Rebuild each level in Godot, screenshot it (lab)
+        continue-on-error: true
+        run: |
+          P=proj; mkdir -p $P; cp ci/unreal/godot/* $P/; cp -R export/meshes $P/meshes; [ -d export/um ] && cp -R export/um $P/um; [ -d export/tex ] && cp -R export/tex $P/tex; cp export/umodel_map.json $P/ 2>/dev/null || echo '{}' > $P/umodel_map.json
+          ./godot --headless --path $P --import > out/import.log 2>&1 || true
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -qq xvfb > /dev/null
+          for L in ThirdPersonExampleMap main_menu; do J=$(ls export/levels/*.json | grep -i "/$L" | head -1); [ -n "$J" ] || continue
+            echo "## level $L" | tee -a out/extract.md
+            ./godot --headless --path $P --script res://build_level.gd -- "$GITHUB_WORKSPACE/$J" 2>&1 | grep -E "LEVEL BUILT|missing|ERROR" | sort | uniq -c | sort -rn | head -25 | tee -a out/extract.md
+            printf '\n[autoload]\nShot="*res://shot.gd"\n' >> $P/project.godot
+            SHOT=$GITHUB_WORKSPACE/out/level-$L.png timeout 180 xvfb-run -a -s "-screen 0 1280x720x24" ./godot --path $P --rendering-driver opengl3 2>&1 | grep -E "SHOT|ERROR|LEVEL BOUNDS" | head -8 | tee -a out/extract.md || true
+            sed -i '/^\[autoload\]/,$d' $P/project.godot
+            [ -f $P/level.tscn ] && cp $P/level.tscn "$P/level-$L.tscn"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: godot-project, path: proj, retention-days: 14 }
+      - name: Publish report to r-extract
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp -r out/. /tmp/r/; for f in /tmp/r/*.log; do tail -300 "$f" > "$f.t" && mv "$f.t" "$f"; done
+          cd /tmp/r && git init -q -b r-extract && git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git add -A && git commit -qm "extract ${{ github.run_number }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r-extract

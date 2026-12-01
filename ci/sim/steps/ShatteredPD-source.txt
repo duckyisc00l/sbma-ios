@@ -1,0 +1,14 @@
+# Shattered Pixel Dungeon built from source: title screen with a controller dialog (Okay at 60%), then into a new game
+shot 0-title
+tap 50% 60%
+wait 3
+shot 1-menu
+tap 50% 92%
+wait 4
+shot 2-tap-bottom
+tap 50% 75%
+wait 4
+shot 3-tap-75
+tap 50% 55%
+wait 4
+shot 4-tap-55

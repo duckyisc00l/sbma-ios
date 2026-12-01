@@ -53,7 +53,7 @@ for try in 1 2 3; do
   echo "launch refused (try $try)" | tee -a "$OUT/sim.md"; sleep 10
   if [ "$try" = 3 ]; then   # why: SpringBoard's own log lines about this app
     echo "## simulator log about the launch" >> "$OUT/sim.md"
-    timeout 120 xcrun simctl spawn "$UDID" log show --last 3m --style compact \
+timeout 120 xcrun simctl spawn "$UDID" log show --last 3m --style compact \
       --predicate "eventMessage CONTAINS[c] '$BID' OR eventMessage CONTAINS[c] '$EXE'" 2>/dev/null | grep -viE "^Timestamp" | tail -40 >> "$OUT/sim.md"
   fi
 done
@@ -229,6 +229,12 @@ except Exception as x: print('could not read report:',x)
 P
 done
 # engines that log through Apple's system log (Godot, Unity, SDL) don't show in the console file: save that log too
+# the app's own log files (Godot's file log under user://logs, any *.txt it writes) from its data container
+C=$(xcrun simctl get_app_container "$UDID" "$BID" data 2>/dev/null)
+if [ -n "$C" ]; then
+  find "$C" \( -name '*.log' -o -name '*.txt' \) -size -2M 2>/dev/null | while read f; do cp "$f" "$OUT/app-$(basename "$f")"; done
+  ls "$OUT"/app-* >> "$OUT/sim.md" 2>/dev/null
+fi
 timeout 120 xcrun simctl spawn "$UDID" log show --start "$(date -r "$before" '+%Y-%m-%d %H:%M:%S')" --style compact \
   --predicate "process == '$EXE'" 2>/dev/null | grep -viE '^Timestamp|restoration' | head -20000 > "$OUT/sim-applog.log"   # from the start: the first errors matter most
 # the first distinct errors say more than the last ones, which often just repeat; the same error with

@@ -36,7 +36,7 @@ platform="iOS"
 runnable=true
 custom_features=""
 export_filter="all_resources"
-include_filter=""
+include_filter="*.json, *.txt"
 exclude_filter="*.dll, *.dylib, *.so, *.exe"
 export_path=""
 

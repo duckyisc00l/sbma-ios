@@ -1,0 +1,222 @@
+name: game
+# Spongebob's Meth Addiction for iPhone (skill steps X4/X5, L, S): extract the original's assets from the private
+# `data` release, build the Godot levels (main level, menu scene, the three ending scenes), run the Linux lab
+# (screenshots of menus, level, story scenes, endings), then on a Mac export the iPhone app, build the unsigned
+# IPA, run it in the iPhone Simulator and attach the IPA to a release.
+on:
+  workflow_dispatch:
+    inputs:
+      ipa: { description: "build the IPA too (yes/no)", default: "yes" }
+      lab: { description: "lab runs: all / probe", default: "all" }
+permissions:
+  contents: write
+concurrency:
+  group: game
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+  EGAME: GAME_UE4_25
+  CONTENT: spongebobs_meth/Content
+  MAIN_MAP: ThirdPersonExampleMap_2021-11-22-19-44-09_2021-11-26-21-01-24
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    outputs:
+      godot: ${{ steps.godot.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Game data
+        run: |
+          mkdir -p work out x; gh release download data -R ${{ github.repository }} -D work
+          sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q unrar xvfb > /dev/null 2>&1 || true
+          unrar x -o+ -inul work/*.rar x/ || 7z x -y -ox work/*.rar > /dev/null
+          rm -rf work
+          P=$(dirname "$(find x -name '*.pak' | head -1)"); echo "PAKS=$GITHUB_WORKSPACE/$P" >> $GITHUB_ENV
+          for t in 1 2 3; do   # repak (pak unpacker): newest Linux build, retried; gh as the fallback
+            curl -sSLf -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/trumank/repak/releases/latest \
+              | python3 -c "import json,sys;r=json.load(sys.stdin);print([a['browser_download_url'] for a in r['assets'] if 'x86_64-unknown-linux' in a['name']][0])" | xargs curl -sSLf -o repak.txz \
+              || gh release download -R trumank/repak -p '*x86_64-unknown-linux-gnu.tar.xz' -O repak.txz --clobber
+            tar -tf repak.txz > /dev/null 2>&1 && break; sleep 10; done
+          tar -xf repak.txz; R=$(find . -maxdepth 3 -type f -name repak | head -1); chmod +x "$R"
+          "$R" unpack "$(find x -name '*.pak' | head -1)" -o unpacked > /dev/null
+          # the widgets' texts (speech boxes, objectives, menus) as plain strings
+          mkdir -p out/ui; for f in $(find unpacked -path "*$CONTENT/UI/*.uasset"); do
+            b=$(basename "${f%.uasset}"); { strings -n 2 "$f"; strings -n 2 "${f%.uasset}.uexp"; strings -n 2 -el "${f%.uasset}.uexp"; } > "out/ui/$b.txt" 2>/dev/null; done
+          ls out/ui
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+      - name: Assets (CUE4Parse)
+        run: |
+          git clone -q --depth 1 https://github.com/FabianFG/CUE4Parse c4p
+          set -o pipefail
+          dotnet run -c Release --project ci/unreal/ue2godot -- "$PAKS" "$EGAME" export $CONTENT 2>&1 | grep -vE "^\s*$" | tail -80 > out/ue2godot.log || { cat out/ue2godot.log | tail -40; exit 1; }
+          grep -E "sounds exported|meshes exported|textures exported|animations exported|anim |class defaults|BSP|lightmaps|bp parts" out/ue2godot.log | head -60 | tee out/assets.md
+          A=game/assets; mkdir -p $A/fonts game/levels
+          mv export/meshes $A/meshes; mv export/tex $A/tex; mv export/sounds $A/sounds; mv export/anims $A/anims 2>/dev/null || mkdir -p $A/anims
+          (cd $A && find anims -name '*.json' | sort) > out/anims.txt; (cd $A && find sounds -type f | sort) > out/sounds.txt
+          (cd $A && find meshes -name '*.glb' | sort) > out/meshes.txt
+          cp export/cdo.json out/cdo.json; cp export/cdo.json game/levels/cdo.json
+          cp "export/levels/$MAIN_MAP.json" game/levels/main.json
+          for l in main_menu ending_1 ending_2 ending_3; do cp export/levels/$l.json game/levels/$l.json; done
+          cp game/levels/*.json out/
+          for f in $(find unpacked -path "*$CONTENT/*" \( -name '*.ufont' -o -name '*.ttf' -o -name '*.otf' \)); do n=$(basename "$f"); cp "$f" "$A/fonts/${n%.ufont}$( [ "${n##*.}" = ufont ] && echo .ttf)"; done
+          ls $A/fonts | tee -a out/assets.md
+          python3 -m pip install -q --break-system-packages pillow 2>/dev/null || python3 -m pip install -q pillow
+          python3 - <<'PY'
+          # app icon: opaque 1024, from the game's own art (the menu's SpongeBob picture if there is one)
+          from PIL import Image
+          import glob, os
+          c = [f for f in glob.glob('game/assets/tex/**/*.png', recursive=True) if '/UI/' in f and os.path.getsize(f) > 50000]
+          c.sort(key=os.path.getsize, reverse=True)
+          im = Image.open(c[0]).convert('RGB') if c else Image.new('RGB', (1024, 1024), (240, 220, 60))
+          w, h = im.size; s = min(w, h); im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((1024, 1024), Image.LANCZOS)
+          im.save('game/icon.png'); print('icon from', c[:1])
+          PY
+          (cd game/assets/tex && find . -path '*UI*' -name '*.png' | sort) > out/ui-textures.txt
+          rm -rf unpacked x c4p export
+          du -sh game/assets/* | tee -a out/assets.md
+      - name: Godot (newest stable)
+        id: godot
+        run: |
+          tag=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/godotengine/godot-builds/releases/latest | python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'])")
+          echo "tag=$tag" >> $GITHUB_OUTPUT; echo "Godot $tag" | tee -a out/assets.md
+          curl -sSLf -o g.zip "https://github.com/godotengine/godot-builds/releases/download/$tag/Godot_v${tag}_linux.x86_64.zip" && unzip -q g.zip && mv Godot_v*_linux.x86_64 godot && chmod +x godot && rm g.zip
+      - name: Import, build the levels
+        run: |
+          ./godot --headless --path game --import > out/import.log 2>&1 || true
+          grep -E "ERROR|SCRIPT ERROR|Parse Error" out/import.log | sort | uniq -c | sort -rn | head -20 | tee out/lab.md
+          # lightmaps hold encoded data, not colours: import them lossless, without mipmaps or sRGB/3D compression
+          python3 - <<'PY2' | tee -a out/lab.md
+          import glob, re
+          n = 0
+          for f in glob.glob('game/assets/tex/**/*_BuiltData/*.png.import', recursive=True):
+              t = open(f).read()
+              for k, v in [('compress/mode', '0'), ('mipmaps/generate', 'false'), ('detect_3d/compress_to', '0'), ('compress/high_quality', 'false')]:
+                  t = re.sub(rf'^{re.escape(k)}=.*$', f'{k}={v}', t, flags=re.M) if re.search(rf'^{re.escape(k)}=', t, re.M) else t.replace('[params]', f'[params]\n{k}={v}', 1)
+              open(f, 'w').write(t); n += 1
+          print('lightmap textures set to lossless:', n)
+          PY2
+          ./godot --headless --path game --import > out/import-lm.log 2>&1 || true
+          for l in main main_menu ending_1 ending_2 ending_3; do
+            echo "## $l" | tee -a out/lab.md
+            ./godot --headless --path game --script res://tools/build_level.gd -- res://levels/$l.json res://levels/$l.tscn 2>&1 | grep -E "LEVEL BUILT|MATERIALS|LIGHTMAPS|ANIMATIONS|BSP|missing|SCRIPT|Parse" | head -14 | tee -a out/lab.md
+          done
+          ./godot --headless --path game --import > out/import2.log 2>&1 || true
+          grep -E "SCRIPT ERROR|Parse Error" out/import2.log | head | tee -a out/lab.md
+          ls -la game/levels | tee -a out/lab.md
+      - name: Lab (Linux, screenshots)
+        run: |
+          mkdir -p out/shots; export SHOT_DIR=$GITHUB_WORKSPACE/out/shots
+          run() { echo "### $1" >> out/lab.md; shift; env "$@" timeout -s KILL 150 xvfb-run -a -s "-screen 0 1560x720x24" ./godot --path game --rendering-driver opengl3 --resolution 1560x720 2>&1 | grep -E "SHOT|LAB|STORY|SCRIPT ERROR|ERROR: |at: " | grep -v "RID allocations\|resources still in use\|PagedAllocator\|alsa\|audio_server\|set_use_vsync" | head -30 >> out/lab.md || true; }
+          run menu LAB_SHOTS="5:menu"
+          run credits LAB_PAGE=credits LAB_SHOTS="4:credits"
+          run start LAB_AUTOSTART=1 LAB_SHOTS="5:start,6.5:start-walk" LAB_MOVE="0,-1,6"
+          run top LAB_AUTOSTART=1 LAB_TOP="20,0,330" LAB_SHOTS="4:top-all"
+          run top-krusty LAB_AUTOSTART=1 LAB_TOP="172,-4,40" LAB_SHOTS="4:top-krusty"
+          if [ "${{ inputs.lab }}" = all ]; then
+          run krabs1 LAB_AUTOSTART=1 LAB_STORY=krabs1 LAB_SHOTS="4:krabs1-talk,6:krabs1-after"
+          run bags LAB_AUTOSTART=1 LAB_AT="32.5,2.2,-7.5,0" LAB_STORY=krabs1-done LAB_SHOTS="4:bag-before,6:bag-after"
+          run krabs2 LAB_AUTOSTART=1 LAB_STORY=krabs2 LAB_BAGS=5 LAB_SHOTS="4:krabs2-talk"
+          run squidward1 LAB_AUTOSTART=1 LAB_STORY=squidward1 LAB_SHOTS="4:squidward1-talk"
+          run plankton LAB_AUTOSTART=1 LAB_STORY=plankton LAB_SHOTS="4:plankton-talk,6:plankton-after"
+          run squidward2 LAB_AUTOSTART=1 LAB_STORY=squidward2 LAB_SHOTS="4:squidward2-talk"
+          run thieves LAB_AUTOSTART=1 LAB_STORY=sandy1-done LAB_AT="10.5,2.4,-65.5,200" LAB_PUNCH=1 LAB_SHOTS="4:thieves,8:thieves-punched"
+          run sandy1 LAB_AUTOSTART=1 LAB_STORY=sandy1 LAB_SHOTS="4:sandy1-talk"
+          run sandy2 LAB_AUTOSTART=1 LAB_STORY=sandy2 LAB_SHOTS="4:sandy2-talk"
+          run patrick1 LAB_AUTOSTART=1 LAB_STORY=patrick1 LAB_SHOTS="4:patrick1-talk"
+          run patrick2 LAB_AUTOSTART=1 LAB_STORY=patrick2 LAB_SHOTS="4:patrick2-talk,11:krabs-call"
+          run endmenu LAB_AUTOSTART=1 LAB_STORY=endmenu LAB_SHOTS="4:ending-choice"
+          run meth LAB_AUTOSTART=1 LAB_BAGS=2 LAB_METH=1 LAB_SHOTS="4:meth-before,5.5:meth-on"
+          run car LAB_AUTOSTART=1 LAB_CAR=1 LAB_SHOTS="4:car-in,7:car-drive"
+          run fish LAB_AUTOSTART=1 LAB_AT="36,2.4,4,90" LAB_SHOTS="4:fish-a,6:fish-b"
+          run ending1 LAB_ENDING=1 LAB_SHOTS="3:ending1-a,9:ending1-b,15:ending1-c"
+          run ending2 LAB_ENDING=2 LAB_SHOTS="3:ending2-a,9:ending2-b,15:ending2-c"
+          run ending3 LAB_ENDING=3 LAB_SHOTS="3:ending3-a,9:ending3-b,15:ending3-c"
+          fi
+          ls out/shots | tee -a out/lab.md
+      - name: Project for the Mac (only what the game uses, no import cache)
+        run: |
+          python3 - <<'PY2' | tee -a out/lab.md
+          import os, re, glob
+          keep = set()
+          for f in glob.glob('game/levels/*.tscn') + glob.glob('game/*.gd'):
+              keep |= set(re.findall(r'res://(assets/[^"]+)', open(f, errors='replace').read()))
+          # the game loads characters, animations and sounds by folder at run time: keep those whole
+          for d in ['assets/anims', 'assets/sounds', 'assets/fonts']:
+              for root, _, fs in os.walk('game/' + d):
+                  for f in fs: keep.add(os.path.join(root, f)[len('game/'):].removesuffix('.import'))
+          for f in open('game/keep.txt').read().split():
+              for x in glob.glob('game/' + f, recursive=True): keep.add(x[len('game/'):].removesuffix('.import'))
+          removed = 0; size = 0
+          for top in ['game/assets/meshes', 'game/assets/tex']:
+              for d, _, fs in os.walk(top):
+                  for f in fs:
+                      rel = os.path.join(d, f)[len('game/'):]
+                      base = rel[:-len('.import')] if rel.endswith('.import') else rel
+                      if base not in keep:
+                          size += os.path.getsize(os.path.join('game', rel)); os.remove(os.path.join('game', rel)); removed += 1
+          print(f'trimmed {removed} unused files ({size // 1048576} MB); kept {len(keep)} referenced assets')
+          PY2
+          du -sh game/assets/* game/levels | tee -a out/lab.md
+          rm -rf game/.godot
+          tar -czf project.tgz game
+          ls -la project.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: project, path: project.tgz, retention-days: 7 }
+      - name: Publish lab report to r-lab
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp -r out/. /tmp/r/; for f in /tmp/r/*.log; do tail -200 "$f" > "$f.t" && mv "$f.t" "$f"; done
+          cd /tmp/r && git init -q -b r-lab && git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git add -A && git commit -qm "lab ${{ github.run_number }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r-lab
+  ipa:
+    needs: build
+    if: inputs.ipa == 'yes'
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      TAG: ${{ needs.build.outputs.godot }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: project }
+      - name: Godot + iOS templates, export the Xcode project
+        run: |
+          mkdir -p out export; tar -xzf project.tgz; rm project.tgz
+          base=https://github.com/godotengine/godot-builds/releases/download/$TAG
+          curl -sSLf -o g.zip "$base/Godot_v${TAG}_macos.universal.zip" && unzip -q g.zip
+          curl -sSLf -o t.tpz "$base/Godot_v${TAG}_export_templates.tpz" && unzip -q t.tpz -d tpz
+          v=${TAG%-stable}; d="$HOME/Library/Application Support/Godot/export_templates/$v.stable"; mkdir -p "$d"; cp -R tpz/templates/. "$d/"; rm -rf tpz t.tpz g.zip
+          G=$PWD/Godot.app/Contents/MacOS/Godot
+          python3 -m pip install -q --break-system-packages pillow 2>/dev/null || python3 -m pip install -q pillow || true
+          python3 ci/godot/preset.py game 4 com.duckyisc00l.sbmethaddiction "SB Meth Addiction" | tee -a out/ipa.md
+          "$G" --headless --path game --import > out/import.log 2>&1 || true
+          "$G" --headless --path game --export-release "iOS" "$PWD/export/SBMethAddiction.ipa" > out/export.log 2>&1; echo "export exit $?" | tee -a out/ipa.md
+          grep -E "ERROR" out/export.log | head -10 | tee -a out/ipa.md; ls export | tee -a out/ipa.md
+      - name: xcodebuild (unsigned) -> IPA
+        run: |
+          proj=$(find export -maxdepth 2 -name '*.xcodeproj' | head -1); echo "xcodeproj: $proj" | tee -a out/ipa.md; [ -n "$proj" ] || exit 1
+          xcodebuild -version | head -1 | tee -a out/ipa.md
+          set +e
+          xcodebuild -project "$proj" -scheme "$(basename "$proj" .xcodeproj)" -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > out/xcodebuild.log 2>&1; xc=$?
+          grep -E "error:|\*\* BUILD" out/xcodebuild.log | head -20 | tee -a out/ipa.md; [ "$xc" = 0 ] || exit 1
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); mkdir -p Payload && cp -R "$app" Payload/ && zip -qry SBMethAddiction.ipa Payload && ls -la SBMethAddiction.ipa | tee -a out/ipa.md
+          [ $(stat -f %z SBMethAddiction.ipa) -gt 5000000 ] || { echo "IPA too small"; exit 1; }
+      - name: Release
+        run: |
+          tag="build-${{ github.run_number }}"
+          gh release upload "$tag" SBMethAddiction.ipa --clobber -R ${{ github.repository }} 2>/dev/null || gh release create "$tag" SBMethAddiction.ipa -R ${{ github.repository }} --notes "Unsigned IPA. Install with SideStore, LiveContainer, AltStore or Sideloadly."
+      - name: iPhone Simulator (launch, play the opening by touch, screenshots)
+        continue-on-error: true
+        run: |
+          brew install cameroncooke/axe/axe > /dev/null 2>&1 || true
+          proj=$(find export -maxdepth 2 -name '*.xcodeproj' | head -1)
+          SIM_AXE_VERSION=v1.6.0 SIM_ARCHS=x86_64 ci/sim/build-and-run.sh "$proj" "$(basename "$proj" .xcodeproj)" out/sim 40 ci/sim/steps/SBMethAddiction.txt
+      - name: Publish Simulator report to r-sim
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp -r out/. /tmp/r/ 2>/dev/null; find /tmp/r -name '*.mov' -delete; for f in $(find /tmp/r -name '*.log'); do tail -200 "$f" > "$f.t" && mv "$f.t" "$f"; done
+          cd /tmp/r && git init -q -b r-sim && git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git add -A && git commit -qm "sim ${{ github.run_number }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r-sim

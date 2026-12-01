@@ -1,31 +1,37 @@
 # Sponge Massacre by touch only: menu Start -> Story Continue -> Controls Start -> in game: walk, look, torch, shoot.
-# Landscape app drawn turned on the portrait screen (AXe 1.6.0, raw portrait %):
-#   screen x% = game y%, screen y% = 100 - game x%   (if the first shot shows the other turn, mirror these)
+# The landscape app is drawn turned on the portrait screen with the game's top at the screen's right
+# (AXe 1.6.0, raw portrait %):  screen x% = 100 - game y%,  screen y% = game x%
+# The Simulator renders Godot in software (slow): each menu tap is repeated once (the repeat lands on empty space).
 shot a0-launch
-tap 50% 50%
-wait 2
+tap 2% 98%
+wait 3
 shot a1-menu
-hold 37% 50% 0.3
-wait 3
+hold 63% 50% 0.3
+wait 4
+hold 2% 98% 0.2
 shot b-story
-hold 87% 37.5% 0.3
-wait 3
+hold 13% 62.5% 0.3
+wait 4
 shot c-controls
-hold 87% 50% 0.3
-wait 25
+hold 13% 50% 0.3
+wait 20
+shot c2-loading
+wait 60
 shot d-game
-hold 72% 85.7% 3.0
-wait 1
-shot e-walked
-swipe 40% 30% 40% 15%
-wait 1
-shot f-looked
-hold 56% 12.4% 0.3
-wait 1
-shot g-torch
-hold 80% 13% 0.3
-wait 1
-shot h-shot
-hold 72% 85.7% 4.0
+wait 30
+shot d2-game
+hold 28% 14.3% 3.0
 wait 2
+shot e-walked
+swipe 60% 70% 60% 55%
+wait 2
+shot f-looked
+hold 44% 87.6% 0.3
+wait 2
+shot g-torch
+hold 20% 87% 0.3
+wait 2
+shot h-shot
+hold 28% 14.3% 4.0
+wait 3
 shot i-walked2

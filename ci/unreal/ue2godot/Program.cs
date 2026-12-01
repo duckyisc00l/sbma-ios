@@ -52,6 +52,14 @@ var levelOut = new Dictionary<string, (List<object> placed, List<object> lights,
 
 var meshes = new Dictionary<string, UStaticMesh>(StringComparer.OrdinalIgnoreCase);
 var actorLists = new Dictionary<string, List<object>>();
+var bspByMap = new Dictionary<string, List<object>>();
+var bspMats = new Dictionary<int, object?>();
+int MatKey(FPackageIndex? mp)
+{
+    var k = mp?.Index ?? 0;
+    if (!bspMats.ContainsKey(k)) bspMats[k] = Mats(new[] { mp }, null).FirstOrDefault();
+    return k;
+}
 var skels = new Dictionary<string, CUE4Parse.UE4.Assets.Exports.SkeletalMesh.USkeletalMesh>(StringComparer.OrdinalIgnoreCase);
 var boxesByMap = new Dictionary<string, List<object>>();
 var landscapes = new List<CUE4Parse.UE4.Assets.Exports.Actor.ALandscapeProxy>();
@@ -184,6 +192,50 @@ foreach (var map in maps)
             }
         }
         actorLists[key] = acts;
+        // BSP brush geometry (walls, floors and ceilings built in the level editor): rebuild it as triangles,
+        // one list per material, in the same axes and units as the meshes
+        try
+        {
+            if (lvl.Model?.TryLoad<CUE4Parse.UE4.Objects.Engine.UModel>(out var model) == true && model.Nodes != null)
+            {
+                var groups = new Dictionary<int, (List<float> p, List<float> uv, List<float> n)>();
+                var vb = model.VertexBuffer?.Vertices;
+                int polys = 0;
+                foreach (var node in model.Nodes)
+                {
+                    if (node.NumVertices < 3 || node.iSurf < 0 || node.iSurf >= model.Surfs.Length) continue;
+                    var surf = model.Surfs[node.iSurf];
+                    if (!groups.TryGetValue(node.iSurf < 0 ? -1 : MatKey(surf.Material), out var g)) groups[MatKey(surf.Material)] = g = (new List<float>(), new List<float>(), new List<float>());
+                    var pts = new List<FVector>(); var uvs = new List<(float, float)>();
+                    var nrm = surf.vNormal >= 0 && surf.vNormal < model.Vectors.Length ? model.Vectors[surf.vNormal] : FVector.UpVector;
+                    for (var i = 0; i < node.NumVertices; i++)
+                    {
+                        var pv = model.Points[model.Verts[node.iVertPool + i].pVertex];
+                        pts.Add(pv);
+                        if (vb != null && node.iVertexIndex + i < vb.Length) { var tc = vb[node.iVertexIndex + i].TexCoord; uvs.Add((tc.X, tc.Y)); }
+                        else
+                        {
+                            var b = model.Points[surf.pBase];
+                            uvs.Add((((pv - b) | model.Vectors[surf.vTextureU]) / 128f, ((pv - b) | model.Vectors[surf.vTextureV]) / 128f));
+                        }
+                    }
+                    for (var i = 1; i + 1 < pts.Count; i++)   // triangle fan
+                        foreach (var k in new[] { 0, i, i + 1 })
+                        {
+                            var q = Gltf.SwapYZ(pts[k] * 0.01f); g.p.AddRange([q.X, q.Y, q.Z]);
+                            g.uv.AddRange([uvs[k].Item1, uvs[k].Item2]);
+                            var nn = Gltf.SwapYZ(nrm); g.n.AddRange([nn.X, nn.Y, nn.Z]);
+                        }
+                    polys++;
+                }
+                var outGroups = new List<object>();
+                foreach (var (mk, g) in groups)
+                    outGroups.Add(new { mat = bspMats.GetValueOrDefault(mk), p = g.p, uv = g.uv, n = g.n });
+                bspByMap[key] = outGroups;
+                summary.Add($"  BSP {Path.GetFileName(key)}: {polys} polygons, {groups.Count} materials, vertex buffer {(vb != null ? vb.Length : 0)}");
+            }
+        }
+        catch (Exception e) { summary.Add($"  BSP {Path.GetFileName(key)} failed: {e.Message}"); }
     }
     catch (Exception e) { summary.Add($"{map}: actor list failed: {e.Message}"); }
     summary.Add($"{map}: {dto.Actors.Count} actors, {dto.StreamingLevels.Count} streaming levels, placed so far for {Path.GetFileName(key)}: {placed.Count} meshes, {lights.Count} lights; components {string.Join(" ", kinds.OrderByDescending(k => k.Value).Take(8).Select(k => $"{k.Key.Replace("ComponentDto", "")}={k.Value}"))}");
@@ -227,7 +279,7 @@ foreach (var (map, lo) in levelOut)
 {
     var fixedMeshes = lo.placed.Select(o => { var d = JsonSerializer.SerializeToNode(o)!.AsObject(); var m = (string)d["mesh"]!; if (written.TryGetValue(m, out var w)) d["mesh"] = w; return d; }).ToList();
     await File.WriteAllTextAsync(Path.Combine(outDir, "levels", Path.GetFileNameWithoutExtension(map) + ".json"),
-        JsonSerializer.Serialize(new { map, actors = lo.actors, cells = lo.cells, meshes = fixedMeshes, lights = lo.lights, objects = actorLists.GetValueOrDefault(map) ?? new List<object>(), boxes = boxesByMap.GetValueOrDefault(map) ?? new List<object>(), landscapes = landscapePlaced.Where(x => JsonSerializer.SerializeToNode(x)!.AsObject()["map"]!.ToString() == map).ToList() }, new JsonSerializerOptions { WriteIndented = true }));
+        JsonSerializer.Serialize(new { map, actors = lo.actors, cells = lo.cells, meshes = fixedMeshes, lights = lo.lights, objects = actorLists.GetValueOrDefault(map) ?? new List<object>(), boxes = boxesByMap.GetValueOrDefault(map) ?? new List<object>(), bsp = bspByMap.GetValueOrDefault(map) ?? new List<object>(), landscapes = landscapePlaced.Where(x => JsonSerializer.SerializeToNode(x)!.AsObject()["map"]!.ToString() == map).ToList() }, new JsonSerializerOptions { WriteIndented = true }));
     summary.Add($"level {map}: {lo.actors} actors in {lo.cells} World Partition cells + main, {lo.placed.Count} placed meshes, {lo.lights.Count} lights");
 }
 // every sound of the game (for the rebuilt game's audio)
@@ -349,9 +401,9 @@ static List<object?> Mats(CUE4Parse.UE4.Objects.UObject.FPackageIndex?[]? over, 
         var ptr = (over != null && i < over.Length && over[i] != null && !over[i]!.IsNull) ? over[i] : (defaults != null && i < defaults.Length ? defaults[i] : null);
         if (ptr == null || !ptr.TryLoad<CUE4Parse.UE4.Assets.Exports.Material.UMaterialInterface>(out var m)) { res.Add(null); continue; }
         var prm = new CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2();
-        try { m.GetParams(prm, CUE4Parse.UE4.Assets.Exports.Material.EMaterialDepth.AllLayersNoRef); } catch { }
+        try { m.GetParams(prm, CUE4Parse.UE4.Assets.Exports.Material.EMaterialDepth.AllLayers); } catch { }   // cooked materials keep only their referenced textures
         string? tex = null;
-        if (prm.TryGetTexture2d(out var t, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.Diffuse[0])) tex = t.GetPathName();
+        if (prm.TryGetTexture2d(out var t, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.Diffuse[0].Prepend(CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.FallbackDiffuse).ToArray())) tex = t.GetPathName();
         else
             foreach (var kv in prm.Textures)
                 if (!System.Text.RegularExpressions.Regex.IsMatch(kv.Key, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexNormals + "|" + CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexSpecularMasks, System.Text.RegularExpressions.RegexOptions.IgnoreCase)

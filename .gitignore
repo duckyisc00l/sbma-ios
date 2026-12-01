@@ -6,3 +6,7 @@ game/assets/
 game/level.json
 game/level.tscn
 game/icon.png
+c4p
+ci/unreal/ue2godot/bin/
+ci/unreal/ue2godot/obj/
+*.so

@@ -3,3 +3,4 @@ assets/meshes/spongebobs_meth/Content/anims/**
 assets/tex/spongebobs_meth/Content/npcs/**
 assets/tex/spongebobs_meth/Content/anims/**
 assets/tex/spongebobs_meth/Content/UI/**
+assets/tex/spongebobs_meth/Content/models/meth_bag/**

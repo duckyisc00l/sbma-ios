@@ -51,12 +51,15 @@ jobs:
           git clone -q --depth 1 https://github.com/FabianFG/CUE4Parse c4p
           set -o pipefail
           dotnet run -c Release --project ci/unreal/ue2godot -- "$PAKS" "$EGAME" export $CONTENT 2>&1 | grep -vE "^\s*$" | tail -80 > out/ue2godot.log || { cat out/ue2godot.log | tail -40; exit 1; }
-          grep -E "sounds exported|meshes exported|textures exported|animations exported|anim |class defaults|BSP|lightmaps|bp parts" out/ue2godot.log | head -60 | tee out/assets.md
+          grep -E "sounds exported|meshes exported|textures exported|animations exported|anim |class defaults|BSP|lightmaps|bp parts|widgets exported|shape " out/ue2godot.log | head -60 | tee out/assets.md
           A=game/assets; mkdir -p $A/fonts game/levels
           mv export/meshes $A/meshes; mv export/tex $A/tex; mv export/sounds $A/sounds; mv export/anims $A/anims 2>/dev/null || mkdir -p $A/anims
           (cd $A && find anims -name '*.json' | sort) > out/anims.txt; (cd $A && find sounds -type f | sort) > out/sounds.txt
           (cd $A && find meshes -name '*.glb' | sort) > out/meshes.txt
           cp export/cdo.json out/cdo.json; cp export/cdo.json game/levels/cdo.json
+          # the widgets' trees (HUD, menus) and the timelines
+          mkdir -p game/ui out/ui-tree; cp export/ui/*.json game/ui/; cp export/ui/*.json out/ui-tree/
+          cp export/timelines.json game/levels/timelines.json; cp export/timelines.json out/
           cp "export/levels/$MAIN_MAP.json" game/levels/main.json
           for l in main_menu ending_1 ending_2 ending_3; do cp export/levels/$l.json game/levels/$l.json; done
           cp game/levels/*.json out/
@@ -108,13 +111,14 @@ jobs:
       - name: Lab (Linux, screenshots)
         run: |
           mkdir -p out/shots; export SHOT_DIR=$GITHUB_WORKSPACE/out/shots
-          run() { echo "### $1" >> out/lab.md; shift; env "$@" timeout -s KILL 170 xvfb-run -a -s "-screen 0 1560x720x24" ./godot --path game --rendering-driver opengl3 --resolution 1560x720 2>&1 | grep -E "SHOT|LAB|story|sound missing|rep.png|fish .* hit|door:|SCRIPT ERROR|ERROR: |at: " | grep -v "RID allocations\|resources still in use\|PagedAllocator\|alsa\|audio_server\|set_use_vsync" | head -30 >> out/lab.md || true; }
+          run() { echo "### $1" >> out/lab.md; shift; env "$@" timeout -s KILL 170 xvfb-run -a -s "-screen 0 1560x720x24" ./godot --path game --rendering-driver opengl3 --resolution 1560x720 2>&1 | grep -E "SHOT|LAB|story|sound missing|fish .* hit|door:|trigger |camera |SCRIPT ERROR|ERROR: |at: " | grep -v "RID allocations\|resources still in use\|PagedAllocator\|alsa\|audio_server\|set_use_vsync" | head -30 >> out/lab.md || true; }
           run menu LAB_SHOTS="5:menu"
           run credits LAB_PAGE=credits LAB_SHOTS="4:credits"
-          run rep LAB_PAGE=rep LAB_SHOTS="4:rep"
           run start LAB_AUTOSTART=1 LAB_SHOTS="5:start,6.5:start-walk" LAB_MOVE="0,-1,6"
           run top LAB_AUTOSTART=1 LAB_TOP="20,0,330" LAB_SHOTS="4:top-all"
           run top-krusty LAB_AUTOSTART=1 LAB_TOP="172,-4,40" LAB_SHOTS="4:top-krusty"
+          run pause LAB_AUTOSTART=1 LAB_PAUSE=1 LAB_SHOTS="3:pause,5:pause-running"
+          run pause-controls LAB_AUTOSTART=1 LAB_PAUSE=controls LAB_SHOTS="3.5:pause-controls"
           if [ "${{ inputs.lab }}" = all ]; then
           run krabs1 LAB_AUTOSTART=1 LAB_STORY=krabs1 LAB_SHOTS="4:krabs1-talk,6:krabs1-after"
           run bags LAB_AUTOSTART=1 LAB_STORY=krabs1-done LAB_AT="32.5,2.3,-9.7,0" LAB_STORY=krabs1-done LAB_SHOTS="4:bag-before,6:bag-after"
@@ -130,10 +134,11 @@ jobs:
           run endmenu LAB_AUTOSTART=1 LAB_STORY=endmenu LAB_SHOTS="4:ending-choice"
           run meth LAB_AUTOSTART=1 LAB_BAGS=2 LAB_METH=1 LAB_SHOTS="4:meth-before,5.5:meth-on"
           run car LAB_AUTOSTART=1 LAB_CAR=1 LAB_SHOTS="4:car-in,7:car-drive"
+          run door LAB_AUTOSTART=1 LAB_STORY=krabs2-done LAB_AT="-72.6,2.3,3.0,0" LAB_MOVE="0,-1,3" LAB_SHOTS="4:door"
           run fish LAB_AUTOSTART=1 LAB_AT="36,2.4,4,90" LAB_SHOTS="4:fish-a,6:fish-b"
-          run ending1 LAB_ENDING=1 LAB_SHOTS="3:ending1-a,9:ending1-b,15:ending1-c"
-          run ending2 LAB_ENDING=2 LAB_SHOTS="3:ending2-a,9:ending2-b,15:ending2-c"
-          run ending3 LAB_ENDING=3 LAB_SHOTS="3:ending3-a,9:ending3-b,15:ending3-c"
+          run ending1 LAB_ENDING=1 LAB_SHOTS="5:ending1-a,10:ending1-b,16:ending1-c"
+          run ending2 LAB_ENDING=2 LAB_SHOTS="5:ending2-a,10:ending2-b,16:ending2-c"
+          run ending3 LAB_ENDING=3 LAB_SHOTS="5:ending3-a,16:ending3-b,21:ending3-c,28:ending3-d"
           fi
           ls out/shots | tee -a out/lab.md
       - name: Project for the Mac (only what the game uses, no import cache)

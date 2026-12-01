@@ -28,7 +28,7 @@ func glog(m: String):
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	glog("SBMA starting: %s %s %s" % [OS.get_name(), RenderingServer.get_current_rendering_method(), DisplayServer.screen_get_size()])
-	for k in ["LAB_AUTOSTART", "LAB_AT", "LAB_SHOTS", "LAB_PAGE", "LAB_STORY", "LAB_BAGS", "LAB_ENDING", "LAB_MOVE", "LAB_TOP", "LAB_PUNCH", "LAB_METH", "LAB_CAR", "LAB_LOOK", "LAB_ACT"]:
+	for k in ["LAB_AUTOSTART", "LAB_AT", "LAB_SHOTS", "LAB_PAGE", "LAB_STORY", "LAB_BAGS", "LAB_ENDING", "LAB_MOVE", "LAB_TOP", "LAB_PUNCH", "LAB_METH", "LAB_CAR", "LAB_LOOK", "LAB_ACT", "LAB_PAUSE", "LAB_LIGHT"]:
 		if OS.get_environment(k) != "": lab[k] = OS.get_environment(k)
 	for a in OS.get_cmdline_user_args() + OS.get_cmdline_args():   # iOS launch arguments: -LAB_AUTOSTART=1
 		var kv = a.trim_prefix("-").split("=", true, 1)
@@ -50,10 +50,6 @@ func _ready():
 	if lab.has("LAB_AUTOSTART"): start_game(); return
 	show_menu()
 	if lab.get("LAB_PAGE", "") == "credits": show_credits()
-	if lab.get("LAB_PAGE", "") == "rep":   # lab: the UI widget's one picture, to see what it is
-		var tr = TextureRect.new(); tr.texture = load("res://assets/tex/spongebobs_meth/Content/UI/rep.png"); tr.set_anchors_preset(Control.PRESET_FULL_RECT)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; ui.add_child(tr)
-		glog("rep.png size %s" % tr.texture.get_size())
 
 # ---------- sounds ----------
 func _index_sounds(dir: String):
@@ -95,27 +91,40 @@ func _load_scene3d(level: String) -> Node3D:
 	if not ResourceLoader.exists(path): return null
 	var root = Node3D.new(); root.name = "Scene3D"; add_child(root); move_child(root, 0)
 	var lv = load(path).instantiate(); root.add_child(lv)
-	_environment(root, int(lv.get_meta("lightmapped", 0)) > 0)
+	_environment(root, int(lv.get_meta("lightmapped", 0)) > 0, level_json(level))
 	scene3d = root
 	return root
 
-func _environment(root: Node3D, baked := false):
+func _environment(root: Node3D, baked := false, lj := {}):
 	var we = WorldEnvironment.new(); var e = Environment.new()
 	e.background_mode = Environment.BG_SKY
 	var sky = Sky.new(); var ps = ProceduralSkyMaterial.new()
 	ps.sky_top_color = Color(0.18, 0.45, 0.85); ps.sky_horizon_color = Color(0.55, 0.78, 0.95)
 	ps.ground_horizon_color = Color(0.55, 0.78, 0.95); ps.ground_bottom_color = Color(0.2, 0.35, 0.5)
 	sky.sky_material = ps; e.sky = sky
-	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(0.7, 0.75, 0.85); e.ambient_light_energy = 0.9
-	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# the maps' SkyLight (blue sky) as a colour fill; Unreal 4's filmic tonemapper is an ACES curve
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(0.55, 0.62, 0.75)
+	e.ambient_light_energy = AMBIENT_BAKED if baked else 0.5
+	e.tonemap_mode = Environment.TONE_MAPPER_ACES; e.tonemap_exposure = EXPOSURE
 	we.environment = e; root.add_child(we)
-	var sun = DirectionalLight3D.new(); sun.light_energy = 1.0; sun.shadow_enabled = true
-	sun.rotation_degrees = Vector3(-55, 30, 0); root.add_child(sun)
-	if baked:   # the walls and ground carry Unreal's own baked light: the fill only lifts what isn't baked
-		e.ambient_light_energy = 0.45; sun.light_energy = 0.35
+	# the maps' DirectionalLight (stationary, so its direct light is not in the lightmaps): 2.75 lux, pitch -66.3,
+	# yaw 7.7 (Unreal), as Godot energy 2.75 / pi
+	var sun = DirectionalLight3D.new(); sun.light_energy = SUN; sun.shadow_enabled = true
+	sun.rotation_degrees = Vector3(-66.3, 0, 0)
+	for o in lj.get("objects", []):
+		if o["cls"] == "DirectionalLight": sun.basis = AnimUtil.view_xf(o).basis
+	root.add_child(sun)
+	if lab.has("LAB_LIGHT"):   # lab tuning: sun,ambient,exposure
+		var v = lab["LAB_LIGHT"].split(",")
+		sun.light_energy = float(v[0]); e.ambient_light_energy = float(v[1]); e.tonemap_exposure = float(v[2])
+
+const SUN := 0.65
+const AMBIENT_BAKED := 0.25
+const EXPOSURE := 0.85
 
 # a fixed camera placed like one of the map's CameraActors
 func camera_at(level_json: Dictionary, actor: String, parent: Node) -> Camera3D:
+	glog("camera %s" % actor)
 	var c = Camera3D.new(); c.fov = 70.0; c.near = 0.05; c.far = 2000.0
 	for o in level_json["objects"]:
 		if o["name"] == actor: c.transform = AnimUtil.view_xf(o)
@@ -133,40 +142,59 @@ func set_actor_visible(root: Node, actor: String, on: bool):
 			if c is Node3D: c.visible = on
 		n.visible = on
 
-# ---------- menus ----------
-func _page(dim := 0.0) -> Control:
+# ---------- menus (the original's widgets, laid out from their exported WidgetTrees) ----------
+func _page() -> Control:
 	if page: page.queue_free()
-	page = Control.new(); page.set_anchors_preset(Control.PRESET_FULL_RECT); ui.add_child(page)
-	ui.move_child(page, 0)
-	if dim > 0:
-		var d = ColorRect.new(); d.color = Color(0, 0, 0, dim); d.set_anchors_preset(Control.PRESET_FULL_RECT); page.add_child(d)
+	page = Control.new(); page.set_anchors_preset(Control.PRESET_FULL_RECT); page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(page); ui.move_child(page, 0)
 	return page
 
+# the screen area the widgets use: inside the notch / home-bar safe area, in viewport units
+func safe_rect() -> Rect2:
+	var vp = get_viewport().get_visible_rect().size
+	var scr = Vector2(DisplayServer.screen_get_size())
+	var sa = DisplayServer.get_display_safe_area()
+	if scr.x <= 0 or sa.size.x <= 0 or OS.get_name() != "iOS": return Rect2(Vector2.ZERO, vp)
+	var k = vp / scr
+	return Rect2(Vector2(sa.position) * k, Vector2(sa.size) * k)
+
+func widget(name: String, parent: Control) -> Dictionary:
+	return UMG.build(name, parent, font, safe_rect())
+
+# a widget button: Unreal's OnPressed fires on the press
+func on_press(w: Dictionary, button: String, cb: Callable):
+	if w.has(button) and w[button] is BaseButton: w[button].button_down.connect(cb)
+
+# show / hide widgets by name, like the blueprints' SetVisibility calls
+static func vis(w: Dictionary, names: Array, on: bool):
+	for n in names:
+		if w.has(n): w[n].visible = on
+
+# main_menu map: drunken_sailor, CameraActor_1, the main_menu widget
+var menu_w := {}
 func show_menu():
 	get_tree().paused = false
+	close_pause()
 	if game: game.queue_free(); game = null
 	var root = _load_scene3d("main_menu")
 	if root: camera_at(level_json("main_menu"), "CameraActor_1", root)
 	play_music("drunken_sailor")
-	var p = _page()
-	var box = _column(p, 230)
-	box.offset_left = -560; box.offset_right = -100   # left of SpongeBob on his bed
-	_button(box, T.PLAY, start_game)
-	_button(box, T.CREDITS, show_credits)
-	# the original's Quit button is left out: iPhone apps don't close themselves
+	menu_w = widget("main_menu", _page())
+	on_press(menu_w, "Play", start_game)
+	on_press(menu_w, "Credits", show_credits)
+	on_press(menu_w, "back", func(): _credits(false))
+	on_press(menu_w, "quit", func(): get_tree().quit())
+	on_press(menu_w, "gab", func(): OS.shell_open("https://www.youtube.com/channel/UCWr30UZwacIXAdu3-YJdK9w"))
+	on_press(menu_w, "gman", func(): OS.shell_open("https://www.youtube.com/channel/UCKnBdnhauNyrkHEa04BFhUw"))
+	on_press(menu_w, "runnin", func(): OS.shell_open("https://www.youtube.com/channel/UChHad5mbz8kEHOvmHCFu-JA/videos"))
 	fade(false, 0.5)
 
-func show_credits():
-	var p = _page(0.75)
-	var box = _column(p, 150)
-	for link in T.CREDIT_LINKS:   # the original's name buttons open the voice actors' YouTube channels
-		var url = link[2]
-		var row = HBoxContainer.new(); row.alignment = BoxContainer.ALIGNMENT_CENTER; row.add_theme_constant_override("separation", 20)
-		box.add_child(row)
-		_button(row, link[0], func(): OS.shell_open(url), 32)
-		var l = Label.new(); l.text = link[1]; _style(l, 30); row.add_child(l)
-	box.offset_left = -560; box.offset_right = 560
-	var back = _row(p); _button(back, T.BACK, show_menu)
+func show_credits(): _credits(true)
+
+# main_menu's Credits / back handlers
+func _credits(on: bool):
+	vis(menu_w, ["Play", "Credits", "quit"], not on)
+	vis(menu_w, ["Black", "credstext", "back", "gab", "gman", "TextBlock_3", "TextBlock_213", "TextBlock_5", "runnin"], on)
 
 func start_game():
 	glog("start_game: begin")
@@ -198,73 +226,86 @@ func start_game():
 	glog("start_game: game ready")
 	fade(false, 1.0)
 
-# pause_menu widget: back (resume), controls, main menu, quit (left out on iPhone)
+# Escape / P in the level script: a pause_menu widget is added to the viewport. Nothing is paused: the game
+# keeps running behind it (as in the original). back removes it; controls shows the controls text.
+var pause_page: Control = null
+var pause_w := {}
 func pause_menu():
-	if get_tree().paused or game == null: return
-	get_tree().paused = true
-	var p = _page(0.6); p.process_mode = Node.PROCESS_MODE_ALWAYS
-	var box = _column(p, 200)
-	_button(box, T.RESUME, resume)
-	_button(box, T.CONTROLS, func(): _controls_page())
-	_button(box, T.MAIN_MENU, func(): get_tree().paused = false; Engine.time_scale = 1.0; show_menu())
+	if game == null or pause_page != null: return
+	pause_page = Control.new(); pause_page.set_anchors_preset(Control.PRESET_FULL_RECT); pause_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(pause_page); ui.move_child(pause_page, 0)
+	pause_w = widget("pause_menu", pause_page)
+	on_press(pause_w, "back", close_pause)
+	on_press(pause_w, "controls", func(): vis(pause_w, ["back", "controls", "mainmenu", "quit"], false); vis(pause_w, ["controls_text", "back_1"], true))
+	on_press(pause_w, "back_1", func(): vis(pause_w, ["back", "controls", "mainmenu", "quit"], true); vis(pause_w, ["controls_text", "back_1"], false))
+	on_press(pause_w, "mainmenu", func(): Engine.time_scale = 1.0; show_menu())
+	on_press(pause_w, "quit", func(): get_tree().quit())
 
-func _controls_page():
-	var p = _page(0.75); p.process_mode = Node.PROCESS_MODE_ALWAYS
-	var l = Label.new(); l.text = T.CONTROLS_TEXT + "\n\n" + T.CONTROLS_IPHONE; _style(l, 28)
-	l.set_anchors_and_offsets_preset(Control.PRESET_CENTER); l.offset_left = -560; l.offset_right = 560; l.offset_top = -260; l.offset_bottom = 160
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; p.add_child(l)
-	var row = _row(p); _button(row, T.BACK, func(): get_tree().paused = false; pause_menu())
+func close_pause():
+	if pause_page: pause_page.queue_free()
+	pause_page = null; pause_w = {}
 
-func resume():
-	get_tree().paused = false
-	if page: page.queue_free(); page = null
+# true where a touch lands on a shown menu button (the game's own touch controls leave those touches alone)
+func ui_takes(p: Vector2) -> bool:
+	for w in [pause_w, menu_w, end_w]:
+		for k in w:
+			var c = w[k]
+			if c is BaseButton and is_instance_valid(c) and c.is_visible_in_tree() and c.get_global_rect().has_point(p): return true
+	return false
 
-# ending_menu widget: the three choices
+# ending_menu widget: Kill Mr Krabs -> ending_1, Kill Patrick -> ending_2, Kill yourself -> ending_3
+var end_w := {}
 func ending_menu():
-	var p = _page(0.55)
-	var q = Label.new(); q.text = T.ENDING_QUESTION; _style(q, 40)
-	q.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP); q.offset_left = -600; q.offset_right = 600; q.offset_top = 60; q.offset_bottom = 160
-	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; p.add_child(q)
-	var box = _column(p, 220)
-	_button(box, T.KILL_KRABS, func(): play_ending(1))
-	_button(box, T.KILL_PATRICK, func(): play_ending(2))
-	_button(box, T.KILL_YOURSELF, func(): play_ending(3))
+	end_w = widget("ending_menu", _page())
+	on_press(end_w, "KillMrkrabs", func(): play_ending(1))
+	on_press(end_w, "killpatrick", func(): play_ending(2))
+	on_press(end_w, "Killyourself", func(): play_ending(3))
 
-# the ending maps' level scripts: endin_1 music, three camera shots, the gunshot, back to the main menu
+# the ending maps' level scripts (ending_1/2/3):
+#  1, 2: endin_1, CameraActor_1 5 s, CameraActor2 5 s, then the ending_3 widget (its black Image_38 stays shown:
+#        the widget only hides it for an ending_3character player, and the player is the game mode's
+#        ThirdPersonCharacter), the gunshot, the dead character and blood shown, CameraActor3, 3 + 10 s, main menu
+#  3:    Kamakani music, CameraActor_1, 2, 3 for 5 s each, the ending_3 widget (black), SpongeBob removed and the
+#        body, gun and blood shown, 3 s, all widgets removed, CameraActor4 9.5 s, main menu
 func play_ending(which: int):
 	glog("ending %d" % which)
 	Engine.time_scale = 1.0
 	get_tree().paused = false
+	close_pause()
 	if game: game.queue_free(); game = null
 	if page: page.queue_free(); page = null
+	end_w = {}
 	music.stop()
 	var name = "ending_%d" % which
 	var root = _load_scene3d(name)
 	if root == null: show_menu(); return
 	var j = level_json(name)
-	fade(false, 0.3)
-	play_sound("endin_1")
 	var sb = _ending_spongebob(root, j)
+	# BeginPlay comes once the map is loaded: let the loading frame (a long one) pass before the timers start
+	await get_tree().process_frame; await get_tree().process_frame
+	fade(false, 0.3)
 	if which == 3:
-		# SpongeBob alone with the gun: standing, then the shot
+		play_sound("SpongeBob_Production_music_Kamakani_B")
 		camera_at(j, "CameraActor_1", root)
 		await _wait(5.0)
 		camera_at(j, "CameraActor2", root)
 		await _wait(5.0)
-		play_sound("Gunshot_Sound_Effect")
-		var black = ColorRect.new(); black.color = Color.BLACK; black.set_anchors_preset(Control.PRESET_FULL_RECT); ui.add_child(black); ui.move_child(black, 0)
-		if sb: sb.queue_free()
+		camera_at(j, "CameraActor3", root)
+		await _wait(5.0)
+		var black = _page(); widget("ending_3", black)
 		for a in ["Male_Laying_Pose_5", "gun_26", "blood_pool_35"]: set_actor_visible(root, a, true)
+		if sb: sb.queue_free()
 		await _wait(3.0)
-		black.queue_free()
+		if page: page.queue_free(); page = null
 		camera_at(j, "CameraActor4", root)
-		await _wait(10.0)
+		await _wait(9.5)
 	else:
+		play_sound("endin_1")
 		camera_at(j, "CameraActor_1", root)
 		await _wait(5.0)
 		camera_at(j, "CameraActor2", root)
 		await _wait(5.0)
+		widget("ending_3", _page())
 		play_sound("Gunshot_Sound_Effect")
 		if which == 1:
 			set_actor_visible(root, "Dying_5", true); set_actor_visible(root, "blood_pool2_2", true); set_actor_visible(root, "mr__k_Drunk_Idle_2", false)
@@ -272,7 +313,6 @@ func play_ending(which: int):
 			set_actor_visible(root, "patrick_skel_Anim_5", true); set_actor_visible(root, "blood_pool2_2", true); set_actor_visible(root, "pat_Zombie_Idle_2", false)
 		camera_at(j, "CameraActor3", root)
 		await _wait(13.0)
-	await fade(true, 0.6)
 	show_menu()
 
 func _ending_spongebob(root: Node3D, j: Dictionary) -> Node3D:
@@ -344,25 +384,3 @@ func _style(l: Label, size: int, f: Font = null, col := Color.WHITE):
 	l.add_theme_color_override("font_color", col)
 	l.add_theme_color_override("font_outline_color", Color.BLACK)
 	l.add_theme_constant_override("outline_size", 10)
-
-func _column(p, top) -> VBoxContainer:
-	var b = VBoxContainer.new(); b.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	b.offset_left = -260; b.offset_right = 260; b.offset_top = top; b.offset_bottom = top + 420
-	b.add_theme_constant_override("separation", 18); p.add_child(b); return b
-
-func _row(p) -> HBoxContainer:
-	var b = HBoxContainer.new(); b.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	b.offset_left = -400; b.offset_right = 400; b.offset_top = -130; b.offset_bottom = -40
-	b.alignment = BoxContainer.ALIGNMENT_CENTER; b.add_theme_constant_override("separation", 60); p.add_child(b); return b
-
-func _button(parent, text, cb, size := 46) -> Button:
-	var b = Button.new(); b.text = text; b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(300, 76)
-	var sb = StyleBoxFlat.new(); sb.bg_color = T.BUTTON_BG; sb.set_corner_radius_all(10); sb.content_margin_left = 18; sb.content_margin_right = 18
-	var sh = sb.duplicate(); sh.bg_color = T.BUTTON_BG.lightened(0.25)
-	b.add_theme_stylebox_override("normal", sb); b.add_theme_stylebox_override("hover", sh); b.add_theme_stylebox_override("pressed", sh)
-	b.add_theme_font_override("font", font); b.add_theme_font_size_override("font_size", size)
-	b.add_theme_color_override("font_color", T.BUTTON_TEXT)
-	b.add_theme_color_override("font_hover_color", T.BUTTON_TEXT); b.add_theme_color_override("font_pressed_color", T.BUTTON_TEXT)
-	b.pressed.connect(func(): cb.call())
-	parent.add_child(b); return b

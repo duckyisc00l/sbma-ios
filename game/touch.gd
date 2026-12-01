@@ -1,6 +1,7 @@
 # Touch controls (skill C6 style): a round see-through joystick on the left, round labelled buttons on the
 # right for the game's own actions (left click = PUNCH, Space = JUMP, E = USE: talk, get in/out of the car,
-# the ending menu; the meth key = METH), drag anywhere else on the right to look, and a pause button (P / Esc).
+# the ending menu; the meth key = METH), drag anywhere else on the right to look, and a pause button (P / Esc)
+# that opens the pause_menu widget over the running game, as the original's Escape / P do.
 # Everything is inset from the notch and home bar.
 extends CanvasLayer
 
@@ -27,21 +28,23 @@ func _inset() -> float: return _size().x * 0.075   # clear of the notch / Dynami
 
 func _centres() -> Dictionary:
 	var s = _size(); var i = _inset(); var b = s.y - 40.0   # bottom margin clear of the home bar
+	var r = s.x - i - 150.0   # right edge of the buttons: the UI widget's meth bag counter sits in the corner
 	return {
 		"STICK": Vector2(i + R_STICK + 10, b - R_STICK - 10),
-		"PUNCH": Vector2(s.x - i - BTN.PUNCH - 10, b - BTN.PUNCH - 30),
-		"JUMP": Vector2(s.x - i - BTN.PUNCH * 2 - BTN.JUMP - 40, b - BTN.JUMP - 10),
-		"USE": Vector2(s.x - i - BTN.PUNCH * 2 - BTN.USE - 30, b - BTN.JUMP * 2 - BTN.USE - 50),
-		"METH": Vector2(s.x - i - BTN.METH - 30, b - BTN.PUNCH * 2 - BTN.METH - 80),
-		"II": Vector2(i + BTN.II, 30 + BTN.II),
+		"PUNCH": Vector2(r - BTN.PUNCH, b - BTN.PUNCH - 30),
+		"JUMP": Vector2(r - BTN.PUNCH * 2 - BTN.JUMP - 30, b - BTN.JUMP - 10),
+		"USE": Vector2(r - BTN.PUNCH * 2 - BTN.USE - 20, b - BTN.JUMP * 2 - BTN.USE - 50),
+		"METH": Vector2(r - BTN.METH - 20, b - BTN.PUNCH * 2 - BTN.METH - 80),
+		"II": Vector2(s.x - i - BTN.II - 10, 30 + BTN.II),   # top right: the widget's objective texts are top left
 	}
 
 func _input(e):
 	if get_tree().paused or not visible: return
 	if e is InputEventScreenTouch:
 		var c = _centres()
+		if e.pressed and game.main.ui_takes(e.position): return   # a pause-menu button: the menu's own
 		if e.pressed:
-			for name in BTN:
+			for name in _shown():
 				if e.position.distance_to(c[name]) <= BTN[name] + 12:
 					held[e.index] = name; pressed[name] = true; _press(name); pad.queue_redraw(); return
 			if e.position.x < _size().x * 0.45 and stick_finger == -1:
@@ -64,6 +67,11 @@ func _input(e):
 			KEY_ESCAPE, KEY_P: game.pause()
 			KEY_ENTER: game.punch()
 
+# during a talk (movement disabled) only USE (which ends it) and pause are shown: the speech box needs the room
+func _shown() -> Array:
+	if game.disable_movement: return ["USE", "II"]
+	return ["PUNCH", "JUMP", "USE", "METH", "II"]
+
 func _stick(p: Vector2):
 	move = ((p - _centres()["STICK"]) / R_STICK).limit_length(1.0)
 
@@ -84,7 +92,7 @@ func _draw_pad():
 	pad.draw_circle(c.STICK, R_STICK, white)
 	pad.draw_arc(c.STICK, R_STICK, 0, TAU, 64, edge, 3.0, true)
 	pad.draw_circle(c.STICK + move * R_STICK * 0.6, R_STICK * 0.42, Color(1, 1, 1, 0.5))
-	for name in ["PUNCH", "JUMP", "USE", "METH", "II"]:
+	for name in _shown():
 		var r = BTN[name]; var on = pressed.has(name)
 		var fill = Color(1, 1, 1, 0.45 if on else 0.22)
 		if name == "USE" and can_use: fill = Color(1, 0.85, 0.2, 0.55)

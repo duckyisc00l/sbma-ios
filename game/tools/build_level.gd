@@ -23,7 +23,7 @@ func _init():
 				var sp = SpotLight3D.new(); sp.spot_range = 6.0; sp.spot_angle = 35.0; lt = sp
 			else:
 				var om = OmniLight3D.new(); om.omni_range = 4.0; lt = om
-			lt.light_energy = 1.5; lt.name = str(m["name"]).validate_node_name()
+			lt.light_energy = 0.6; lt.name = str(m["name"]).validate_node_name()   # live lights kept soft (median ~0.6)
 			var lx = _xf(m["xf"]); lt.transform = Transform3D(lx.basis.orthonormalized() * Basis(Vector3.UP, -PI / 2), lx.origin)
 			lt.visible = bool(m.get("visible", true)); la.add_child(lt); lt.owner = root
 			continue
@@ -130,8 +130,8 @@ func _init():
 		var an = _actor_node(root, actors, str(l.get("actor", l["name"])))
 		var lt: Light3D
 		match l["kind"]:
-			"PointLight": var o = OmniLight3D.new(); o.omni_range = 8.0; lt = o; lt.light_energy = 2.0
-			"SpotLight": var sp = SpotLight3D.new(); sp.spot_range = 12.0; sp.spot_angle = 40.0; lt = sp; lt.light_energy = 2.5
+			"PointLight": var o = OmniLight3D.new(); o.omni_range = 8.0; lt = o; lt.light_energy = 0.6
+			"SpotLight": var sp = SpotLight3D.new(); sp.spot_range = 12.0; sp.spot_angle = 40.0; lt = sp; lt.light_energy = 0.75
 			_: continue
 		lt.light_color = Color(1.0, 0.86, 0.7)
 		var t = _xf(l["xf"]); lt.transform = Transform3D(t.basis.orthonormalized() * Basis(Vector3.UP, -PI / 2), t.origin)
@@ -169,6 +169,8 @@ func _materials(mi: MeshInstance3D, mats: Array):
 				var p = "res://assets/tex/" + str(t).trim_prefix("/") + ".png"
 				if ResourceLoader.exists(p):
 					m = StandardMaterial3D.new(); m.albedo_texture = load(p); m.resource_name = key
+			if m == null and key == "WorldGridMaterial":
+				m = StandardMaterial3D.new(); m.albedo_texture = _world_grid(); m.resource_name = key
 			if m == null and info.get("col") != null:
 				var c = info["col"]; m = StandardMaterial3D.new(); m.albedo_color = Color(c[0], c[1], c[2]).linear_to_srgb(); m.resource_name = key
 			if m: m.roughness = 0.85; m.cull_mode = BaseMaterial3D.CULL_DISABLED   # Unreal draws these two-sided
@@ -179,6 +181,20 @@ func _materials(mi: MeshInstance3D, mats: Array):
 		else:
 			mat_stats["kept" if own_tex else "none"] += 1
 			if own is BaseMaterial3D: mi.set_surface_override_material(i, _two_sided(own))
+
+# Unreal's default grey grid material (WorldGridMaterial), as a generated texture
+var _grid_tex: Texture2D
+func _world_grid() -> Texture2D:
+	if _grid_tex: return _grid_tex
+	var n = 256; var img = Image.create(n, n, true, Image.FORMAT_RGB8)
+	for y in n:
+		for x in n:
+			var v = 0.40
+			if x % 32 == 0 or y % 32 == 0: v = 0.33
+			if x < 2 or y < 2 or x >= n - 2 or y >= n - 2: v = 0.26
+			img.set_pixel(x, y, Color(v, v, v))
+	img.generate_mipmaps()
+	_grid_tex = ImageTexture.create_from_image(img); return _grid_tex
 
 # ---- character animations (exported per bone by ue2godot) ----
 var anim_stats := {"characters": 0, "tracks": 0, "missing_bones": 0}

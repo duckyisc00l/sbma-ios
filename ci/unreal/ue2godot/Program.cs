@@ -193,6 +193,34 @@ foreach (var map in maps)
                         && registry.MeshBuildData.TryGetValue(smo.LODData[0].MapBuildDataId, out var bd) && LmInfo(bd.LightMap) is { } li)
                         lmByComp[$"{key}|{a.Name}|{smo.Name}"] = li;
             }
+            // collision/trigger shapes the actor owns (TriggerBox CollisionComponent, Blueprint "Box" components):
+            // the level's instance, its real BoxExtent (instance, else its template chain, else the class default 32)
+            var shapeSeen = new HashSet<string>();
+            var shapePtrs = a.Properties.Where(pt => pt.Tag?.GenericValue is FPackageIndex).Select(pt => (FPackageIndex)pt.Tag!.GenericValue!).ToList();
+            shapePtrs.AddRange(a.GetOrDefault<FPackageIndex?[]>("BlueprintCreatedComponents", []).Where(x => x != null)!);
+            foreach (var sp in shapePtrs)
+            {
+                try
+                {
+                    if (!sp.TryLoad<CUE4Parse.UE4.Assets.Exports.Component.UShapeComponent>(out var shp) || !shapeSeen.Add(shp.Name)) continue;
+                    object? Chain(string prop)
+                    {
+                        for (UObject? o = shp; o != null; o = o.Template?.Object?.Value)
+                            foreach (var p in o.Properties) if (p.Name.Text == prop) return p.Tag?.GenericValue is CUE4Parse.UE4.Assets.Objects.FScriptStruct ss ? ss.StructType : p.Tag?.GenericValue;
+                        return null;
+                    }
+                    var sw = shp.GetAbsoluteTransform();
+                    object sxf = new { pos = V(Gltf.SwapYZ(sw.Translation * 0.01f)), rot = Q(Gltf.SwapYZ(sw.Rotation)), scale = V(Gltf.SwapYZ(sw.Scale3D)) };
+                    if (shp is CUE4Parse.UE4.Assets.Exports.Component.USphereComponent)
+                        boxes.Add(new { name = shp.Name, actor = a.Name, radius = (Chain("SphereRadius") is float r ? r : 32f) * 0.01f, xf = sxf });
+                    else if (shp is CUE4Parse.UE4.Assets.Exports.Component.UBoxComponent)
+                    {
+                        var ext = Chain("BoxExtent") is FVector bv ? bv : new FVector(32, 32, 32);
+                        boxes.Add(new { name = shp.Name, actor = a.Name, extent = V(Gltf.SwapYZ(ext * 0.01f)), xf = sxf, src = Chain("BoxExtent") is FVector ? "set" : "default" });
+                    }
+                }
+                catch (Exception e) { summary.Add($"  shape {a.Name}: {e.Message}"); }
+            }
             var props = new Dictionary<string, string>();
             foreach (var pt in a.Properties.Take(60))
             {
@@ -459,6 +487,41 @@ foreach (var file in provider.Files.Keys.Where(k => k.EndsWith(".uasset", String
     catch { }
 }
 summary.Add($"blueprints decompiled: {bpCount}, failed {bpFail}");
+// UMG widget blueprints: the class's WidgetTree (panels, slots with their anchors/offsets, texts, fonts, colours,
+// images, buttons) and the button bindings, as the exports' own properties -> <out>/ui/<widget>.json
+Directory.CreateDirectory(Path.Combine(outDir, "ui"));
+int uiCount = 0;
+// timelines (the meth "speedy game" ramp): length and float curve keys -> <out>/timelines.json
+var timelines = new Dictionary<string, object>();
+foreach (var file in provider.Files.Keys.Where(k => k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase) && IsGame(k)))
+{
+    try
+    {
+        var exps = provider.LoadPackage(file).GetExports().ToList();
+        foreach (var t in exps.Where(e => e.ExportType == "TimelineTemplate"))
+        {
+            var tracks = new List<object>();
+            foreach (var ft in t.GetOrDefault<CUE4Parse.UE4.Assets.Objects.FStructFallback[]>("FloatTracks", []))
+                if (ft.TryGetValue(out FPackageIndex cp, "CurveFloat") && cp.TryLoad<UObject>(out var curve))
+                    tracks.Add(new { name = ft.GetOrDefault<FName>("TrackName").Text, curve = JsonSerializer.Deserialize<object>(Newtonsoft.Json.JsonConvert.SerializeObject(curve.Properties)) });
+            timelines[Path.GetFileNameWithoutExtension(file) + ":" + t.Name] = new { length = t.GetOrDefault("TimelineLength", 5f), tracks };
+        }
+        var cls = exps.FirstOrDefault(e => e.ExportType == "WidgetBlueprintGeneratedClass");
+        if (cls == null) continue;
+        // only the class's own tree (the cooked package also holds a "WidgetArchetype" copy of it)
+        var keep = exps.Where(e => e.ExportType is not ("Function" or "WidgetBlueprintGeneratedClass") && !e.ExportType.EndsWith("Property")
+            && e.Name != "WidgetArchetype" && !e.Name.StartsWith("Default__")
+            && !IsArchetype(e)).ToList();
+        static bool IsArchetype(UObject e) { for (var o = e.Outer; o != null; o = o.Outer) if (o.Name.Text == "WidgetArchetype" || o.Name.Text.StartsWith("WidgetTree_")) return true; return false; }
+        keep.Insert(0, cls);
+        await File.WriteAllTextAsync(Path.Combine(outDir, "ui", Path.GetFileNameWithoutExtension(file) + ".json"),
+            "[\n" + string.Join(",\n", keep.Select(e => Newtonsoft.Json.JsonConvert.SerializeObject(e, Newtonsoft.Json.Formatting.None))) + "\n]");
+        uiCount++;
+    }
+    catch (Exception ex) { summary.Add($"  ui {file}: {ex.Message}"); }
+}
+await File.WriteAllTextAsync(Path.Combine(outDir, "timelines.json"), JsonSerializer.Serialize(timelines, new JsonSerializerOptions { WriteIndented = true }));
+summary.Add($"widgets exported: {uiCount}, timelines: {timelines.Count}");
 await File.WriteAllLinesAsync(Path.Combine(outDir, "summary.txt"), summary);
 Console.WriteLine(string.Join("\n", summary));
 
@@ -558,8 +621,48 @@ static List<object?> Mats(CUE4Parse.UE4.Objects.UObject.FPackageIndex?[]? over, 
                 if (!System.Text.RegularExpressions.Regex.IsMatch(kv.Key, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexNormals + "|" + CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexSpecularMasks, System.Text.RegularExpressions.RegexOptions.IgnoreCase)
                     && kv.Value.TryLoad<CUE4Parse.UE4.Assets.Exports.Texture.UTexture>(out var t2) && Good(t2)
                     && !System.Text.RegularExpressions.Regex.IsMatch(t2.Name, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexNormals, System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { tex = t2.GetPathName(); break; }
+        if (tex == null)
+        {
+            // cooked materials often keep their textures only in the referenced-texture list (of the instance or its parent)
+            var refs = new List<CUE4Parse.UE4.Objects.UObject.FPackageIndex>();
+            for (UObject? mm = m; mm != null && refs.Count == 0; mm = mm.GetOrDefault<FPackageIndex?>("Parent") is { } pp && pp.TryLoad<UObject>(out var po) ? po : null)
+            {
+                foreach (var key in new[] { "ReferencedTextures", "CachedReferencedTextures" })
+                    if (mm.TryGetValue(out CUE4Parse.UE4.Objects.UObject.FPackageIndex[] arr, key)) refs.AddRange(arr);
+                try { if (mm.TryGetValue(out CUE4Parse.UE4.Assets.Objects.FStructFallback ced, "CachedExpressionData") && ced.TryGetValue(out CUE4Parse.UE4.Objects.UObject.FPackageIndex[] arr2, "ReferencedTextures")) refs.AddRange(arr2); } catch { }
+            }
+            foreach (var r in refs)
+                if (r.TryLoad<CUE4Parse.UE4.Assets.Exports.Texture.UTexture>(out var t3) && Good(t3)
+                    && !System.Text.RegularExpressions.Regex.IsMatch(t3.Name, CUE4Parse.UE4.Assets.Exports.Material.CMaterialParams2.RegexNormals + "|_n$|_nrm|normal|rough|_ao|_disp|height|spec|metal", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { tex = t3.GetPathName(); break; }
+        }
         float[]? col = null;
         if (prm.TryGetLinearColor(out var c, "Color", "BaseColor", "Base Color", "Diffuse", "Base Colour", "Tint", "DiffuseColor")) col = [c.R, c.G, c.B];
+        // colour parameters under other spellings ("Base color"): the instance's own values, then the parent
+        // material's cached parameter defaults
+        var colRx = new System.Text.RegularExpressions.Regex("colou?r|tint|diffuse|albedo", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        for (UObject? mm = m; col == null && mm != null; mm = mm.GetOrDefault<FPackageIndex?>("Parent") is { } pp && pp.TryLoad<UObject>(out var po) ? po : null)
+        {
+            try
+            {
+                foreach (var vp in mm.GetOrDefault<CUE4Parse.UE4.Assets.Objects.FStructFallback[]>("VectorParameterValues", []))
+                {
+                    var pn = vp.GetOrDefault<CUE4Parse.UE4.Assets.Objects.FStructFallback>("ParameterInfo")?.GetOrDefault<FName>("Name").Text ?? "";
+                    if (colRx.IsMatch(pn) && vp.TryGetValue(out FLinearColor lc, "ParameterValue")) { col = [lc.R, lc.G, lc.B]; break; }
+                }
+                if (col == null && mm.TryGetValue(out CUE4Parse.UE4.Assets.Objects.FStructFallback ced2, "CachedExpressionData")
+                    && ced2.TryGetValue(out CUE4Parse.UE4.Assets.Objects.FStructFallback pars, "Parameters")
+                    && pars.TryGetValue(out FLinearColor[] vv, "VectorValues"))
+                {
+                    // Entries[1] lists the vector parameters, in the order of VectorValues
+                    var ents = pars.Properties.Where(p => p.Name.Text == "Entries").Select(p => p.Tag?.GenericValue).ToList();
+                    if (ents.Count > 1 && (ents[1] is CUE4Parse.UE4.Assets.Objects.FScriptStruct es ? es.StructType : ents[1]) is CUE4Parse.UE4.Assets.Objects.FStructFallback e1
+                        && e1.TryGetValue(out CUE4Parse.UE4.Assets.Objects.FStructFallback[] infos, "ParameterInfos"))
+                        for (var vi = 0; vi < infos.Length && vi < vv.Length; vi++)
+                            if (colRx.IsMatch(infos[vi].GetOrDefault<FName>("Name").Text)) { col = [vv[vi].R, vv[vi].G, vv[vi].B]; break; }
+                }
+            }
+            catch { }
+        }
         res.Add(new { name = m.Name, tex = tex?.Split('.')[0], col });
     }
     return res;

@@ -41,14 +41,8 @@ var arm: SpringArm3D
 var cam: Camera3D
 var scene_cam: Camera3D        # the talks' fixed cameras
 var touch
-var hud: Control
-var hud_obj: Label
-var hud_speech: Label
-var hud_speech_box: Panel
-var hud_count: Label
-var hud_overdue: Label
-var hud_health: ProgressBar
-var hud_bags: Label
+var hud: Control               # the UI widget (HUD), rebuilt from its WidgetTree
+var ui := {}                   # its widgets by name
 
 # ThirdPersonCharacter's variables
 var f := {}                    # the story flags, by their original names (CanTalkTo..., IsIn...Cutscene, HasFinished...)
@@ -60,6 +54,8 @@ var punching := false
 var stomping := false
 var disable_movement := false
 var game_speed := 1.0
+var speedy_t := -1.0           # time into the "speedy game" timeline (-1: not playing)
+var SPEEDY_LEN := 2.0          # its TimelineLength (read from timelines.json)
 var crate_taken := false
 var krabs_call := false
 # the boat car (Sedan)
@@ -68,6 +64,7 @@ var car_skel: Node3D = null
 var in_car := false
 var car_v := 0.0
 var car_near := false
+var car_box_local := Transform3D.IDENTITY   # the Sedan's Box relative to the car
 var triggers := []             # {actor, cls, xf (box centre), ext (half size), inside}
 var bags := []                 # {node, pos, taken}
 var crate := {}
@@ -84,11 +81,12 @@ func _ready():
 	for o in data["objects"]: objs[o["name"]] = o
 	var cj = JSON.parse_string(FileAccess.get_file_as_string("res://levels/cdo.json")) if FileAccess.file_exists("res://levels/cdo.json") else {}
 	if cj is Dictionary: cdo = cj
+	var tl = JSON.parse_string(FileAccess.get_file_as_string("res://levels/timelines.json")) if FileAccess.file_exists("res://levels/timelines.json") else {}
+	if tl is Dictionary and tl.has("ThirdPersonCharacter:speedy game_Template"): SPEEDY_LEN = float(tl["ThirdPersonCharacter:speedy game_Template"]["length"])
 	if level_scene == null: level_scene = load("res://levels/main.tscn")
 	level = level_scene.instantiate(); add_child(level)
 	main.glog("game: level instanced")
-	main._environment(self)
-	if int(level.get_meta("lightmapped", 0)) > 100: _baked_light()
+	main._environment(self, int(level.get_meta("lightmapped", 0)) > 100, data)
 	_player()
 	_car()
 	_pickups()
@@ -102,11 +100,6 @@ func _ready():
 	t0 = Time.get_ticks_msec()
 	main.glog("game: ready, player at %s, %d triggers, %d bags, %d fish" % [player.global_position, triggers.size(), bags.size(), fish.size()])
 	_lab_setup()
-
-func _baked_light():
-	for c in get_children():
-		if c is WorldEnvironment: c.environment.ambient_light_energy = 0.45
-		if c is DirectionalLight3D: c.light_energy = 0.35
 
 func _exit_tree():
 	Engine.time_scale = 1.0
@@ -179,16 +172,16 @@ func use_meth():
 	if meth_bags < 1.0 or in_car: return
 	meth_bags -= 1.0
 	main.play_sound("meth_snort")
-	game_speed = 3.0
+	game_speed = 3.0; speedy_t = 0.0   # "speedy game".PlayFromStart()
 	full_health -= 5.0
-	await get_tree().create_timer(12.0, false).timeout
-	game_speed = 1.0
+	await get_tree().create_timer(12.0, false).timeout   # Delay 12 (game time: shorter in real time while sped up)
+	game_speed = 1.0; speedy_t = 0.0
 
 # E: the level blueprint's E handlers all run on the same press
 func use():
 	if krabs_call:   # the call from Mr Krabs: E brings up the ending menu
 		krabs_call = false
-		hud.visible = false; touch.visible = false
+		hud.visible = false; touch.visible = false; main.close_pause()   # RemoveAllWidgets, then the ending_menu widget
 		main.ending_menu()
 		return
 	if _car_toggle(): return
@@ -291,22 +284,40 @@ func _car_toggle() -> bool:
 
 # ---------- pick-ups: meth bags (spin, + 1 bag) and the crate ----------
 func _pickups():
+	var boxes := {}
+	for b in data.get("boxes", []):
+		if b.has("extent"): boxes[b["actor"]] = b
 	for o in data["objects"]:
-		if o["cls"] == "meth_bag_C":
-			var n = level.get_node_or_null(("A_" + o["name"]).validate_node_name())
-			bags.append({"node": n, "pos": AnimUtil.xf(o).origin, "taken": false})
-		elif o["cls"] == "cratee_C":
-			crate = {"node": level.get_node_or_null(("A_" + o["name"]).validate_node_name()), "pos": AnimUtil.xf(o).origin}
+		if o["cls"] != "meth_bag_C" and o["cls"] != "cratee_C": continue
+		var n: Node3D = level.get_node_or_null(("A_" + o["name"]).validate_node_name())
+		if n:   # the actor node at the actor's place, so it turns about its own axis
+			var ax = AnimUtil.xf(o); ax = Transform3D(ax.basis.orthonormalized(), ax.origin)
+			for c in n.get_children():
+				if c is Node3D: c.transform = ax.affine_inverse() * n.transform * c.transform
+			n.transform = ax
+		var e = {"node": n, "pos": AnimUtil.xf(o).origin, "taken": false,
+			"spin": float(o["props"].get("Rotation_Speed", _cdo(o["cls"]).get("Rotation_Speed", "30")))}
+		if boxes.has(o["name"]) and n:   # the pick-up's own Box (it turns with the bag)
+			var bx = AnimUtil.xf(boxes[o["name"]]["xf"]); var ee = boxes[o["name"]]["extent"]
+			e["box_local"] = n.global_transform.affine_inverse() * Transform3D(bx.basis.orthonormalized(), bx.origin)
+			e["ext"] = Vector3(abs(ee[0]), abs(ee[1]), abs(ee[2])) * bx.basis.get_scale()
+		if o["cls"] == "meth_bag_C": bags.append(e)
+		else: crate = e
+
+func _touching(e: Dictionary, p: Vector3, r := 1.5) -> bool:
+	if e.has("box_local") and e["node"]:
+		return _inside({"xf": e["node"].global_transform * e["box_local"], "ext": e["ext"]}, p)
+	return p.distance_to(e["pos"]) < r
 
 func _bags_tick(dt):
 	for b in bags:
 		if b["taken"]: continue
-		if b["node"]: b["node"].rotate_y(dt * 1.5)   # Rotation_Speed
-		if player.global_position.distance_to(b["pos"]) < 1.5 and not in_car:
+		if b["node"]: b["node"].rotate_object_local(Vector3.UP, -deg_to_rad(b["spin"]) * dt)   # Tick: AddActorLocalRotation(yaw Rotation_Speed * dt)
+		if not in_car and _touching(b, player.global_position):
 			b["taken"] = true; meth_bags += 1.0
 			main.play_sound("pick_up")
 			if b["node"]: b["node"].visible = false
-	if not crate.is_empty() and not crate_taken and f.get("HasFinished_patrick1", false) and player.global_position.distance_to(crate["pos"]) < 1.8:
+	if not crate.is_empty() and not crate_taken and f.get("HasFinished_patrick1", false) and _touching(crate, player.global_position, 1.8):
 		crate_taken = true
 		if crate["node"]: crate["node"].visible = false
 		main.glog("story: crate picked up")
@@ -379,24 +390,24 @@ func _fish_tick(dt):
 
 # ---------- trigger boxes ----------
 func _triggers():
+	# each actor's own box component as placed in the level: its world transform and its real BoxExtent
+	# (the instance's, else its Blueprint template's, else BoxComponent's default 32 cm), times its scale
 	var boxes := {}
-	for m in data["meshes"]:
-		if m.has("box"): boxes[m["actor"]] = m
+	for b in data.get("boxes", []):
+		if b.has("extent"): boxes[b["actor"]] = b
 	for o in data["objects"]:
 		var cls = o["cls"]
 		if not (cls.begins_with("triggerbox") or cls.begins_with("TriggerBox_Blueprint") or cls == "Sedan_C"): continue
 		var t = {"actor": o["name"], "cls": cls, "inside": false}
+		var bx: Transform3D; var e: Vector3
 		if boxes.has(o["name"]):
-			var bx = AnimUtil.xf(boxes[o["name"]]["xf"])
-			var e = boxes[o["name"]]["box"]
-			t["xf"] = Transform3D(bx.basis.orthonormalized(), bx.origin)
-			t["ext"] = Vector3(abs(e[0]), abs(e[1]), abs(e[2])) * bx.basis.get_scale()
+			bx = AnimUtil.xf(boxes[o["name"]]["xf"]); var ee = boxes[o["name"]]["extent"]; e = Vector3(ee[0], ee[1], ee[2])
 		else:
-			var ax = AnimUtil.xf(o)
-			t["xf"] = Transform3D(ax.basis.orthonormalized(), ax.origin)
-			t["ext"] = Vector3(0.32, 0.32, 0.32) * ax.basis.get_scale()
-		if cls == "Sedan_C": t["ext"] = Vector3(3.2, 2.0, 3.2)
+			bx = AnimUtil.xf(o); e = Vector3(0.32, 0.32, 0.32)
+		t["xf"] = Transform3D(bx.basis.orthonormalized(), bx.origin)
+		t["ext"] = Vector3(abs(e.x), abs(e.y), abs(e.z)) * bx.basis.get_scale()
 		if cls.begins_with("TriggerBox_Blueprint"): t["dest"] = _teleport_dest(o)
+		if cls == "Sedan_C" and car: car_box_local = car.global_transform.affine_inverse() * t["xf"]
 		triggers.append(t)
 		main.glog("trigger %s %s at %s ext %s" % [o["name"], cls, t["xf"].origin, t["ext"]])
 
@@ -429,7 +440,8 @@ func _triggers_tick():
 	var p = car.global_position if in_car and car else player.global_position
 	for t in triggers.duplicate():
 		var now = _inside(t, p)
-		if t["cls"] == "Sedan_C": now = not in_car and car != null and car.global_position.distance_to(p) < 3.6
+		if t["cls"] == "Sedan_C":   # the car's Box moves with the car
+			now = not in_car and car != null and _inside({"xf": car.global_transform * car_box_local, "ext": t["ext"]}, p)
 		if now == t["inside"]: continue
 		t["inside"] = now
 		_overlap(t, now)
@@ -482,8 +494,13 @@ func _hide_actor(name: String):
 
 # ---------- every frame ----------
 func _physics_process(dt):
-	# GlobalTimeDilation follows Game Speed through the "speedy game" timeline
-	Engine.time_scale = move_toward(Engine.time_scale, game_speed, 2.0 * dt / max(Engine.time_scale, 0.01))
+	# the "speedy game" timeline (exported: 2 s, its track linear 0 -> 1): each update sets GlobalTimeDilation to
+	# Lerp(current dilation, Game Speed, track value); it runs in game time like the actor that owns it
+	if speedy_t >= 0.0:
+		speedy_t += dt
+		var a = clampf(speedy_t / SPEEDY_LEN, 0.0, 1.0)
+		Engine.time_scale = lerpf(Engine.time_scale, game_speed, a)
+		if speedy_t >= SPEEDY_LEN: speedy_t = -1.0
 	_triggers_tick()
 	_bags_tick(dt)
 	_fish_tick(dt)
@@ -540,73 +557,80 @@ func _camera(_dt):
 	pivot.rotation = Vector3(cam_pitch if not in_car else -0.25, cam_yaw, 0)
 	arm.spring_length = ARM if not in_car else 7.0
 
-# ---------- the UI widget ----------
+# ---------- the UI widget (HUD) ----------
 func _hud():
+	var layer = CanvasLayer.new(); layer.layer = 5; add_child(layer)
 	hud = Control.new(); hud.set_anchors_preset(Control.PRESET_FULL_RECT); hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var layer = CanvasLayer.new(); layer.layer = 5; add_child(layer); layer.add_child(hud)
-	var inset = 0.08 * get_viewport().get_visible_rect().size.x
-	hud_obj = _label(hud, 28, Vector2(inset + 90, 24), Vector2(640, 110), HORIZONTAL_ALIGNMENT_LEFT)
-	hud_count = _label(hud, 34, Vector2(inset + 90, 110), Vector2(400, 50), HORIZONTAL_ALIGNMENT_LEFT)
-	hud_overdue = _label(hud, 34, Vector2(inset + 90, 160), Vector2(600, 50), HORIZONTAL_ALIGNMENT_LEFT)
-	hud_health = ProgressBar.new(); hud_health.show_percentage = false; hud_health.min_value = 0; hud_health.max_value = 1; hud_health.step = 0.001
-	hud_health.position = Vector2(get_viewport().get_visible_rect().size.x - inset - 360, 30); hud_health.size = Vector2(360, 30)
-	var fg = StyleBoxFlat.new(); fg.bg_color = Color(0.85, 0.1, 0.1); var bg = StyleBoxFlat.new(); bg.bg_color = Color(0, 0, 0, 0.5)
-	var rep = "res://assets/tex/spongebobs_meth/Content/UI/rep.png"   # the widget's sponge picture fills the bar
-	if ResourceLoader.exists(rep):
-		var tx = StyleBoxTexture.new(); tx.texture = load(rep); tx.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT; fg = tx
-	hud_health.add_theme_stylebox_override("fill", fg); hud_health.add_theme_stylebox_override("background", bg); hud.add_child(hud_health)
-	hud_bags = _label(hud, 28, Vector2(get_viewport().get_visible_rect().size.x - inset - 360, 66), Vector2(360, 40), HORIZONTAL_ALIGNMENT_RIGHT)
-	hud_speech_box = Panel.new(); var sb = StyleBoxFlat.new(); sb.bg_color = Color(0, 0, 0, 0.6); sb.set_corner_radius_all(12)
-	hud_speech_box.add_theme_stylebox_override("panel", sb); hud.add_child(hud_speech_box)
-	hud_speech_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	hud_speech_box.offset_left = -470; hud_speech_box.offset_right = 470; hud_speech_box.offset_top = 210; hud_speech_box.offset_bottom = 400
-	hud_speech = Label.new(); main._style(hud_speech, 30); hud_speech.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hud_speech.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); hud_speech.offset_left = 24; hud_speech.offset_right = -24; hud_speech.offset_top = 12; hud_speech.offset_bottom = -12
-	hud_speech.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; hud_speech.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hud_speech_box.add_child(hud_speech)
+	layer.add_child(hud)
+	ui = main.widget("UI", hud)
 
-func _label(parent, size, pos, sz, align) -> Label:
-	var l = Label.new(); main._style(l, size); l.position = pos; l.size = sz; l.horizontal_alignment = align
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.mouse_filter = Control.MOUSE_FILTER_IGNORE; parent.add_child(l); return l
+func _v(names: Array, on: bool): main.vis(ui, names, on)
 
-var overdue_text := ""
-func _overdue(t: String):   # "+/- Overdue meth money" for 4 s
-	overdue_text = t
-	await get_tree().create_timer(4.0, false).timeout
-	if overdue_text == t: overdue_text = ""
+# the bound texts: Meth_bags as Conv_FloatToText (0-3 decimals), Theifs killed, Full Health / current health
+static func _float_text(v: float) -> String:
+	var t = "%.3f" % v
+	while t.contains(".") and (t.ends_with("0") or t.ends_with(".")): t = t.left(t.length() - 1)
+	return t
 
+# UI_C's Tick, block for block: each step shows / hides its widgets and stops at the first cutscene running;
+# the two "DoOnce" parts show the +/- overdue meth money for 4 s
+var once_plus := false
+var once_minus := false
 func _hud_tick():
-	# the widget's Tick, in order: which objective, which speech box, the counters
-	var obj := "objective1"; var speech := ""; var count := ""
-	if f.get("HasFinished_krabs1", false) or f.get("IsIn_krabs1", false): obj = "objective2"; count = "%d/5" % int(meth_bags)
-	if f.get("HasFinished_krabs2", false) or f.get("IsIn_krabs2", false): obj = "objective3"; count = ""
-	if f.get("HasFinished_squidward1", false) or f.get("IsIn_squidward1", false): obj = "objective4"
-	if f.get("IsIn_plankton", false): obj = ""
-	if f.get("HasFinished_plankton", false):
-		obj = "objective5"
-		if not once.has("plus"): once["plus"] = true; _overdue(T.OVERDUE_PLUS)
-	if f.get("IsIn_squidward2", false) or f.get("HasFinished_squidward2", false):
-		obj = "objective6"
-		if not once.has("minus"): once["minus"] = true; _overdue(T.OVERDUE_MINUS)
-	if f.get("IsIn_sandy1", false) or f.get("HasFinished_sandy1", false): obj = "objective7"; count = "%d/3" % thieves
-	if f.get("HasFinished_sandy1", false) and thieves >= 3: obj = "objective8"
-	if f.get("IsIn_sandy2", false) or f.get("HasFinished_sandy2", false): obj = "objective9"; count = ""
-	if f.get("IsIn_patrick1", false) or f.get("HasFinished_patrick1", false): obj = "objective10"
-	if crate_taken: obj = "objective11"
-	if f.get("IsIn_patrick2", false) or f.get("HasFinished_patrick2", false): obj = ""
-	var names = {"krabs1": "speech1", "krabs2": "speech2", "squidward1": "speech3", "plankton": "speech4", "squidward2": "speech5",
-		"sandy1": "speech6", "sandy2": "speech7", "patrick1": "speech9", "patrick2": "speech10"}
-	for s in names:
-		if f.get("IsIn_" + s, false): speech = names[s]
-	if krabs_call: speech = "speech11"
-	hud_obj.text = T.OBJECTIVE.get(obj, "")
-	hud_count.text = count
-	hud_overdue.text = overdue_text
-	hud_speech.text = T.SPEECH.get(speech, "")
-	hud_speech_box.visible = speech != "" and hud_speech.text != ""
-	hud_health.value = full_health / max(current_health, 1.0)   # GetPercent: Full Health / current health
-	hud_bags.text = "Meth: %d" % int(meth_bags)
+	if ui.is_empty(): return
+	if ui.has("TextBlock_168"): ui["TextBlock_168"].text = _float_text(meth_bags)
+	if ui.has("number"): ui["number"].text = _float_text(meth_bags)
+	if ui.has("number2"): ui["number2"].text = str(thieves)
+	if ui.has("ProgressBar_70"): ui["ProgressBar_70"].value = full_health / max(current_health, 0.0001)
 	if touch: touch.can_use = _can_use()
+	if f.get("IsIn_krabs1", false):
+		_v(["box", "speech1", "objective2", "number", "outof5"], true); _v(["objective1"], false); return
+	_v(["box", "speech1"], false)
+	if f.get("IsIn_krabs2", false):
+		_v(["speech2", "box2", "objective3"], true); _v(["objective2", "box", "number", "outof5"], false); return
+	_v(["box2", "speech2"], false)
+	if f.get("IsIn_squidward1", false):
+		_v(["speech3", "box3", "objective4"], true); _v(["objective3"], false); return
+	_v(["speech3", "box3"], false)
+	if f.get("IsIn_plankton", false):
+		_v(["box4", "speech4"], true); _v(["objective4"], false); return
+	_v(["box4", "speech4"], false)
+	if not f.get("HasFinished_plankton", false): return
+	if not once_plus:
+		once_plus = true
+		_v(["objective5", "+overduemethmoney"], true)
+		get_tree().create_timer(4.0, false).timeout.connect(func(): _v(["+overduemethmoney"], false))
+	if f.get("IsIn_squidward2", false):
+		if not once_minus:
+			once_minus = true
+			_v(["speech5", "box5", "objective6", "-overduemethmoney"], true)
+			get_tree().create_timer(4.0, false).timeout.connect(func(): _v(["-overduemethmoney", "objective5"], false))
+		return
+	_v(["box5", "speech5"], false)
+	if f.get("IsIn_sandy1", false):
+		_v(["speech6", "box6", "objective7", "number2", "3"], true); _v(["objective6"], false); return
+	_v(["speech6", "box6"], false)
+	if not f.get("HasFinished_sandy1", false): return
+	if thieves < 3: return
+	_v(["objective7"], false); _v(["objective8"], true)
+	if f.get("IsIn_sandy2", false):
+		_v(["box7", "objective9", "speech7"], true); _v(["objective8", "3", "number2"], false); return
+	_v(["speech7", "box7"], false)
+	if not f.get("HasFinished_sandy2", false): return
+	_v(["objective8"], false)
+	if f.get("IsIn_patrick1", false):
+		_v(["box8", "speech9", "objective10"], true); _v(["objective9"], false); return
+	_v(["box8", "speech9"], false)
+	if not crate_taken: return
+	_v(["objective10"], false); _v(["objective11"], true)
+	if f.get("IsIn_patrick2", false):
+		_v(["speech10", "box9"], true); _v(["objective11"], false); return
+	_v(["speech10", "box9"], false)
+	if not f.get("HasFinished_patrick2", false): return
+	_v(["objective11"], false)
+	if krabs_call:
+		_v(["box10", "speech11"], true); return
+	_v(["speech11", "box10"], false)
 
 func _can_use() -> bool:
 	if krabs_call or car_near or in_car: return true
@@ -645,8 +669,12 @@ func _lab_setup():
 		top.size = float(tp[2]); top.far = 800.0; add_child(top); top.global_position = Vector3(float(tp[0]), 300, float(tp[1]))
 		top.rotation_degrees = Vector3(-90, 0, 0); top.current = true; touch.visible = false
 	if lab.has("LAB_METH"): _at(1.0, use_meth)
-	if lab.has("LAB_CAR"):
-		player.global_position = car.global_position + Vector3(0, 0.9, -2.5)
+	if lab.has("LAB_PAUSE"):   # the pause menu over the running game (and its controls page)
+		_at(1.0, pause)
+		lab_move = Vector2(0, -1); lab_move_until = 8.0
+		if lab["LAB_PAUSE"] == "controls": _at(2.0, func(): main.pause_w["controls"].button_down.emit())
+	if lab.has("LAB_CAR"):   # beside the car, inside its Box
+		player.global_position = car.global_transform * (car_box_local * Vector3(0, 0, 0)) + car.global_transform.basis.z.normalized() * -1.6 + Vector3(0, 0.3, 0)
 		_at(1.0, use)
 		_at(2.0, func(): lab_move = Vector2(0, -1); lab_move_until = 9.0)
 		_at(4.5, func(): lab_move = Vector2(0.6, -1))

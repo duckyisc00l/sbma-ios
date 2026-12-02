@@ -52,6 +52,7 @@ static func character(glb: String, anims: Dictionary, loop := {}) -> Node3D:
 	ap.add_animation_library("", lib)
 	inst.add_child(ap)
 	_pin_rigid_parts(inst, sk)
+	_seat_parts(inst, glb)
 	return inst
 
 # Parts of a character that aren't skinned (SpongeBob's hat) ride on the nearest bone, as they would on its socket
@@ -69,6 +70,45 @@ static func _pin_rigid_parts(inst: Node3D, sk: Skeleton3D):
 		var bone_xf = _xf_to(sk, inst) * sk.get_bone_global_rest(best)
 		var keep = bone_xf.affine_inverse() * _xf_to(mi, inst)
 		mi.get_parent().remove_child(mi); att.add_child(mi); mi.transform = keep
+
+# SpongeBob's hat is a separate shell in his mesh whose brim only grazes the top of his head, so in game it reads as
+# floating; it is lowered onto the sponge (every vertex above the head's top, which is the hat and nothing else)
+const SEAT := {"spongebob_drunk_bind": [0.0900, -0.0032]}
+static var _seated := {}
+
+static func _seat_parts(inst: Node3D, glb: String):
+	var key = glb.get_file().get_basename()
+	if not SEAT.has(key): return
+	for mi in inst.find_children("*", "MeshInstance3D", true, false):
+		var src: Mesh = mi.mesh
+		if src == null: continue
+		if not _seated.has(src):
+			var out = ArrayMesh.new()
+			for si in src.get_surface_count():
+				var arr = src.surface_get_arrays(si)
+				var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+				for i in v.size():
+					if v[i].y > SEAT[key][0]: v[i].y += SEAT[key][1]
+				arr[Mesh.ARRAY_VERTEX] = v
+				var fmt = src.surface_get_format(si) & ~Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES
+				out.add_surface_from_arrays(src.surface_get_primitive_type(si), arr, [], {}, fmt)
+				out.surface_set_material(si, src.surface_get_material(si))
+			_seated[src] = out
+		mi.mesh = _seated[src]
+
+# the level's own material for the character's mesh (the snow fish's mesh has no material of its own, only the one
+# its actor sets), applied when the mesh's surface has no texture
+static func apply_mats(model: Node, mats) -> void:
+	if model == null or not (mats is Array) or mats.is_empty(): return
+	var t = str(mats[0].get("tex", "")) if mats[0] is Dictionary else ""
+	if t == "" or t == "<null>": return
+	var p = "res://assets/tex/" + t.trim_prefix("/") + ".png"
+	if not ResourceLoader.exists(p): return
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var cur = mi.mesh.surface_get_material(0) if mi.mesh and mi.mesh.get_surface_count() > 0 else null
+		if cur is BaseMaterial3D and cur.albedo_texture != null: continue
+		var m = StandardMaterial3D.new(); m.albedo_texture = load(p); m.roughness = 1.0
+		mi.material_override = m
 
 static func _xf_to(n: Node3D, root: Node3D) -> Transform3D:   # n's transform relative to root, without needing the scene tree
 	var t = Transform3D.IDENTITY; var cur: Node = n

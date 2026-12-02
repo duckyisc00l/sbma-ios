@@ -355,6 +355,7 @@ func _fish():
 			var holder = Node3D.new(); body.add_child(holder)
 			holder.transform = Transform3D(Basis(Vector3.UP, body.rotation.y), body.global_position).affine_inverse() * AnimUtil.xf(entry["xf"])
 			holder.add_child(m)
+			AnimUtil.apply_mats(m, entry.get("mats", []))
 			AnimUtil.play(m, "walk")
 		if src: src.queue_free()
 		var d = _cdo(o["cls"])

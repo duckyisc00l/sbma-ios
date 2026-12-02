@@ -1,0 +1,25 @@
+19.7 SBMA starting: iOS gl_compatibility (2622, 1206)
+23.2 camera CameraActor_1
+213.2 start_game: begin
+255.1 loading 0%
+255.9 loading 49%
+260.3 start_game: level loaded in 5221 ms ((res://levels/main.tscn):<PackedScene#-9223371940150900592>)
+260.7 game: level instanced
+260.7 player anims: { "idle": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/s_Idle.json", "run": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/s_Running.json", "jump": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/s_Jumping_Up.json", "fall": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/s_Fall_A_Loop.json", "land": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/s_Jumping_Down.json", "punch": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/s_Punching.json", "stomp": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/s_Stomp.json", "sit": "res://assets/anims/spongebobs_meth/Content/anims/spongebob/Sitting_Idle.json" }
+260.9 car at (172.3, 1.5, -2.5), parts 4, skeletal true (visible false)
+261.5 trigger TriggerBox_Blueprint TriggerBox_Blueprint_C at (-72.6, 1.8, 1.1) ext (1.125, 2.6875, 0.4)
+261.5 trigger TriggerBox_Blueprint2 TriggerBox_Blueprint_C at (-72.6, 1.8, -1.5) ext (1.125, 2.6875, 0.4)
+261.5 trigger triggerbox2_2 triggerbox2_C at (176.4, 2.6, -6.8) ext (0.72, 1.04, 1.2)
+261.5 trigger triggerbox3_2 triggerbox3_C at (176.44, 2.67, -6.74) ext (0.72, 0.88, 1.096)
+261.5 trigger triggerbox4_2 triggerbox4_C at (-72.45, 2.26, -7.18) ext (0.5304, 0.9928, 0.548)
+261.5 trigger triggerbox5_2 triggerbox5_C at (15.06, 2.0, -31.0) ext (0.4984, 0.4984, 0.6064)
+261.5 trigger triggerbox6_2 triggerbox6_C at (-72.45, 2.15, -7.17) ext (0.5352, 1.104, 0.52)
+261.5 trigger TriggerBox_Blueprint_3 TriggerBox_Blueprint_2_C at (26.4, 1.5, 83.2) ext (1.125, 2.6875, 0.4)
+261.5 trigger TriggerBox_Blueprint5_2 TriggerBox_Blueprint_C at (26.6, 1.7, 85.0) ext (1.125, 2.6875, 0.4)
+261.5 trigger triggerbox7_2 triggerbox7_C at (31.8, 2.7, 87.7) ext (0.64, 0.96, 0.56)
+261.5 trigger triggerbox8_2 triggerbox8_C at (31.8, 2.7, 87.7) ext (0.64, 0.96, 0.56)
+261.5 trigger triggerbox9_2 triggerbox9_C at (-117.8, 2.3, 3.4) ext (0.88, 0.96, 0.96)
+261.5 trigger triggerbox10_2 triggerbox10_C at (-117.8, 2.3, 3.4) ext (0.88, 0.96, 0.96)
+261.5 trigger Sedan_2 Sedan_C at (172.3, 2.2, -2.5) ext (2.4, 0.32, 1.36)
+261.7 game: ready, player at (178.8, 2.262846, -0.7), 14 triggers, 23 bags, 35 fish
+261.7 start_game: game ready

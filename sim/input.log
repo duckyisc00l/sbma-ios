@@ -1,0 +1,1 @@
+/Users/runner/work/sbma-ios/sbma-ios/ci/sim/run.sh: line 14: 23012 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV or exit 127' "$s" "$@"

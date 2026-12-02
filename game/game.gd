@@ -40,6 +40,7 @@ var player: CharacterBody3D
 var model: Node3D              # SpongeBob
 var pivot: Node3D              # camera boom pivot (control rotation)
 var arm: SpringArm3D
+var side_arm: SpringArm3D
 var cam: Camera3D
 var scene_cam: Camera3D        # the talks' fixed cameras
 var touch
@@ -138,7 +139,12 @@ func _player():
 	pivot = Node3D.new(); pivot.name = "CameraBoom"; add_child(pivot)
 	arm = SpringArm3D.new(); arm.spring_length = ARM; arm.margin = 0.2
 	var sph = SphereShape3D.new(); sph.radius = 0.2; arm.shape = sph
-	pivot.add_child(arm); arm.add_excluded_object(player.get_rid()); arm.position = CAM_SIDE
+	# the shoulder offset is its own short arm, so walls stop it too (the camera never ends up inside a wall)
+	side_arm = SpringArm3D.new(); side_arm.spring_length = CAM_SIDE.x; side_arm.margin = 0.2; side_arm.shape = sph
+	side_arm.position = Vector3(0, CAM_SIDE.y, 0); side_arm.rotation.y = PI / 2   # its +Z points to SpongeBob's right
+	pivot.add_child(side_arm); side_arm.add_excluded_object(player.get_rid())
+	var side_end = Node3D.new(); side_end.rotation.y = -PI / 2; side_arm.add_child(side_end)
+	side_end.add_child(arm); arm.add_excluded_object(player.get_rid())
 	cam = Camera3D.new(); cam.keep_aspect = Camera3D.KEEP_WIDTH; cam.fov = 90.0; cam.near = 0.05; cam.far = 1500.0; arm.add_child(cam); cam.current = true
 	cam_yaw = player.rotation.y - PI / 2   # the camera looks along the character's forward
 
@@ -258,7 +264,7 @@ func _car():
 	car.global_transform = Transform3D(axf.basis.orthonormalized(), axf.origin)
 	var cs = CollisionShape3D.new(); var box = BoxShape3D.new(); box.size = Vector3(4.2, 1.4, 2.0); cs.shape = box; cs.position.y = 0.6
 	car.add_child(cs); car.collision_layer = 2
-	if arm: arm.add_excluded_object(car.get_rid())
+	if arm: arm.add_excluded_object(car.get_rid()); side_arm.add_excluded_object(car.get_rid())
 	var src = level.get_node_or_null(("A_" + o["name"]).validate_node_name())
 	if src:
 		for c in src.get_children():
@@ -329,6 +335,9 @@ func _fish():
 	var walk = AnimUtil.find("fish_h_anim", "npcs/fish_h")
 	if walk == "": walk = AnimUtil.find("walk", "npcs")
 	var death = AnimUtil.find("fish_h_death", "npcs")
+	var idle = AnimUtil.find("fish_h_beach_Idle", "npcs")   # the fish AnimBP blends Idle and Walking by speed
+	var walk2 = AnimUtil.find("fish_h_beach_Walking", "npcs")
+	if walk2 != "": walk = walk2
 	for o in data["objects"]:
 		if not o["cls"] in FISH: continue
 		var entry = null
@@ -341,7 +350,7 @@ func _fish():
 		body.global_position = axf.origin; body.rotation.y = _yaw_of(axf.basis.orthonormalized() * Vector3(1, 0, 0))
 		body.collision_layer = 4; body.collision_mask = 1
 		var cs = CollisionShape3D.new(); var cap = CapsuleShape3D.new(); cap.radius = 0.4; cap.height = 1.8; cs.shape = cap; body.add_child(cs)
-		var m = AnimUtil.character("res://assets/meshes/" + str(entry["mesh"]).trim_prefix("/"), {"walk": walk, "death": death}, {"death": false})
+		var m = AnimUtil.character("res://assets/meshes/" + str(entry["mesh"]).trim_prefix("/"), {"walk": walk, "idle": idle, "death": death}, {"death": false})
 		if m:
 			var holder = Node3D.new(); body.add_child(holder)
 			holder.transform = Transform3D(Basis(Vector3.UP, body.rotation.y), body.global_position).affine_inverse() * AnimUtil.xf(entry["xf"])
@@ -360,7 +369,7 @@ func _cdo(cls: String) -> Dictionary:
 
 func _hit_fish(fi):
 	main.play_sound("punch_sound_effect")
-	fi["health"] -= fi["damage"]
+	fi["health"] -= fi["damage"]; fi["flee"] = 2.5
 	main.glog("fish %s hit, health %d" % [fi["body"].name, fi["health"]])
 	if fi["health"] <= 0 and not fi["dead"]:
 		fi["dead"] = true
@@ -376,18 +385,39 @@ func _fish_tick(dt):
 		var v = Vector3.ZERO
 		# the fish blueprints: on Tick, Delay(RandomFloatInRange(1, 3)), then AI MoveTo a random reachable point within
 		# 1500 cm of the fish, with an acceptance radius of 5 m (so a new point every 1-3 s, stopping within 5 m of it)
+		# Smarter than the original (asked for): a new point is only taken if the way there is clear, a fish that
+		# hasn't moved for a second gives up and picks another, and a fish that's been punched runs off for a bit
 		fi["wait"] -= dt
-		if fi["wait"] <= 0.0:
-			var a = randf() * TAU; var r = sqrt(randf()) * 15.0
-			fi["target"] = b.global_position + Vector3(cos(a) * r, 0, sin(a) * r)
-			fi["wait"] = randf_range(1.0, 3.0)
+		var flee = fi.get("flee", 0.0)
+		if flee > 0.0:
+			fi["flee"] = flee - dt
+			var away = b.global_position - player.global_position; away.y = 0
+			fi["target"] = b.global_position + away.normalized() * 6.0
+		elif fi["wait"] <= 0.0 or fi.get("stuck", 0.0) > 1.0:
+			fi["target"] = _fish_point(b)
+			fi["wait"] = randf_range(1.0, 3.0); fi["stuck"] = 0.0
 		var d = fi["target"] - b.global_position; d.y = 0
-		if d.length() > 5.0:
-			v = d.normalized() * min(fi["speed"], 3.0)
+		var want = d.length() > (5.0 if flee <= 0.0 else 0.5)
+		if want:
+			v = d.normalized() * min(fi["speed"], 3.0) * (1.6 if flee > 0.0 else 1.0)
 			b.rotation.y = lerp_angle(b.rotation.y, _yaw_of(d), 6.0 * dt)
+			var moved = b.global_position.distance_to(fi.get("last", b.global_position))
+			fi["stuck"] = fi.get("stuck", 0.0) + dt if moved < 0.4 * dt else 0.0
+		fi["last"] = b.global_position
+		AnimUtil.play(fi["model"], "walk" if want else "idle")
 		b.velocity.x = v.x; b.velocity.z = v.z
 		b.velocity.y = 0.0 if b.is_on_floor() else b.velocity.y - GRAVITY * dt
 		b.move_and_slide()
+
+# a point within 15 m that the fish can walk straight to (nothing in the way at chest height)
+func _fish_point(b: CharacterBody3D) -> Vector3:
+	var space = get_world_3d().direct_space_state
+	for i in 8:
+		var a = randf() * TAU; var r = sqrt(randf()) * 15.0
+		var p = b.global_position + Vector3(cos(a) * r, 0, sin(a) * r)
+		var q = PhysicsRayQueryParameters3D.create(b.global_position + Vector3(0, 0.6, 0), p + Vector3(0, 0.6, 0)); q.collision_mask = 1
+		if space.intersect_ray(q).is_empty(): return p
+	return b.global_position
 
 # ---------- trigger boxes ----------
 func _triggers():
@@ -557,7 +587,8 @@ func _camera(_dt):
 	pivot.global_position = target
 	pivot.rotation = Vector3(cam_pitch if not in_car else -0.25, cam_yaw, 0)
 	arm.spring_length = ARM if not in_car else 6.0   # the Sedan's SpringArm: 600 cm
-	arm.position = CAM_SIDE if not in_car else Vector3.ZERO
+	side_arm.spring_length = CAM_SIDE.x if not in_car else 0.0
+	side_arm.position.y = CAM_SIDE.y if not in_car else 0.0
 
 # ---------- the UI widget (HUD) ----------
 func _hud():

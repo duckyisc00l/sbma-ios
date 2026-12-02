@@ -51,7 +51,31 @@ static func character(glb: String, anims: Dictionary, loop := {}) -> Node3D:
 		lib.add_animation(k, make_animation(d, sk, inst, loop.get(k, true)))
 	ap.add_animation_library("", lib)
 	inst.add_child(ap)
+	_pin_rigid_parts(inst, sk)
 	return inst
+
+# Parts of a character that aren't skinned (SpongeBob's hat) ride on the nearest bone, as they would on its socket
+static func _pin_rigid_parts(inst: Node3D, sk: Skeleton3D):
+	for mi in inst.find_children("*", "MeshInstance3D", true, false):
+		if mi.skin != null or mi.get_parent() is BoneAttachment3D: continue
+		var c_local = _xf_to(mi, inst) * mi.get_aabb().get_center()
+		var best = -1; var bd = 1e20
+		for b in sk.get_bone_count():
+			var bp = _xf_to(sk, inst) * sk.get_bone_global_rest(b).origin
+			var dd = bp.distance_to(c_local)
+			if dd < bd: bd = dd; best = b
+		if best < 0: continue
+		var att = BoneAttachment3D.new(); att.bone_name = sk.get_bone_name(best); sk.add_child(att)
+		var bone_xf = _xf_to(sk, inst) * sk.get_bone_global_rest(best)
+		var keep = bone_xf.affine_inverse() * _xf_to(mi, inst)
+		mi.get_parent().remove_child(mi); att.add_child(mi); mi.transform = keep
+
+static func _xf_to(n: Node3D, root: Node3D) -> Transform3D:   # n's transform relative to root, without needing the scene tree
+	var t = Transform3D.IDENTITY; var cur: Node = n
+	while cur != null and cur != root:
+		if cur is Node3D: t = cur.transform * t
+		cur = cur.get_parent()
+	return t
 
 static func make_animation(d: Dictionary, sk: Skeleton3D, base: Node, looped := true) -> Animation:
 	var a = Animation.new(); var fps = max(1.0, float(d["fps"])); var n = int(d["frames"])
@@ -63,12 +87,19 @@ static func make_animation(d: Dictionary, sk: Skeleton3D, base: Node, looped := 
 		if bi < 0: bi = sk.find_bone(str(bone).validate_node_name())
 		if bi < 0: continue
 		var tr = d["tracks"][bone]; var path = NodePath(skp + ":" + sk.get_bone_name(bi))
+		# the fish share one skeleton but not one build: bones keep this mesh's own lengths, and only the
+		# root-most moving bone takes the animation's movement (as an offset), so no mesh is pulled out of shape
+		var rest: Transform3D = sk.get_bone_rest(bi)
+		var is_root = sk.get_bone_parent(bi) < 0 or not d["tracks"].has(sk.get_bone_name(sk.get_bone_parent(bi)))
 		var tp = a.add_track(Animation.TYPE_POSITION_3D); a.track_set_path(tp, path)
 		var trr = a.add_track(Animation.TYPE_ROTATION_3D); a.track_set_path(trr, path)
 		var P = tr["p"]; var R = tr["r"]
+		var p0 = Vector3(P[0], P[1], P[2]) if P.size() >= 3 else Vector3.ZERO
+		var k = rest.origin.length() / max(p0.length(), 1e-6) if is_root and p0.length() > 1e-4 else 1.0
 		for f in range(min(n, R.size() / 4)):
 			var t = f / fps
-			a.position_track_insert_key(tp, t, Vector3(P[f * 3], P[f * 3 + 1], P[f * 3 + 2]))
+			var pos = Vector3(P[f * 3], P[f * 3 + 1], P[f * 3 + 2])
+			a.position_track_insert_key(tp, t, rest.origin + (pos - p0) * k if is_root else rest.origin)
 			a.rotation_track_insert_key(trr, t, Quaternion(R[f * 4], R[f * 4 + 1], R[f * 4 + 2], R[f * 4 + 3]).normalized())
 	return a
 

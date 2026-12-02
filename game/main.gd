@@ -119,6 +119,9 @@ func _environment(root: Node3D, baked := false, lj := {}):
 	# the maps' DirectionalLight (stationary, so its direct light is not in the lightmaps): 2.75 lux, pitch -66.3,
 	# yaw 7.7 (Unreal), as Godot energy 2.75 / pi
 	var sun = DirectionalLight3D.new(); sun.light_energy = SUN; sun.shadow_enabled = true
+	# phone GPUs: a bit more shadow bias, two cascades over 80 m, so open ground never ends up wholly in shadow
+	sun.shadow_bias = 0.08; sun.shadow_normal_bias = 1.5; sun.directional_shadow_max_distance = 80.0
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.rotation_degrees = Vector3(-66.3, 0, 0)
 	for o in lj.get("objects", []):
 		if o["cls"] == "DirectionalLight": sun.basis = AnimUtil.view_xf(o).basis

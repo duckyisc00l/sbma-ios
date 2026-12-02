@@ -556,7 +556,7 @@ func _camera(_dt):
 	var target = car.global_position + Vector3(0, 1.4, 0) if in_car else player.global_position
 	pivot.global_position = target
 	pivot.rotation = Vector3(cam_pitch if not in_car else -0.25, cam_yaw, 0)
-	arm.spring_length = ARM if not in_car else 7.0
+	arm.spring_length = ARM if not in_car else 6.0   # the Sedan's SpringArm: 600 cm
 	arm.position = CAM_SIDE if not in_car else Vector3.ZERO
 
 # ---------- the UI widget (HUD) ----------

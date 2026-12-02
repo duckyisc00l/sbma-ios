@@ -318,4 +318,4 @@ func _find(dir, name_part):
 static func _v(a): return Vector3(a[0], a[1], a[2])
 static func _xf(x):
 	var r = x["rot"]; var s = x["scale"]
-	return Transform3D(Basis(Quaternion(r[0], r[1], r[2], r[3]).normalized()).scaled(Vector3(s[0], s[1], s[2])), _v(x["pos"]))
+	return Transform3D(Basis(Quaternion(r[0], r[1], r[2], r[3]).normalized()).scaled_local(Vector3(s[0], s[1], s[2])), _v(x["pos"]))

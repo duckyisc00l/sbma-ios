@@ -157,7 +157,7 @@ static func length(model: Node, name: String) -> float:
 # Unreal transforms from the level JSON (already in Godot axes and metres)
 static func xf(x) -> Transform3D:
 	var r = x["rot"]; var s = x["scale"]
-	return Transform3D(Basis(Quaternion(r[0], r[1], r[2], r[3]).normalized()).scaled(Vector3(s[0], s[1], s[2])), Vector3(x["pos"][0], x["pos"][1], x["pos"][2]))
+	return Transform3D(Basis(Quaternion(r[0], r[1], r[2], r[3]).normalized()).scaled_local(Vector3(s[0], s[1], s[2])), Vector3(x["pos"][0], x["pos"][1], x["pos"][2]))
 
 # an Unreal camera or light's transform, turned so Godot's -Z looks along Unreal's +X
 static func view_xf(x) -> Transform3D:

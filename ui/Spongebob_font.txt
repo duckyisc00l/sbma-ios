@@ -1,0 +1,22 @@
+None
+${
+KqM
+J1M
+/Game/UI/Spongebob_font
+/Script/CoreUObject
+I->
+/Script/Engine
+Class
+twx
+Default__FontFace
+FontFace
+Ov=
+None
+Package
+sG
+SourceFilename
+Spongebob_font
+ X
+StrProperty
+r$
+D:/the bombing of bikini bottom/font/Spongebob font.otf

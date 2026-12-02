@@ -1,0 +1,2815 @@
+{
+  "map": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.umap",
+  "actors": 35,
+  "cells": 0,
+  "meshes": [
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "bottom_1139",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/models/bottom/bottom.glb",
+      "xf": {
+        "pos": [
+          2.5,
+          1.3,
+          5.7999997
+        ],
+        "rot": [
+          -0.7071075,
+          0,
+          0,
+          -0.7071061
+        ],
+        "scale": [
+          70,
+          70,
+          70
+        ]
+      },
+      "mats": [
+        {
+          "name": "mesh0384mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0384_0",
+          "col": null
+        },
+        {
+          "name": "mesh0002mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0002_0",
+          "col": null
+        },
+        {
+          "name": "mesh0005mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0005_0",
+          "col": null
+        },
+        {
+          "name": "mesh0007mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0007_0",
+          "col": null
+        },
+        {
+          "name": "mesh0011mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0011_0",
+          "col": null
+        },
+        {
+          "name": "mesh0019mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0019_0",
+          "col": null
+        },
+        {
+          "name": "mesh0026mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0026_0",
+          "col": null
+        },
+        {
+          "name": "mesh0043mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0043_0",
+          "col": null
+        },
+        {
+          "name": "mesh0049mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0049_0",
+          "col": null
+        },
+        {
+          "name": "mesh0050mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0050_0",
+          "col": null
+        },
+        {
+          "name": "mesh0058mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0058_0",
+          "col": null
+        },
+        {
+          "name": "mesh0074mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0074_0",
+          "col": null
+        },
+        {
+          "name": "mesh0085mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0085_0",
+          "col": null
+        },
+        {
+          "name": "mesh0101mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0101_0",
+          "col": null
+        },
+        {
+          "name": "mesh0104mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0104_0",
+          "col": null
+        },
+        {
+          "name": "mesh0110mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0110_0",
+          "col": null
+        },
+        {
+          "name": "mesh0120mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0120_0",
+          "col": null
+        },
+        {
+          "name": "mesh0121mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0121_0",
+          "col": null
+        },
+        {
+          "name": "mesh0122mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0122_0",
+          "col": null
+        },
+        {
+          "name": "mesh0124mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0124_0",
+          "col": null
+        },
+        {
+          "name": "mesh0129mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0129_0",
+          "col": null
+        },
+        {
+          "name": "mesh0139mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0139_0",
+          "col": null
+        },
+        {
+          "name": "mesh0160mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0160_0",
+          "col": null
+        },
+        {
+          "name": "mesh0172mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0172_0",
+          "col": null
+        },
+        {
+          "name": "mesh0185mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0185_0",
+          "col": null
+        },
+        {
+          "name": "mesh0188mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0188_0",
+          "col": null
+        },
+        {
+          "name": "mesh0207mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0207_0",
+          "col": null
+        },
+        {
+          "name": "mesh0227mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0227_0",
+          "col": null
+        },
+        {
+          "name": "mesh0229mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0229_0",
+          "col": null
+        },
+        {
+          "name": "mesh0248mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0248_0",
+          "col": null
+        },
+        {
+          "name": "mesh0249mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0249_0",
+          "col": null
+        },
+        {
+          "name": "mesh0251mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0251_0",
+          "col": null
+        },
+        {
+          "name": "mesh0252mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0252_0",
+          "col": null
+        },
+        {
+          "name": "mesh0260mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0260_0",
+          "col": null
+        },
+        {
+          "name": "mesh0261mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0261_0",
+          "col": null
+        },
+        {
+          "name": "mesh0267mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0267_0",
+          "col": null
+        },
+        {
+          "name": "mesh0273mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0273_0",
+          "col": null
+        },
+        {
+          "name": "mesh0276mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0276_0",
+          "col": null
+        },
+        {
+          "name": "mesh0278mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0278_0",
+          "col": null
+        },
+        {
+          "name": "mesh0289mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0289_0",
+          "col": null
+        },
+        {
+          "name": "mesh0290mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0290_0",
+          "col": null
+        },
+        {
+          "name": "mesh0294mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0294_0",
+          "col": null
+        },
+        {
+          "name": "mesh0307mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0307_0",
+          "col": null
+        },
+        {
+          "name": "mesh0310mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0310_0",
+          "col": null
+        },
+        {
+          "name": "mesh0313mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0313_0",
+          "col": null
+        },
+        {
+          "name": "mesh0318mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0318_0",
+          "col": null
+        },
+        {
+          "name": "mesh0322mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0322_0",
+          "col": null
+        },
+        {
+          "name": "mesh0324mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0324_0",
+          "col": null
+        },
+        {
+          "name": "mesh0326mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0326_0",
+          "col": null
+        },
+        {
+          "name": "mesh0327mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0327_0",
+          "col": null
+        },
+        {
+          "name": "mesh0343mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0343_0",
+          "col": null
+        },
+        {
+          "name": "mesh0362mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0362_0",
+          "col": null
+        },
+        {
+          "name": "mesh0363mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0363_0",
+          "col": null
+        },
+        {
+          "name": "mesh0365mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0365_0",
+          "col": null
+        },
+        {
+          "name": "mesh0369mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0369_0",
+          "col": null
+        },
+        {
+          "name": "mesh0373mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0373_0",
+          "col": null
+        },
+        {
+          "name": "mesh0376mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0376_0",
+          "col": null
+        },
+        {
+          "name": "mesh0379mat",
+          "tex": null,
+          "col": null
+        },
+        {
+          "name": "mesh0383mat",
+          "tex": "spongebobs_meth/Content/models/bikini_bottom_parts/t0383_0",
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_2",
+        "scale": [
+          0.49609375,
+          0.9921875
+        ],
+        "bias": [
+          0.001953125,
+          0.00390625
+        ],
+        "sv": [
+          [
+            1.2956712,
+            0.55088866,
+            0.578882,
+            6.7674403
+          ],
+          [
+            0.9331925,
+            0.6291093,
+            0.94199157,
+            0
+          ],
+          [
+            0.8950167,
+            0.4868113,
+            0.4881945,
+            1E-05
+          ],
+          [
+            0.8368429,
+            0.81591195,
+            0.8499395,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1,
+            0.44911134,
+            0.42111805,
+            -5.75
+          ],
+          [
+            -0.46500373,
+            -0.43977198,
+            -0.500161,
+            0.282095
+          ],
+          [
+            0.032782678,
+            0.01,
+            0.01,
+            0
+          ],
+          [
+            -0.4424704,
+            -0.4227412,
+            -0.47788385,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "pinapple_26",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/models/conch_street/pinapple/pinapple.glb",
+      "xf": {
+        "pos": [
+          -102.1,
+          1.8,
+          -4.1
+        ],
+        "rot": [
+          -0.7071075,
+          0,
+          0,
+          -0.70710605
+        ],
+        "scale": [
+          1.75,
+          1.75,
+          1.75
+        ]
+      },
+      "mats": [
+        {
+          "name": "gltf_embedded_1_Mat",
+          "tex": "spongebobs_meth/Content/models/conch_street/pinapple/gltf_embedded_1",
+          "col": null
+        },
+        {
+          "name": "gltf_embedded_1_Mat",
+          "tex": "spongebobs_meth/Content/models/conch_street/pinapple/gltf_embedded_1",
+          "col": null
+        },
+        null,
+        {
+          "name": "M_Basic_Wall_2",
+          "tex": null,
+          "col": [
+            0.089236446,
+            0.5018887,
+            0.810345
+          ]
+        },
+        {
+          "name": "M_Basic_Wall",
+          "tex": null,
+          "col": [
+            0.0010118436,
+            0.810345,
+            0.0015700987
+          ]
+        },
+        {
+          "name": "gltf_embedded_0_Mat",
+          "tex": "spongebobs_meth/Content/models/conch_street/pinapple/gltf_embedded_0",
+          "col": null
+        },
+        {
+          "name": "M_Basic_Wall_2",
+          "tex": null,
+          "col": [
+            0.089236446,
+            0.5018887,
+            0.810345
+          ]
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_1",
+        "scale": [
+          0.24804688,
+          0.49609375
+        ],
+        "bias": [
+          0.25097656,
+          0.001953125
+        ],
+        "sv": [
+          [
+            0.0006558895,
+            0.0002799034,
+            0.00030440092,
+            3.7738087
+          ],
+          [
+            0.7021598,
+            0.26749906,
+            0.6216544,
+            0
+          ],
+          [
+            0.18651229,
+            0.2195737,
+            0.1997759,
+            1E-05
+          ],
+          [
+            0.6344727,
+            0.54659027,
+            0.64344144,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1.2768663,
+            0.88085943,
+            0.8821311,
+            -2.8377893
+          ],
+          [
+            -0.3064677,
+            -0.36228997,
+            -0.3048586,
+            0.282095
+          ],
+          [
+            0.6885854,
+            0.27188897,
+            0.29231593,
+            0
+          ],
+          [
+            -0.29359835,
+            -0.34804967,
+            -0.3252507,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "MSH_SquidwardHouse_37",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/models/conch_street/squiddyhouse/MSH_SquidwardHouse.glb",
+      "xf": {
+        "pos": [
+          -110,
+          1.3,
+          -3.1999998
+        ],
+        "rot": [
+          -0.7071075,
+          0,
+          0,
+          -0.70710605
+        ],
+        "scale": [
+          56,
+          56,
+          56
+        ]
+      },
+      "mats": [
+        {
+          "name": "TEX_SquidwardHouse",
+          "tex": "spongebobs_meth/Content/models/conch_street/squiddyhouse/TEX_SquidwardHouse1",
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_1",
+        "scale": [
+          0.060546875,
+          0.12109375
+        ],
+        "bias": [
+          0.06347656,
+          0.5019531
+        ],
+        "sv": [
+          [
+            0.005128503,
+            0.0022016168,
+            0.0021786094,
+            3.189817
+          ],
+          [
+            0.659008,
+            0.27371842,
+            0.68190634,
+            0
+          ],
+          [
+            0.22776614,
+            0.18800959,
+            0.15380582,
+            1E-05
+          ],
+          [
+            0.65518415,
+            0.5826779,
+            0.6702423,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1.2768666,
+            0.8789377,
+            0.88025683,
+            -2.5754194
+          ],
+          [
+            -0.2999075,
+            -0.34996048,
+            -0.32854578,
+            0.282095
+          ],
+          [
+            0.6671908,
+            0.28445533,
+            0.3179149,
+            0
+          ],
+          [
+            -0.30842993,
+            -0.34982005,
+            -0.3279081,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "KrustyKrab_43",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/models/conch_street/krustykrab/KrustyKrab.glb",
+      "xf": {
+        "pos": [
+          -72.6,
+          1.1999999,
+          -4.5
+        ],
+        "rot": [
+          -0.7071075,
+          0,
+          0,
+          -0.70710605
+        ],
+        "scale": [
+          60.000004,
+          60,
+          60.000004
+        ]
+      },
+      "mats": [
+        {
+          "name": "_KrabbyShackInterior",
+          "tex": "spongebobs_meth/Content/models/conch_street/krustykrab/KrabbyShackInterior",
+          "col": null
+        },
+        {
+          "name": "_KrustyKrab_Windows",
+          "tex": "spongebobs_meth/Content/models/conch_street/krustykrab/KrustyKrab_Windows",
+          "col": null
+        },
+        {
+          "name": "_BB_KrustyKrab_DIF",
+          "tex": "spongebobs_meth/Content/models/conch_street/krustykrab/BB_KrustyKrab_DIF",
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_1",
+        "scale": [
+          0.060546875,
+          0.12109375
+        ],
+        "bias": [
+          0.0009765625,
+          0.5019531
+        ],
+        "sv": [
+          [
+            0.27694225,
+            0.11889183,
+            0.11760468,
+            6.669586
+          ],
+          [
+            0.8907079,
+            0.39357114,
+            0.7162787,
+            0
+          ],
+          [
+            0.20687413,
+            0.24730785,
+            0.19104972,
+            1E-05
+          ],
+          [
+            0.6473206,
+            0.6765466,
+            0.6874788,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1,
+            0.88110816,
+            0.8823953,
+            -5.7499995
+          ],
+          [
+            -0.42799303,
+            -0.36094767,
+            -0.3472181,
+            0.282095
+          ],
+          [
+            0.7003225,
+            0.24312672,
+            0.29995176,
+            0
+          ],
+          [
+            -0.29872358,
+            -0.34948978,
+            -0.32341737,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "RV_83",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/models/van/RV.glb",
+      "xf": {
+        "pos": [
+          175.8,
+          3.1799998,
+          -10.599999
+        ],
+        "rot": [
+          0,
+          -0.6427881,
+          0,
+          -0.766044
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ]
+      },
+      "mats": [
+        {
+          "name": "Tire_001",
+          "tex": null,
+          "col": null
+        },
+        {
+          "name": "Rc1_Material_002_AlbedoTransparency_Mat",
+          "tex": "spongebobs_meth/Content/models/van/Rc1_Material_002_AlbedoTransparency",
+          "col": null
+        },
+        {
+          "name": "LightV2_001",
+          "tex": null,
+          "col": null
+        },
+        {
+          "name": "Rc1_Material_003_MetallicSmoothness_Mat",
+          "tex": "spongebobs_meth/Content/models/van/Rc1_Material_003_MetallicSmoothness",
+          "col": null
+        },
+        {
+          "name": "Rc1_Glass_001_AlbedoTransparency_Mat",
+          "tex": "spongebobs_meth/Content/models/van/Rc1_Glass_001_AlbedoTransparency",
+          "col": null
+        },
+        {
+          "name": "Light_001",
+          "tex": null,
+          "col": null
+        },
+        {
+          "name": "LightRed_001",
+          "tex": null,
+          "col": null
+        },
+        {
+          "name": "LightBackWhite_001",
+          "tex": null,
+          "col": null
+        },
+        {
+          "name": "Rc1_Light_001_MetallicSmoothness_Mat",
+          "tex": "spongebobs_meth/Content/models/van/Rc1_Light_001_MetallicSmoothness",
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_3",
+        "scale": [
+          0.12109375,
+          0.2421875
+        ],
+        "bias": [
+          0.5019531,
+          0.00390625
+        ],
+        "sv": [
+          [
+            1.2990768,
+            0.53536236,
+            0.6714479,
+            6.710618
+          ],
+          [
+            0.89438426,
+            0.75232226,
+            0.87808377,
+            0
+          ],
+          [
+            0.65758777,
+            0.43876764,
+            0.4518575,
+            1E-05
+          ],
+          [
+            0.8753057,
+            0.7739593,
+            0.8111651,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1,
+            0.46463758,
+            0.32855207,
+            -5.75
+          ],
+          [
+            -0.4372585,
+            -0.40582108,
+            -0.47020128,
+            0.282095
+          ],
+          [
+            0.23645279,
+            0.05404692,
+            0.041658346,
+            0
+          ],
+          [
+            -0.43225023,
+            -0.40582106,
+            -0.40549043,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "Cube_2",
+      "visible": false,
+      "mesh": "/Engine/Content/BasicShapes/Cube.glb",
+      "xf": {
+        "pos": [
+          178.3,
+          0.79999995,
+          -1
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          800,
+          1,
+          819.25
+        ]
+      },
+      "mats": [
+        {
+          "name": "BasicShapeMaterial",
+          "tex": null,
+          "col": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_4",
+        "scale": [
+          0.484375,
+          0.96875
+        ],
+        "bias": [
+          0.0078125,
+          0.015625
+        ],
+        "sv": [
+          [
+            1E-05,
+            1E-05,
+            1E-05,
+            1E-05
+          ],
+          [
+            1E-05,
+            1E-05,
+            1E-05,
+            0
+          ],
+          [
+            0.9045841,
+            0.24276783,
+            0.30212831,
+            1E-05
+          ],
+          [
+            0.7143616,
+            0.32803527,
+            0.7187899,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1,
+            1,
+            1,
+            -5.75
+          ],
+          [
+            -0,
+            0,
+            -0,
+            0.282095
+          ],
+          [
+            0.01,
+            0.01,
+            0.01,
+            0
+          ],
+          [
+            -0.36773327,
+            0,
+            -0.3681607,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "SkeletalMeshComponent0",
+      "actor": "Male_Laying_Pose_5",
+      "visible": false,
+      "skel": true,
+      "anim": "AnimSequence\u0027spongebobs_meth/Content/anims/spongebob/Male_Laying_Pose.Male_Laying_Pose\u0027",
+      "mesh": "/spongebobs_meth/Content/anims/spongebob/spongebob_drunk_bind.glb",
+      "xf": {
+        "pos": [
+          138.7,
+          1.3,
+          -106
+        ],
+        "rot": [
+          0,
+          1,
+          0,
+          1.7126414E-06
+        ],
+        "scale": [
+          20,
+          20,
+          20
+        ]
+      },
+      "mats": [
+        {
+          "name": "sb_02_gg_Mat",
+          "tex": "spongebobs_meth/Content/anims/spongebob/sb_02_gg",
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "gun_26",
+      "visible": false,
+      "mesh": "/spongebobs_meth/Content/models/pistol/gun.glb",
+      "xf": {
+        "pos": [
+          140.09999,
+          1.3,
+          -106.399994
+        ],
+        "rot": [
+          -0.5792276,
+          -0.5792276,
+          -0.40558028,
+          -0.40558028
+        ],
+        "scale": [
+          1.25,
+          1.25,
+          1.25
+        ]
+      },
+      "mats": [
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistol",
+          "tex": null,
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_3",
+        "scale": [
+          0.00390625,
+          0.0078125
+        ],
+        "bias": [
+          0.5019531,
+          0.25390625
+        ],
+        "sv": [
+          [
+            1E-05,
+            1E-05,
+            1E-05,
+            1E-05
+          ],
+          [
+            1E-05,
+            1E-05,
+            1E-05,
+            0
+          ],
+          [
+            1E-05,
+            1E-05,
+            1E-05,
+            1E-05
+          ],
+          [
+            1E-05,
+            1E-05,
+            1E-05,
+            0
+          ]
+        ],
+        "av": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0.282095
+          ],
+          [
+            0.01,
+            0.01,
+            0.01,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "blood_pool_35",
+      "visible": false,
+      "mesh": "/spongebobs_meth/Content/models/blood_pool.glb",
+      "xf": {
+        "pos": [
+          139.7,
+          1.24,
+          -105.399994
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "red",
+          "tex": null,
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_3",
+        "scale": [
+          0.49609375,
+          0.9921875
+        ],
+        "bias": [
+          0.001953125,
+          0.00390625
+        ],
+        "sv": [
+          [
+            0.42125177,
+            0.18072575,
+            0.17952079,
+            3.7759194
+          ],
+          [
+            0.16009162,
+            0.28077012,
+            0.6725013,
+            0
+          ],
+          [
+            0.9039544,
+            0.2980657,
+            0.30147192,
+            1E-05
+          ],
+          [
+            0.23455837,
+            0.44176465,
+            0.6671348,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1,
+            0.81927425,
+            0.8204792,
+            -5.75
+          ],
+          [
+            -0.15980336,
+            -0.2790626,
+            -0.3104505,
+            0.282095
+          ],
+          [
+            0.01,
+            0.01,
+            0.01,
+            0
+          ],
+          [
+            -0.18504104,
+            -0.11373688,
+            -0.30103192,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "SkeletalMeshComponent0",
+      "actor": "mr__k_Drunk_Idle_2",
+      "visible": true,
+      "skel": true,
+      "anim": "AnimSequence\u0027spongebobs_meth/Content/models/mr_krabs/mr__k_Drunk_Idle.mr__k_Drunk_Idle\u0027",
+      "mesh": "/spongebobs_meth/Content/models/mr_krabs/mr_krabs_skelebones.glb",
+      "xf": {
+        "pos": [
+          175.59999,
+          1.3,
+          -8.4
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          20,
+          20,
+          20
+        ]
+      },
+      "mats": [
+        {
+          "name": "Material__41",
+          "tex": "spongebobs_meth/Content/models/mr_krabs/tex_0000_mrkrabs_128",
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "SkeletalMeshComponent0",
+      "actor": "Dying_5",
+      "visible": false,
+      "skel": true,
+      "anim": "AnimSequence\u0027spongebobs_meth/Content/models/mr_krabs/Dying.Dying\u0027",
+      "mesh": "/spongebobs_meth/Content/models/mr_krabs/mr_krabs_skelebones.glb",
+      "xf": {
+        "pos": [
+          175.5,
+          1.4,
+          -7.7
+        ],
+        "rot": [
+          0,
+          -0.25881958,
+          0,
+          -0.9659257
+        ],
+        "scale": [
+          20,
+          20,
+          20
+        ]
+      },
+      "mats": [
+        {
+          "name": "Material__41",
+          "tex": "spongebobs_meth/Content/models/mr_krabs/tex_0000_mrkrabs_128",
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "blood_pool2_2",
+      "visible": false,
+      "mesh": "/spongebobs_meth/Content/models/blood_pool.glb",
+      "xf": {
+        "pos": [
+          -118.7,
+          1.1999999,
+          2.3
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.5,
+          1,
+          0.5
+        ]
+      },
+      "mats": [
+        {
+          "name": "red",
+          "tex": null,
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_1",
+        "scale": [
+          0.24804688,
+          0.49609375
+        ],
+        "bias": [
+          0.0009765625,
+          0.001953125
+        ],
+        "sv": [
+          [
+            1.2121625,
+            0.52370876,
+            0.49691525,
+            4.3581686
+          ],
+          [
+            0.628374,
+            0.44565356,
+            0.73845196,
+            0
+          ],
+          [
+            0.44008598,
+            0.11782102,
+            0.109941185,
+            1E-05
+          ],
+          [
+            0.61742014,
+            0.60064363,
+            0.7464106,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1.3022734,
+            0.34652716,
+            0.37471098,
+            -5.245026
+          ],
+          [
+            -0.36081657,
+            -0.29323694,
+            -0.36697713,
+            0.282095
+          ],
+          [
+            0.4482241,
+            0.23754168,
+            0.2530117,
+            0
+          ],
+          [
+            -0.33771572,
+            -0.2549804,
+            -0.37162638,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "StaticMeshComponent0",
+      "actor": "patrock_model_2",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/models/conch_street/rock/patrock_model.glb",
+      "xf": {
+        "pos": [
+          -118.2,
+          0.7,
+          -1.4
+        ],
+        "rot": [
+          -0.7071075,
+          0,
+          0,
+          -0.70710605
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mats": [
+        {
+          "name": "Sphere01_0",
+          "tex": "spongebobs_meth/Content/models/conch_street/rock/pathouse",
+          "col": null
+        }
+      ],
+      "lm": {
+        "tex": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2_BuiltData/HQ_Lightmap0_1",
+        "scale": [
+          0.060546875,
+          0.12109375
+        ],
+        "bias": [
+          0.12597656,
+          0.5019531
+        ],
+        "sv": [
+          [
+            0.45351288,
+            0.08633053,
+            0.9910129,
+            2.3701167
+          ],
+          [
+            0.7946351,
+            0.19412002,
+            0.82047296,
+            0
+          ],
+          [
+            0.37972233,
+            0.111405276,
+            0.22256856,
+            1E-05
+          ],
+          [
+            0.7515332,
+            0.38693145,
+            0.7560949,
+            0
+          ]
+        ],
+        "av": [
+          [
+            1.0714251,
+            0.8718196,
+            0.038658112,
+            -3.003857
+          ],
+          [
+            -0.39907485,
+            -0.23410533,
+            -0.46019617,
+            0.282095
+          ],
+          [
+            0.4953461,
+            0.27079147,
+            0.16937028,
+            0
+          ],
+          [
+            -0.35664886,
+            -0.1762278,
+            -0.39312965,
+            0.282095
+          ]
+        ]
+      }
+    },
+    {
+      "name": "SkeletalMeshComponent0",
+      "actor": "pat_Zombie_Idle_2",
+      "visible": true,
+      "skel": true,
+      "anim": "AnimSequence\u0027spongebobs_meth/Content/models/patrick/pat_Zombie_Idle.pat_Zombie_Idle\u0027",
+      "mesh": "/spongebobs_meth/Content/models/patrick/patrick_skel.glb",
+      "xf": {
+        "pos": [
+          -118.399994,
+          1.3,
+          2.3
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          20,
+          20,
+          20
+        ]
+      },
+      "mats": [
+        {
+          "name": "patrick_02_gg_Mat",
+          "tex": "spongebobs_meth/Content/models/patrick/patrick_02_gg",
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "SkeletalMeshComponent0",
+      "actor": "patrick_skel_Anim_5",
+      "visible": false,
+      "skel": true,
+      "anim": "AnimSequence\u0027spongebobs_meth/Content/models/patrick/patrick_skel_Anim.patrick_skel_Anim\u0027",
+      "mesh": "/spongebobs_meth/Content/models/patrick/patrick_skel.glb",
+      "xf": {
+        "pos": [
+          -118.6,
+          1.5999999,
+          4.2999997
+        ],
+        "rot": [
+          0.7071075,
+          0,
+          0,
+          -0.70710605
+        ],
+        "scale": [
+          20,
+          20,
+          20
+        ]
+      },
+      "mats": [
+        {
+          "name": "patrick_02_gg_Mat",
+          "tex": "spongebobs_meth/Content/models/patrick/patrick_02_gg",
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StaticMesh",
+      "actor": "BP_GoodSky_2",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/GoodSky/Source/Mesh/SM_GoodSky_Sphere.glb",
+      "xf": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          790,
+          790,
+          790
+        ]
+      },
+      "mats": [
+        {
+          "name": "M_GoodSky_Base",
+          "tex": "spongebobs_meth/Content/GoodSky/Source/Textures/T_GoodSky_clouds_F",
+          "col": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sky Ring",
+      "actor": "BP_GoodSky_2",
+      "visible": false,
+      "mesh": "/Engine/Content/BasicShapes/Plane.glb",
+      "xf": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": [
+          -1.3177641E-06,
+          0.70710874,
+          -0.7071048,
+          -9.578576E-06
+        ],
+        "scale": [
+          3,
+          3,
+          3
+        ]
+      },
+      "mats": [
+        {
+          "name": "M_GoodSky_SkyRing_",
+          "tex": "spongebobs_meth/Content/GoodSky/Source/ArrowTool/T_GoodSky_SkyRing",
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "StarMesh",
+      "actor": "BP_GoodSky_2",
+      "visible": false,
+      "mesh": "/spongebobs_meth/Content/GoodSky/Source/ArrowTool/SM_GoodSky_StarMesh.glb",
+      "xf": {
+        "pos": [
+          -3.8687133E-08,
+          -1.4133902,
+          -4.0488723E-09
+        ],
+        "rot": [
+          0,
+          0.70710665,
+          0,
+          -0.70710695
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mats": [
+        {
+          "name": "M_GoodSky_Sun_Emissive",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "SunMesh",
+      "actor": "BP_GoodSky_2",
+      "visible": true,
+      "mesh": "/Engine/Content/BasicShapes/Sphere.glb",
+      "xf": {
+        "pos": [
+          1.6999998,
+          3.147125E-07,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "mats": [
+        {
+          "name": "M_GoodSky_Sun_Emissive",
+          "tex": null,
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "Mesh",
+      "actor": "ending_3character_2",
+      "visible": true,
+      "skel": true,
+      "mesh": "/spongebobs_meth/Content/anims/spongebob/spongebob_drunk_bind.glb",
+      "xf": {
+        "pos": [
+          -118.59999,
+          1.29,
+          5.6
+        ],
+        "rot": [
+          0,
+          0.99999994,
+          0,
+          -1.013279E-06
+        ],
+        "scale": [
+          20,
+          20,
+          20
+        ]
+      },
+      "mats": [
+        {
+          "name": "sb_02_gg_Mat",
+          "tex": "spongebobs_meth/Content/anims/spongebob/sb_02_gg",
+          "col": null
+        }
+      ]
+    },
+    {
+      "name": "CameraBoom",
+      "actor": "ending_3character_2",
+      "cam": "SpringArmComponent",
+      "fov": 90,
+      "arm": 0,
+      "xf": {
+        "pos": [
+          -118.6,
+          2.3449225,
+          5.6
+        ],
+        "rot": [
+          0,
+          -0.7071075,
+          0,
+          -0.70710605
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": ""
+    },
+    {
+      "name": "FollowCamera",
+      "actor": "ending_3character_2",
+      "cam": "CameraComponent",
+      "fov": 90,
+      "arm": 0,
+      "xf": {
+        "pos": [
+          -117.899994,
+          2.8449223,
+          6.3999987
+        ],
+        "rot": [
+          0,
+          -0.7071075,
+          0,
+          -0.70710605
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mesh": ""
+    },
+    {
+      "name": "Box",
+      "actor": "ending_3character_2",
+      "box": [
+        0.32,
+        0.32,
+        0.32
+      ],
+      "xf": {
+        "pos": [
+          -118.6,
+          2.26,
+          5.6
+        ],
+        "rot": [
+          0,
+          -0.70547813,
+          -0,
+          -0.7063441
+        ],
+        "scale": [
+          0.03,
+          -0.035,
+          -0.0475
+        ]
+      },
+      "mesh": ""
+    },
+    {
+      "name": "gun",
+      "actor": "ending_3character_2",
+      "visible": true,
+      "mesh": "/spongebobs_meth/Content/models/pistol/gun.glb",
+      "xf": {
+        "pos": [
+          -118.607925,
+          2.2624288,
+          5.5979996
+        ],
+        "rot": [
+          -0.58459413,
+          -0.49050915,
+          0.47837722,
+          0.43451768
+        ],
+        "scale": [
+          0.0725,
+          0.0725,
+          0.0725
+        ]
+      },
+      "mats": [
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        },
+        {
+          "name": "pistolcolor_Mat",
+          "tex": "spongebobs_meth/Content/models/pistol/pistolcolor",
+          "col": null
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "name": "LightComponent0",
+      "actor": "LightSource_0",
+      "kind": "DirectionalLight",
+      "xf": {
+        "pos": [
+          1,
+          5.7,
+          -2
+        ],
+        "rot": [
+          0.010429662,
+          0.025477232,
+          0.5479751,
+          -0.8360415
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "WorldInfo_0",
+      "label": null,
+      "cls": "WorldSettings",
+      "clsPath": "/Script/Engine.WorldSettings",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "bEnableNavigationSystem": "False",
+        "NavigationSystemConfig": "NavigationSystemConfig\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.WorldInfo_0.NavigationSystemConfig_0\u0027",
+        "KillZ": "-1000",
+        "BookmarkArray": "ObjectProperty[10]"
+      }
+    },
+    {
+      "name": "LightmassImportanceVolume_0",
+      "label": null,
+      "cls": "LightmassImportanceVolume",
+      "clsPath": "/Script/Engine.LightmassImportanceVolume",
+      "pos": [
+        -0.00021844804,
+        16.252144,
+        -0.00014160156
+      ],
+      "rot": [
+        0,
+        0,
+        -1.013279E-05,
+        -1
+      ],
+      "scale": [
+        1.1799622,
+        1.0541763,
+        1
+      ],
+      "props": {
+        "Brush": "Model\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.LightmassImportanceVolume_0.Model_4\u0027",
+        "BrushComponent": "BrushComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.LightmassImportanceVolume_0.BrushComponent0\u0027",
+        "SavedSelections": "StructProperty[1]"
+      }
+    },
+    {
+      "name": "AtmosphericFog_1",
+      "label": null,
+      "cls": "AtmosphericFog",
+      "clsPath": "/Script/Engine.AtmosphericFog",
+      "pos": [
+        -0.31083754,
+        10.240997,
+        5.4101744
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "AtmosphericFogComponent": "AtmosphericFogComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.AtmosphericFog_1.AtmosphericFogComponent0\u0027"
+      }
+    },
+    {
+      "name": "SphereReflectionCapture",
+      "label": null,
+      "cls": "SphereReflectionCapture",
+      "clsPath": "/Script/Engine.SphereReflectionCapture",
+      "pos": [
+        -0.16,
+        5.12,
+        -0.79999995
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "DrawCaptureRadius": "DrawSphereComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.SphereReflectionCapture.DrawRadius1\u0027",
+        "CaptureComponent": "SphereReflectionCaptureComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.SphereReflectionCapture.NewReflectionComponent\u0027"
+      }
+    },
+    {
+      "name": "LightSource_0",
+      "label": null,
+      "cls": "DirectionalLight",
+      "clsPath": "/Script/Engine.DirectionalLight",
+      "pos": [
+        1,
+        5.7,
+        -2
+      ],
+      "rot": [
+        0.010429662,
+        0.025477232,
+        0.5479751,
+        -0.8360415
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "LightComponent": "DirectionalLightComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.LightSource_0.LightComponent0\u0027"
+      }
+    },
+    {
+      "name": "PostProcessVolume_0",
+      "label": null,
+      "cls": "PostProcessVolume",
+      "clsPath": "/Script/Engine.PostProcessVolume",
+      "pos": [
+        -9.261687,
+        6.6,
+        0.061596658
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        24.25,
+        6.75,
+        24
+      ],
+      "props": {
+        "Settings": "{bOverride_AutoExposureMinBrightness=True; bOverride_AutoExposureMaxBrightness=True; bOverride_AutoExposureBias=True; AutoExposureBias=0; AutoExposureBiasBackup=1; bOverride_AutoExposureBiasBackup=True; AutoExposureMinBrightness=1; AutoExposureMaxBrightness=1}",
+        "bUnbound": "True",
+        "BrushType": "Brush_Add",
+        "Brush": "Model\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.PostProcessVolume_0.Model_8\u0027",
+        "BrushComponent": "BrushComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.PostProcessVolume_0.BrushComponent0\u0027",
+        "bHidden": "False"
+      }
+    },
+    {
+      "name": "SkyLight_0",
+      "label": null,
+      "cls": "SkyLight",
+      "clsPath": "/Script/Engine.SkyLight",
+      "pos": [
+        0.30162475,
+        0.2000006,
+        0.07713703
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "LightComponent": "SkyLightComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.SkyLight_0.SkyLightComponent0\u0027"
+      }
+    },
+    {
+      "name": "bottom_1139",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        2.5,
+        1.3,
+        5.7999997
+      ],
+      "rot": [
+        -0.7071075,
+        0,
+        -0,
+        -0.7071061
+      ],
+      "scale": [
+        70,
+        70,
+        70
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.bottom_1139.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "pinapple_26",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -102.1,
+        1.8,
+        -4.1
+      ],
+      "rot": [
+        -0.7071075,
+        0,
+        -0,
+        -0.70710605
+      ],
+      "scale": [
+        1.75,
+        1.75,
+        1.75
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.pinapple_26.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "MSH_SquidwardHouse_37",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -110,
+        1.3,
+        -3.1999998
+      ],
+      "rot": [
+        -0.7071075,
+        0,
+        -0,
+        -0.70710605
+      ],
+      "scale": [
+        56,
+        56,
+        56
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.MSH_SquidwardHouse_37.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "KrustyKrab_43",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -72.6,
+        1.1999999,
+        -4.5
+      ],
+      "rot": [
+        -0.7071075,
+        0,
+        -0,
+        -0.70710605
+      ],
+      "scale": [
+        60.000004,
+        60,
+        60.000004
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.KrustyKrab_43.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "RV_83",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        175.8,
+        3.1799998,
+        -10.599999
+      ],
+      "rot": [
+        -0,
+        -0.6427881,
+        0,
+        -0.766044
+      ],
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.RV_83.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "P_Steam_Lit_2",
+      "label": null,
+      "cls": "Emitter",
+      "clsPath": "/Script/Engine.Emitter",
+      "pos": [
+        174.4,
+        5.1,
+        -10.7
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        15.987499,
+        1
+      ],
+      "props": {
+        "ParticleSystemComponent": "ParticleSystemComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.P_Steam_Lit_2.ParticleSystemComponent0\u0027"
+      }
+    },
+    {
+      "name": "P_Steam_Lit2",
+      "label": null,
+      "cls": "Emitter",
+      "clsPath": "/Script/Engine.Emitter",
+      "pos": [
+        174.7,
+        5.1,
+        -10.7
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        10.5,
+        1
+      ],
+      "props": {
+        "ParticleSystemComponent": "ParticleSystemComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.P_Steam_Lit2.ParticleSystemComponent0\u0027"
+      }
+    },
+    {
+      "name": "P_Steam_Lit3",
+      "label": null,
+      "cls": "Emitter",
+      "clsPath": "/Script/Engine.Emitter",
+      "pos": [
+        173.9,
+        5.1,
+        -10.7
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        3.3975,
+        1
+      ],
+      "props": {
+        "ParticleSystemComponent": "ParticleSystemComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.P_Steam_Lit3.ParticleSystemComponent0\u0027"
+      }
+    },
+    {
+      "name": "BP_GoodSky_2",
+      "label": null,
+      "cls": "BP_GoodSky_C",
+      "clsPath": "spongebobs_meth/Content/GoodSky/Blueprint/BP_GoodSky.BP_GoodSky_C",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "SunSphere_Group": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.SunSphere_Group\u0027",
+        "StarMesh": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.StarMesh\u0027",
+        "Mesh_Group": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.Mesh_Group\u0027",
+        "SunMesh": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.SunMesh\u0027",
+        "NOW_Arrow": "ArrowComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.NOW_Arrow\u0027",
+        "Sky Ring": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.Sky Ring\u0027",
+        "NowTime_Arrow_Group": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.NowTime_Arrow_Group\u0027",
+        "SunRiseArrow_Group": "ArrowComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.SunRiseArrow_Group\u0027",
+        "ArrowTool": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.ArrowTool\u0027",
+        "TextRender": "TextRenderComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.TextRender\u0027",
+        "StaticMesh": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.StaticMesh\u0027",
+        "DefaultSceneRoot": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.DefaultSceneRoot\u0027",
+        "\u2514 Time of Day ( For Custom Mode )": "6",
+        "SkyPreset": "Enum_GoodSky_Preset::NewEnumerator16",
+        "SkyMaterial": "MaterialInstanceDynamic\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.BP_GoodSky_2.StaticMesh.MaterialInstanceDynamic_0\u0027",
+        "SkyEffect": "Enum_GoodSky_Effects::NewEnumerator1",
+        "Temp Time of Day": "6"
+      }
+    },
+    {
+      "name": "RecastNavMesh-Default",
+      "label": null,
+      "cls": "RecastNavMesh",
+      "clsPath": "/Script/NavigationSystem.RecastNavMesh",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "AgentRadius": "35",
+        "SupportedAreas": "StructProperty[4]"
+      }
+    },
+    {
+      "name": "NavMeshBoundsVolume_1",
+      "label": null,
+      "cls": "NavMeshBoundsVolume",
+      "clsPath": "/Script/NavigationSystem.NavMeshBoundsVolume",
+      "pos": [
+        1,
+        4.5,
+        2.5
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        52.5,
+        3.75,
+        40.5
+      ],
+      "props": {
+        "BrushType": "Brush_Add",
+        "Brush": "Model\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.NavMeshBoundsVolume_1.Model_0\u0027",
+        "BrushComponent": "BrushComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.NavMeshBoundsVolume_1.BrushComponent0\u0027",
+        "bHidden": "False"
+      }
+    },
+    {
+      "name": "NavMeshBoundsVolume2_3",
+      "label": null,
+      "cls": "NavMeshBoundsVolume",
+      "clsPath": "/Script/NavigationSystem.NavMeshBoundsVolume",
+      "pos": [
+        6.6,
+        1.3,
+        -73.799995
+      ],
+      "rot": [
+        0,
+        0.25881958,
+        -0,
+        -0.9659257
+      ],
+      "scale": [
+        17.5,
+        1,
+        11
+      ],
+      "props": {
+        "BrushType": "Brush_Add",
+        "Brush": "Model\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.NavMeshBoundsVolume2_3.Model_0\u0027",
+        "BrushComponent": "BrushComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.NavMeshBoundsVolume2_3.BrushComponent0\u0027",
+        "bHidden": "False"
+      }
+    },
+    {
+      "name": "Cube_2",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        178.3,
+        0.79999995,
+        -1
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        800,
+        1,
+        819.25
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.Cube_2.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "PlayerStart_1",
+      "label": null,
+      "cls": "PlayerStart",
+      "clsPath": "/Script/Engine.PlayerStart",
+      "pos": [
+        115.2,
+        2.12,
+        -3.5
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CapsuleComponent": "CapsuleComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.PlayerStart_1.CollisionCapsule\u0027",
+        "GoodSprite": "0",
+        "BadSprite": "0"
+      }
+    },
+    {
+      "name": "Male_Laying_Pose_5",
+      "label": null,
+      "cls": "SkeletalMeshActor",
+      "clsPath": "/Script/Engine.SkeletalMeshActor",
+      "pos": [
+        138.7,
+        1.3,
+        -106
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        1.7126414E-06
+      ],
+      "scale": [
+        20,
+        20,
+        20
+      ],
+      "props": {
+        "SkeletalMeshComponent": "SkeletalMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.Male_Laying_Pose_5.SkeletalMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "gun_26",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        140.09999,
+        1.3,
+        -106.399994
+      ],
+      "rot": [
+        -0.5792276,
+        -0.5792276,
+        -0.40558028,
+        -0.40558028
+      ],
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.gun_26.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "blood_pool_35",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        139.7,
+        1.24,
+        -105.399994
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.blood_pool_35.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "mr__k_Drunk_Idle_2",
+      "label": null,
+      "cls": "SkeletalMeshActor",
+      "clsPath": "/Script/Engine.SkeletalMeshActor",
+      "pos": [
+        175.59999,
+        1.3,
+        -8.4
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        20,
+        20,
+        20
+      ],
+      "props": {
+        "SkeletalMeshComponent": "SkeletalMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.mr__k_Drunk_Idle_2.SkeletalMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "CameraActor_1",
+      "label": null,
+      "cls": "CameraActor",
+      "clsPath": "/Script/Engine.CameraActor",
+      "pos": [
+        -116.7,
+        1.9,
+        6.3999996
+      ],
+      "rot": [
+        -0,
+        -0.9063083,
+        0,
+        -0.42261717
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CameraComponent": "CameraComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.CameraActor_1.CameraComponent\u0027",
+        "SceneComponent": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.CameraActor_1.SceneComponent\u0027"
+      }
+    },
+    {
+      "name": "CameraActor2",
+      "label": null,
+      "cls": "CameraActor",
+      "clsPath": "/Script/Engine.CameraActor",
+      "pos": [
+        -118.6,
+        2.5,
+        4.6
+      ],
+      "rot": [
+        0,
+        -0.70710456,
+        0,
+        0.707109
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CameraComponent": "CameraComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.CameraActor2.CameraComponent\u0027",
+        "SceneComponent": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.CameraActor2.SceneComponent\u0027"
+      }
+    },
+    {
+      "name": "Dying_5",
+      "label": null,
+      "cls": "SkeletalMeshActor",
+      "clsPath": "/Script/Engine.SkeletalMeshActor",
+      "pos": [
+        175.5,
+        1.4,
+        -7.7
+      ],
+      "rot": [
+        -0,
+        -0.25881958,
+        0,
+        -0.9659257
+      ],
+      "scale": [
+        20,
+        20,
+        20
+      ],
+      "props": {
+        "SkeletalMeshComponent": "SkeletalMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.Dying_5.SkeletalMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "blood_pool2_2",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -118.7,
+        1.1999999,
+        2.3
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        0.5,
+        1,
+        0.5
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.blood_pool2_2.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "CameraActor3",
+      "label": null,
+      "cls": "CameraActor",
+      "clsPath": "/Script/Engine.CameraActor",
+      "pos": [
+        -118.6,
+        6.6,
+        3.8
+      ],
+      "rot": [
+        -0.49999902,
+        0.49999902,
+        -0.500001,
+        0.500001
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "CameraComponent": "CameraComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.CameraActor3.CameraComponent\u0027",
+        "SceneComponent": "SceneComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.CameraActor3.SceneComponent\u0027"
+      }
+    },
+    {
+      "name": "patrock_model_2",
+      "label": null,
+      "cls": "StaticMeshActor",
+      "clsPath": "/Script/Engine.StaticMeshActor",
+      "pos": [
+        -118.2,
+        0.7,
+        -1.4
+      ],
+      "rot": [
+        -0.7071075,
+        0,
+        -0,
+        -0.70710605
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "StaticMeshComponent": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.patrock_model_2.StaticMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "pat_Zombie_Idle_2",
+      "label": null,
+      "cls": "SkeletalMeshActor",
+      "clsPath": "/Script/Engine.SkeletalMeshActor",
+      "pos": [
+        -118.399994,
+        1.3,
+        2.3
+      ],
+      "rot": [
+        0,
+        0,
+        -0,
+        -1
+      ],
+      "scale": [
+        20,
+        20,
+        20
+      ],
+      "props": {
+        "SkeletalMeshComponent": "SkeletalMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.pat_Zombie_Idle_2.SkeletalMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "patrick_skel_Anim_5",
+      "label": null,
+      "cls": "SkeletalMeshActor",
+      "clsPath": "/Script/Engine.SkeletalMeshActor",
+      "pos": [
+        -118.6,
+        1.5999999,
+        4.2999997
+      ],
+      "rot": [
+        0.7071075,
+        0,
+        0,
+        -0.70710605
+      ],
+      "scale": [
+        20,
+        20,
+        20
+      ],
+      "props": {
+        "SkeletalMeshComponent": "SkeletalMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.patrick_skel_Anim_5.SkeletalMeshComponent0\u0027"
+      }
+    },
+    {
+      "name": "ending_3character_2",
+      "label": null,
+      "cls": "ending_3character_C",
+      "clsPath": "spongebobs_meth/Content/ThirdPersonBP/Blueprints/ending_3character.ending_3character_C",
+      "pos": [
+        -118.6,
+        2.26,
+        5.6
+      ],
+      "rot": [
+        -0,
+        -0.7071075,
+        0,
+        -0.70710605
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {
+        "gun": "StaticMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.ending_3character_2.gun\u0027",
+        "Box": "BoxComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.ending_3character_2.Box\u0027",
+        "FollowCamera": "CameraComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.ending_3character_2.FollowCamera\u0027",
+        "CameraBoom": "SpringArmComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.ending_3character_2.CameraBoom\u0027",
+        "Mesh": "SkeletalMeshComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.ending_3character_2.CharacterMesh0\u0027",
+        "CharacterMovement": "CharacterMovementComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.ending_3character_2.CharMoveComp\u0027",
+        "CapsuleComponent": "CapsuleComponent\u0027spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2:PersistentLevel.ending_3character_2.CollisionCylinder\u0027"
+      }
+    },
+    {
+      "name": "ending_2_C_0",
+      "label": null,
+      "cls": "ending_2_C",
+      "clsPath": "spongebobs_meth/Content/ThirdPersonBP/Maps/ending_2.ending_2_C",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "props": {}
+    }
+  ],
+  "boxes": [
+    {
+      "name": "DrawRadius1",
+      "actor": "SphereReflectionCapture",
+      "radius": 0.32,
+      "xf": {
+        "pos": [
+          -0.16,
+          5.12,
+          -0.79999995
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Box",
+      "actor": "ending_3character_2",
+      "extent": [
+        0.32,
+        0.32,
+        0.32
+      ],
+      "xf": {
+        "pos": [
+          -118.59999,
+          1.29,
+          5.6
+        ],
+        "rot": [
+          0,
+          0.9983059,
+          -0,
+          0.002044106
+        ],
+        "scale": [
+          0.59999996,
+          -0.7,
+          -0.95
+        ]
+      },
+      "src": "default"
+    }
+  ],
+  "bsp": [],
+  "landscapes": []
+}

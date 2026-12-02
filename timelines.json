@@ -1,0 +1,65 @@
+{
+  "ThirdPersonCharacter:speedy game_Template": {
+    "length": 2,
+    "tracks": [
+      {
+        "name": "spped track",
+        "curve": [
+          {
+            "Name": "FloatCurve",
+            "PropertyType": "StructProperty",
+            "Size": 148,
+            "ArrayIndex": 0,
+            "ArraySize": null,
+            "TagData": {
+              "Name": "FloatCurve",
+              "Type": "StructProperty",
+              "StructType": "RichCurve",
+              "Module": null,
+              "StructGuid": "00000000-00000000-00000000-00000000",
+              "Bool": null,
+              "EnumName": null,
+              "InnerType": null,
+              "ValueType": null,
+              "InnerTypeData": null,
+              "ValueTypeData": null,
+              "Struct": null,
+              "Enum": null
+            },
+            "HasPropertyGuid": false,
+            "PropertyGuid": null,
+            "Tag": {
+              "Keys": [
+                {
+                  "InterpMode": "RCIM_Linear",
+                  "TangentMode": "RCTM_Auto",
+                  "TangentWeightMode": "RCTWM_WeightedNone",
+                  "Time": 0.0,
+                  "Value": 0.0,
+                  "ArriveTangent": 0.0,
+                  "ArriveTangentWeight": 0.0,
+                  "LeaveTangent": 0.0,
+                  "LeaveTangentWeight": 0.0
+                },
+                {
+                  "InterpMode": "RCIM_Linear",
+                  "TangentMode": "RCTM_Auto",
+                  "TangentWeightMode": "RCTWM_WeightedNone",
+                  "Time": 2.0,
+                  "Value": 1.0,
+                  "ArriveTangent": 0.0,
+                  "ArriveTangentWeight": 0.0,
+                  "LeaveTangent": 0.0,
+                  "LeaveTangentWeight": 0.0
+                }
+              ]
+            },
+            "PropertyTagFlags": 0,
+            "SerializeType": 2,
+            "IsIndexed": false
+          }
+        ]
+      }
+    ]
+  }
+}

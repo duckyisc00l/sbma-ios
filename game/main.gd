@@ -94,6 +94,13 @@ func _load_scene3d(level: String) -> Node3D:
 	var root = Node3D.new(); root.name = "Scene3D"; add_child(root); move_child(root, 0)
 	var lv = load(path).instantiate(); root.add_child(lv)
 	_environment(root, int(lv.get_meta("lightmapped", 0)) > 0, level_json(level))
+	if level == "main_menu":
+		# the store-page screenshot of the menu: a closed, dim bedroom with a black window, lit only by its baked light
+		# and the 0.5 cd lamp; the sun never reaches inside, the post-process keeps exposure fixed at 1
+		for n in root.find_children("*", "DirectionalLight3D", true, false): n.visible = false
+		for n in root.find_children("*", "WorldEnvironment", true, false):
+			n.environment.background_mode = Environment.BG_COLOR; n.environment.background_color = Color.BLACK
+			n.environment.ambient_light_energy = 0.1
 	scene3d = root
 	return root
 

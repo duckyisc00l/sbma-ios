@@ -369,6 +369,20 @@ foreach (var (map, lo) in levelOut)
     await File.WriteAllTextAsync(Path.Combine(outDir, "levels", Path.GetFileNameWithoutExtension(map) + ".json"),
         JsonSerializer.Serialize(new { map, actors = lo.actors, cells = lo.cells, meshes = fixedMeshes, lights = lo.lights, objects = actorLists.GetValueOrDefault(map) ?? new List<object>(), boxes = boxesByMap.GetValueOrDefault(map) ?? new List<object>(), bsp = bspByMap.GetValueOrDefault(map) ?? new List<object>(), landscapes = landscapePlaced.Where(x => JsonSerializer.SerializeToNode(x)!.AsObject()["map"]!.ToString() == map).ToList() }, new JsonSerializerOptions { WriteIndented = true }));
     summary.Add($"level {map}: {lo.actors} actors in {lo.cells} World Partition cells + main, {lo.placed.Count} placed meshes, {lo.lights.Count} lights");
+    // the level's look: sky light, fog, post-process, sky blueprint, lights' settings (raw properties, for the rebuild)
+    var envTypes = new[] { "SkyLightComponent", "ExponentialHeightFogComponent", "AtmosphericFogComponent", "PostProcessVolume", "PostProcessComponent", "DirectionalLightComponent", "PointLightComponent", "SpotLightComponent", "MaterialInstanceDynamic", "CameraComponent", "WorldSettings" };
+    var env = new List<string>();
+    try
+    {
+        foreach (var e in provider.LoadPackage(map).GetExports())
+            if (envTypes.Contains(e.ExportType) || e.ExportType.Contains("Sky"))
+            {
+                var js = Newtonsoft.Json.JsonConvert.SerializeObject(e, Newtonsoft.Json.Formatting.None);
+                env.Add(js.Length > 30000 ? js[..30000] : js);
+            }
+    }
+    catch (Exception ex) { summary.Add($"  env {map}: {ex.Message}"); }
+    await File.WriteAllTextAsync(Path.Combine(outDir, "levels", Path.GetFileNameWithoutExtension(map) + ".env.json"), "[" + string.Join(",\n", env) + "]");
 }
 // class defaults of every game blueprint (numbers the decompiled code reads: health, damage, speeds)
 var cdos = new Dictionary<string, Dictionary<string, string>>();

@@ -62,7 +62,7 @@ jobs:
           cp export/timelines.json game/levels/timelines.json; cp export/timelines.json out/
           cp "export/levels/$MAIN_MAP.json" game/levels/main.json
           for l in main_menu ending_1 ending_2 ending_3; do cp export/levels/$l.json game/levels/$l.json; done
-          cp game/levels/*.json out/
+          cp game/levels/*.json out/; mkdir -p out/env; cp export/levels/*.env.json out/env/ 2>/dev/null || true
           for f in $(find unpacked -path "*$CONTENT/*" \( -name '*.ufont' -o -name '*.ttf' -o -name '*.otf' \)); do n=$(basename "$f"); cp "$f" "$A/fonts/${n%.ufont}$( [ "${n##*.}" = ufont ] && echo .ttf)"; done
           ls $A/fonts | tee -a out/assets.md
           python3 -m pip install -q --break-system-packages pillow 2>/dev/null || python3 -m pip install -q pillow

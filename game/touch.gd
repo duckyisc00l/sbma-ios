@@ -35,7 +35,7 @@ func _centres() -> Dictionary:
 		"JUMP": Vector2(r - BTN.PUNCH * 2 - BTN.JUMP - 30, b - BTN.JUMP - 10),
 		"USE": Vector2(r - BTN.PUNCH * 2 - BTN.USE - 20, b - BTN.JUMP * 2 - BTN.USE - 50),
 		"METH": Vector2(r - BTN.METH - 20, b - BTN.PUNCH * 2 - BTN.METH - 80),
-		"II": Vector2(s.x - i - BTN.II - 10, 30 + BTN.II),   # top right: the widget's objective texts are top left
+		"II": Vector2(s.x - i - BTN.II - 10, 84 + BTN.II),   # top right, under the widget's "+/- overdue meth money" note
 	}
 
 func _input(e):

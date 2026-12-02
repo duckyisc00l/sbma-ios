@@ -372,18 +372,17 @@ func _fish_tick(dt):
 		var b = fi["body"]
 		if not is_instance_valid(b) or fi["dead"]: continue
 		var v = Vector3.ZERO
-		if fi["wait"] > 0:
-			fi["wait"] -= dt
-		else:
-			var d = fi["target"] - b.global_position; d.y = 0
-			if d.length() < 0.6 or b.get_slide_collision_count() > 2:
-				# MoveTo reached (or stuck): a new random reachable point within 15 m of where it is
-				var a = randf() * TAU; var r = randf_range(2.0, 15.0)
-				fi["target"] = b.global_position + Vector3(cos(a) * r, 0, sin(a) * r)
-				fi["wait"] = randf_range(0.0, 1.0)
-			else:
-				v = d.normalized() * min(fi["speed"], 3.0)
-				b.rotation.y = lerp_angle(b.rotation.y, _yaw_of(d), 6.0 * dt)
+		# the fish blueprints: on Tick, Delay(RandomFloatInRange(1, 3)), then AI MoveTo a random reachable point within
+		# 1500 cm of the fish, with an acceptance radius of 5 m (so a new point every 1-3 s, stopping within 5 m of it)
+		fi["wait"] -= dt
+		if fi["wait"] <= 0.0:
+			var a = randf() * TAU; var r = sqrt(randf()) * 15.0
+			fi["target"] = b.global_position + Vector3(cos(a) * r, 0, sin(a) * r)
+			fi["wait"] = randf_range(1.0, 3.0)
+		var d = fi["target"] - b.global_position; d.y = 0
+		if d.length() > 5.0:
+			v = d.normalized() * min(fi["speed"], 3.0)
+			b.rotation.y = lerp_angle(b.rotation.y, _yaw_of(d), 6.0 * dt)
 		b.velocity.x = v.x; b.velocity.z = v.z
 		b.velocity.y = 0.0 if b.is_on_floor() else b.velocity.y - GRAVITY * dt
 		b.move_and_slide()

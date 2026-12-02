@@ -11,7 +11,9 @@ const T = preload("res://texts.gd")
 const WALK_SPEED := 6.0        # CharacterMovement MaxWalkSpeed 600 cm/s (template default)
 const JUMP := 6.0              # JumpZVelocity 600 cm/s
 const GRAVITY := 9.8
-const ARM := 3.0               # CameraBoom TargetArmLength 300 cm
+const ARM := 3.8               # CameraBoom TargetArmLength 300 cm + the FollowCamera set 80 cm further back
+# the FollowCamera also sits 70 cm to the right and 50 cm up from the boom (over SpongeBob's right shoulder)
+const CAM_SIDE := Vector3(0.7, 0.5, 0.0)
 const CAR_SPEED := 18.0
 const STORY := ["krabs1", "krabs2", "squidward1", "plankton", "squidward2", "sandy1", "sandy2", "patrick1", "patrick2"]
 # each talk: who can start it (flag set by its trigger box), the camera, the voice line, the box it removes
@@ -136,7 +138,7 @@ func _player():
 	pivot = Node3D.new(); pivot.name = "CameraBoom"; add_child(pivot)
 	arm = SpringArm3D.new(); arm.spring_length = ARM; arm.margin = 0.2
 	var sph = SphereShape3D.new(); sph.radius = 0.2; arm.shape = sph
-	pivot.add_child(arm); arm.add_excluded_object(player.get_rid())
+	pivot.add_child(arm); arm.add_excluded_object(player.get_rid()); arm.position = CAM_SIDE
 	cam = Camera3D.new(); cam.keep_aspect = Camera3D.KEEP_WIDTH; cam.fov = 90.0; cam.near = 0.05; cam.far = 1500.0; arm.add_child(cam); cam.current = true
 	cam_yaw = player.rotation.y - PI / 2   # the camera looks along the character's forward
 
@@ -555,6 +557,7 @@ func _camera(_dt):
 	pivot.global_position = target
 	pivot.rotation = Vector3(cam_pitch if not in_car else -0.25, cam_yaw, 0)
 	arm.spring_length = ARM if not in_car else 7.0
+	arm.position = CAM_SIDE if not in_car else Vector3.ZERO
 
 # ---------- the UI widget (HUD) ----------
 func _hud():

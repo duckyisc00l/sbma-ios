@@ -134,7 +134,7 @@ const EXPOSURE := 0.85
 # a fixed camera placed like one of the map's CameraActors
 func camera_at(level_json: Dictionary, actor: String, parent: Node) -> Camera3D:
 	glog("camera %s" % actor)
-	var c = Camera3D.new(); c.fov = 70.0; c.near = 0.05; c.far = 2000.0
+	var c = Camera3D.new(); c.keep_aspect = Camera3D.KEEP_WIDTH; c.fov = 90.0; c.near = 0.05; c.far = 2000.0   # Unreal: 90 degrees across, whatever the screen shape
 	for o in level_json["objects"]:
 		if o["name"] == actor: c.transform = AnimUtil.view_xf(o)
 	parent.add_child(c); c.make_current()

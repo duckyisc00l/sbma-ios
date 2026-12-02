@@ -137,7 +137,7 @@ func _player():
 	arm = SpringArm3D.new(); arm.spring_length = ARM; arm.margin = 0.2
 	var sph = SphereShape3D.new(); sph.radius = 0.2; arm.shape = sph
 	pivot.add_child(arm); arm.add_excluded_object(player.get_rid())
-	cam = Camera3D.new(); cam.fov = 90.0; cam.near = 0.05; cam.far = 1500.0; arm.add_child(cam); cam.current = true
+	cam = Camera3D.new(); cam.keep_aspect = Camera3D.KEEP_WIDTH; cam.fov = 90.0; cam.near = 0.05; cam.far = 1500.0; arm.add_child(cam); cam.current = true
 	cam_yaw = player.rotation.y - PI / 2   # the camera looks along the character's forward
 
 static func _yaw_of(d: Vector3) -> float:   # body yaw that turns local +X (Unreal forward) to face d
@@ -240,7 +240,7 @@ func _mr_krabs_call():
 
 func _scene_camera(actor: String):
 	if scene_cam: scene_cam.queue_free()
-	scene_cam = Camera3D.new(); scene_cam.fov = 90.0; scene_cam.near = 0.05; scene_cam.far = 1500.0
+	scene_cam = Camera3D.new(); scene_cam.keep_aspect = Camera3D.KEEP_WIDTH; scene_cam.fov = 90.0; scene_cam.near = 0.05; scene_cam.far = 1500.0
 	add_child(scene_cam)
 	if objs.has(actor): scene_cam.global_transform = AnimUtil.view_xf(objs[actor])
 	scene_cam.current = true
